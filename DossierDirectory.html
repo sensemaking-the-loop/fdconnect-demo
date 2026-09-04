@@ -708,7 +708,7 @@ const SYNTHETIC = {
 /* ═════════ MODE ═════════ */
 const DEMO_MODE = (typeof INJECTED_PAYLOAD === "string");
 const DATA = DEMO_MODE ? SYNTHETIC : INJECTED_PAYLOAD;
-const TODAY = new Date(2026, 7, 4); // mockup fixes "today" so the scale is stable
+const TODAY = DEMO_MODE ? new Date(2026, 7, 4) : new Date(); // demo fixes "today" so screenshots stay stable; live uses the real date
 
 /* ═════════ HELPERS ═════════ */
 const X = "x";
