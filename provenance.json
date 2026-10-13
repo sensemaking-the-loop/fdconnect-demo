@@ -1,18 +1,18 @@
 {
   "schema": "fdconnect-demo-provenance/1",
-  "generated_at": "2026-09-04T20:42:38+00:00",
+  "generated_at": "2026-10-13T19:02:24+00:00",
   "source": {
-    "commit": "6bb481680ff8440fb56dd78e136dcd57619d3367",
-    "commit_short": "6bb48168",
+    "commit": "e27dc63168c2e54b0581c6b4452f2c07fa8d0766",
+    "commit_short": "e27dc631",
     "branch": "main",
-    "committed_at": "2026-09-04T16:39:42-04:00",
+    "committed_at": "2026-10-13T14:54:24-04:00",
     "tree_clean": true,
     "note": "Commit in the private canonical repository. Recorded so the team can identify the exact source state; it grants no access. The remote URL is deliberately omitted."
   },
   "derivation": {
     "deriver": {
-      "path": "tools/derive_demo_v11.py",
-      "sha256": "ef538a1eacdf1d4ee7b68d598744a1eea0c987588fb26e0d448fff0943a9f9ff"
+      "path": "tools/derive_demo_v12.py",
+      "sha256": "05708ada2d6f697985c67d4cbe0b8078cbf77f62cc3a17f3362abcec621c2701"
     },
     "real_values_harvested_and_denied": 5,
     "assertion_classes_run": [
@@ -69,5 +69,5 @@
     ]
   },
   "about": "Every person, engagement, program, and number in this demonstration is fictional. The taxonomy and the workflow are the real ones. This build was derived from the commit above and published only after every assertion in the derivation gate passed, including screening all synthetic names against the real contact roster.",
-  "human_summary": "Derived from 6bb48168 on 2026-09-04. All gate assertions passed."
+  "human_summary": "Derived from e27dc631 on 2026-10-13. All gate assertions passed."
 }
