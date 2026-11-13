@@ -838,7 +838,7 @@
    real payload object literal, so INJECTED_PAYLOAD arrives as an object.
 
    Opened directly as a file: the token stays as written, INJECTED_PAYLOAD is
-   the string itself, and the page falls back to synthetic demo data. That is
+   the string itself, and the page uses synthetic demo data. That is
    what makes local verify-before-deploy possible and lets the public demo be a
    derivation of this same file rather than a fork.
 
@@ -1573,7 +1573,7 @@ function render() {
   } catch (err) {
     /* The masthead renders on the error path as well: a dossier that cannot be
        displayed is exactly when someone needs the way back. mastheadHTML()
-       tolerates a null payload and falls back to the relative home. */
+       tolerates a null payload and uses the relative home instead. */
     html = (IS_DEMO ? demoBannerHTML(contactId) : "") +
            mastheadHTML(null) +
            errorHTML(err && err.message ? err.message : String(err));

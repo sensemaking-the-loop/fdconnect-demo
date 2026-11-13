@@ -56,6 +56,9 @@
       display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     .tertiary:hover { background: #f4f7f9; border-color: #2C5773; }
+    /* Unused since step 7, when the "Team only" tag left the Directory button:
+       every page is team-only now. Kept so restoring the tag is one line of
+       markup. */
     .tag {
       font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
       text-transform: uppercase; color: #6B7280;
@@ -63,17 +66,26 @@
       padding: 2px 6px; white-space: nowrap;
     }
     .footer { margin-top: 32px; font-size: 12px; color: #94a3b8; }
+
+    /* Demo banner. In the markup, removed on the live path, as on every other
+       page: if the script fails, the label stays up on a page with no data
+       rather than coming down on a page with real data.
+       position:fixed is deliberate. The body is a centred flex column, so an
+       in-flow banner would become a flex item and float mid-page. Fixed
+       positioning reserves no space, hence the body padding, which is
+       removed with the banner when live. */
     .demo-banner {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    padding: 11px 24px;
-    background: #001A33; color: #D8DCE4;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10.5px; font-weight: 500;
-    letter-spacing: 0.16em; text-transform: uppercase; text-align: center;
-  }
-  .demo-banner strong { color: #FFFFFF; font-weight: 500; }
-  body { padding-top: 56px; }
-  /* The front page is where campus stakeholders and other CTLs arrive, so the
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 11px 24px;
+      background: #001A33; color: #D8DCE4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; text-align: center;
+    }
+    .demo-banner strong { color: #FFFFFF; font-weight: 500; }
+    body.has-demo-banner { padding-top: 56px; }
+    @media (max-width: 480px) { body.has-demo-banner { padding-top: 64px; } }
+    /* The front page is where campus stakeholders and other CTLs arrive, so the
      demo status is stated in the page itself and not only in the chrome. A
      visitor who scrolls past a thin strip should still be unable to mistake
      this for the live system. */
@@ -94,10 +106,9 @@
     border-bottom: 1px solid #b9cdcb;
   }
   .demo-notice a:hover { border-bottom-color: #1F6F6B; }
-  @media (max-width: 480px) { body { padding-top: 64px; } }
 </style>
 </head>
-<body>
+<body class="has-demo-banner">
 <div class="demo-banner">
   <strong>Demonstration — synthetic data.</strong> Every person, engagement, and number on this site is fictional.
 </div>
@@ -121,18 +132,57 @@
       <a href="about.html">Read more about this demonstration</a>
     </div>
     <div class="links">
-      <a href="quicklog.html" class="primary">Quick Log — Enter an Engagement</a>
-      <!-- The dashboard moved to the Apps Script deployment on August 26,
-           2026 (migration step 6). Same deployment as the Directory below,
-           different page parameter — one /exec URL serves both. The demo
-           derivation rewrites this back to the local dashboard.html. -->
-      <a href="dashboard.html" class="secondary">Dashboard — View Our Engagements</a>
-      <a href="DossierDirectory.html" class="tertiary">
+      <a href="quicklog.html" id="linkQuicklog" class="primary">Quick Log — Enter an Engagement</a>
+      <a href="dashboard.html" id="linkDashboard" class="secondary">Dashboard — View Our Engagements</a>
+      <a href="DossierDirectory.html" id="linkDirectory" class="tertiary">
         Directory — Find a Contact
-        <span class="tag">Synthetic</span>
       </a>
     </div>
   </div>
   <div class="footer">Duke CTL Faculty Development Team</div>
+  <script>
+    /* Payload sentinel. Router.gs replaces this string literal, quotes and
+       all, with the payload object at serve time (fdcRenderPage_). Left
+       unreplaced, the page is the static demo, and its relative links lead to
+       the demo's own files. It must stay a string literal: getContent()
+       strips comments (handoff §C7). Do not tidy it. */
+    const INJECTED_PAYLOAD = "__FDC_PAYLOAD__";
+    const DEMO_MODE = (typeof INJECTED_PAYLOAD === "string");
+
+    /* Same shape as fdcBuildHomePayload_() in Router.gs. The links are the
+       relative hrefs already in the markup, so the demo needs no rewriting. */
+    const DEMO_PAYLOAD = {
+      meta: {
+        mode: "demo",
+        homeUrl: "index.html",
+        links: {
+          quicklog: "quicklog.html",
+          dashboard: "dashboard.html",
+          directory: "DossierDirectory.html"
+        }
+      }
+    };
+    const DATA = DEMO_MODE ? DEMO_PAYLOAD : INJECTED_PAYLOAD;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (DEMO_MODE) return;
+      const banner = document.querySelector(".demo-banner");
+      if (banner) banner.remove();
+      document.body.classList.remove("has-demo-banner");
+      /* Absolute /exec URLs, and target="_top": the page is served inside a
+         sandboxed frame, and a link without a target navigates that frame
+         (§C7). */
+      const links = (DATA.meta && DATA.meta.links) || {};
+      [["linkQuicklog", links.quicklog],
+       ["linkDashboard", links.dashboard],
+       ["linkDirectory", links.directory]].forEach(function (pair) {
+        const a = document.getElementById(pair[0]);
+        if (a && pair[1]) {
+          a.setAttribute("href", pair[1]);
+          a.setAttribute("target", "_top");
+        }
+      });
+    });
+  </script>
 </body>
 </html>

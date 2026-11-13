@@ -625,11 +625,12 @@
   </head>
   <body>
     <script>
-      const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL_HERE";
-      const SPREADSHEET_ID = "YOUR_SPREADSHEET_ID_HERE";
-      const LOOKUPS_GID = "YOUR_LOOKUPS_GID_HERE";
-      const QUICKLOG_GID = "YOUR_QUICKLOG_GID_HERE";
-      const CONTACTS_GID = "YOUR_CONTACTS_GID_HERE";
+      /* Payload sentinel. Router.gs replaces this string literal, quotes and
+         all, with the payload object at serve time (fdcRenderPage_). Left
+         unreplaced, the page runs as the static demo. It must stay a string
+         literal: getContent() strips comments (handoff §C7). Do not tidy it. */
+      const INJECTED_PAYLOAD = "__FDC_PAYLOAD__";
+      const DEMO_MODE = (typeof INJECTED_PAYLOAD === "string");
     </script>
     <div class="demo-banner">
       <strong>Demonstration — synthetic data.</strong> No real contact records appear on this page.
@@ -658,7 +659,7 @@
             <div class="ql-subtitle">Center for Teaching &amp; Learning · Faculty Development</div>
           </div>
         </div>
-        <a href="index.html" class="ql-home-btn"
+        <a href="index.html" target="_top" class="ql-home-btn"
           ><svg
             width="14"
             height="14"
@@ -941,10 +942,10 @@
       Duke University · Center for Teaching &amp; Learning · Faculty Development
     </div>
     <script>
-      // DEMO DATA. Assigned only inside the demo branch of loadLookups(), the
-      // same shape loadContacts() already uses for DEMO_CONTACTS. It was the
-      // initial value of STAFF until 2026-08-19, which meant the live page
-      // rendered fictional staff whenever the Lookups fetch had not landed. K8.
+      // DEMO DATA. Reaches STAFF only through DEMO_PAYLOAD, which DATA uses
+      // only in demo mode. It was the initial value of STAFF until 2026-08-19,
+      // which meant the live page rendered fictional staff whenever the
+      // Lookups fetch had not landed. K8.
       const DEMO_STAFF = [
         "Dana Whitlock",
         "Yusuf Barlowe",
@@ -953,8 +954,9 @@
         "Theo Nakashima",
         "Other",
       ];
-      let STAFF = [],
-        STAFF_EMAILS = {};
+      // Staff names only. Confirmation addresses are resolved on the server
+      // (fdcQuickLogSubmit), so none reaches the browser.
+      let STAFF = [];
       // false = not loaded YET. true = tried and could not. An empty roster
       // that cannot say which of those it is reads as a loaded one.
       let staffLoadFailed = false;
@@ -1002,154 +1004,92 @@
    demo mode, which previously left autosuggest empty and made the most
    distinctive thing about this form impossible to demonstrate. Same 190
    people as the dashboard and the Dossier Directory. */
-      const DEMO_CONTACTS = [["Isakovic","Ambrose","ambrose.isakovic@duke.example","School of Medicine","Yes"],["Zdenek","Thaddeus","thaddeus.zdenek@duke.example","Fuqua School of Business","Yes"],["Ingelbrecht","Lorcan","lorcan.ingelbrecht@duke.example","University Initiatives & Academic Support Units","Yes"],["Fenwick","Ingrid","ingrid.fenwick@duke.example","Fuqua School of Business","Yes"],["Sotomayor-Quist","Marisol","marisol.sotomayorquist@duke.example","Graduate School, The","Yes"],["Lomborg","Rosalind","rosalind.lomborg@duke.example","Trinity College of Arts & Sciences","Yes"],["Delamere","Kwabena","kwabena.delamere@duke.example","Trinity College of Arts & Sciences","Yes"],["Bergstrom-Ola","Reinhold","reinhold.bergstromola@duke.example","Pratt School of Engineering","Yes"],["Okpara-Lentz","Wilhelmina","wilhelmina.okparalentz@duke.example","Trinity College of Arts & Sciences","Yes"],["Ulyanova","Nadira","nadira.ulyanova@duke.example","School of Nursing","Yes"],["Allingham","Tobias","tobias.allingham@duke.example","School of Medicine","Yes"],["Achterberg","Ferdinand","ferdinand.achterberg@duke.example","Pratt School of Engineering","Yes"],["Vasilenko","Katarina","katarina.vasilenko@duke.example","Sanford School of Public Policy","Yes"],["Castaneda-Roos","Zoltán","zoltan.castanedaroos@duke.example","Fuqua School of Business","Yes"],["Villalobos-Fenn","Rafael","rafael.villalobosfenn@duke.example","Pratt School of Engineering","Yes"],["Grenfell-Oba","Cassius","cassius.grenfelloba@duke.example","Trinity College of Arts & Sciences","Yes"],["Ryszard","Sunniva","sunniva.ryszard@duke.example","Trinity College of Arts & Sciences","Yes"],["Kowalczyk-Ade","Adaeze","adaeze.kowalczykade@duke.example","Trinity College of Arts & Sciences","Yes"],["Mainwaring","Yevgeni","yevgeni.mainwaring@duke.example","University Institutes and Centers","Yes"],["Janowitz","Xiomara","xiomara.janowitz@duke.example","University Institutes and Centers","Yes"],["Drummond-Iyer","Marianne","marianne.drummondiyer@duke.example","Sanford School of Public Policy","Yes"],["Lemercier","Emmeline","emmeline.lemercier@duke.example","School of Medicine","Yes"],["Nordstrand","Casimir","casimir.nordstrand@duke.example","Divinity School","Yes"],["Zabriskie","Sigrid","sigrid.zabriskie@duke.example","Trinity College of Arts & Sciences","Yes"],["Kestenbaum","Verity","verity.kestenbaum@duke.example","Graduate School, The","Yes"],["Carmichael-Efe","Folasade","folasade.carmichaelefe@duke.example","School of Medicine","Yes"],["Fothergill","Leontine","leontine.fothergill@duke.example","Graduate School, The","Yes"],["Fontanella","Liesbeth","liesbeth.fontanella@duke.example","University Institutes and Centers","Yes"],["Danziger","Solveig","solveig.danziger@duke.example","Sanford School of Public Policy","Yes"],["Wrightsman","Torvald","torvald.wrightsman@duke.example","Graduate School, The","Yes"],["Jourdain","Mirembe","mirembe.jourdain@duke.example","School of Medicine","Yes"],["Krisanthemum","Babajide","babajide.krisanthemum@duke.example","School of Medicine","Yes"],["Zetterlund","Faustina","faustina.zetterlund@duke.example","Sanford School of Public Policy","Yes"],["Ashworth-Dike","Nkechi","nkechi.ashworthdike@duke.example","Trinity College of Arts & Sciences","Yes"],["Ibarruri","Kolawole","kolawole.ibarruri@duke.example","Pratt School of Engineering","Yes"],["Stavropoulos","Isolde","isolde.stavropoulos@duke.example","Graduate School, The","Yes"],["Fitzwilliam","Adaora","adaora.fitzwilliam@duke.example","Trinity College of Arts & Sciences","Yes"],["Novotny","Clothilde","clothilde.novotny@duke.example","Fuqua School of Business","Yes"],["Quennell","Bartholomew","bartholomew.quennell@duke.example","School of Medicine","Yes"],["Lindegaard","Mattias","mattias.lindegaard@duke.example","University Institutes and Centers","Yes"],["Wetherington","Ravindra","ravindra.wetherington@duke.example","Pratt School of Engineering","Yes"],["Eichenwald","Aurelio","aurelio.eichenwald@duke.example","Graduate School, The","Yes"],["Kingscote","Kolawole","kolawole.kingscote@duke.example","Sanford School of Public Policy","Yes"],["Marchbanks","Oluwaseun","oluwaseun.marchbanks@duke.example","School of Medicine","Yes"],["Kirkbride","Amaranta","amaranta.kirkbride@duke.example","Other Duke Unit","Yes"],["Nkosi-Reinholt","Desmond","desmond.nkosireinholt@duke.example","Trinity College of Arts & Sciences","Yes"],["Abernethy","Nikolai","nikolai.abernethy@duke.example","Trinity College of Arts & Sciences","Yes"],["Pilkington-Sow","Evander","evander.pilkingtonsow@duke.example","Graduate School, The","Yes"],["Neuwirth","Anneliese","anneliese.neuwirth@duke.example","Pratt School of Engineering","Yes"],["Fenniman","Cordelia","cordelia.fenniman@duke.example","Pratt School of Engineering","Yes"],["Restrepo-Lund","Lachlan","lachlan.restrepolund@duke.example","Other Duke Unit","Yes"],["Hjelmslev","Emeka","emeka.hjelmslev@duke.example","Divinity School","Yes"],["Prendergast","Ezequiel","ezequiel.prendergast@duke.example","Pratt School of Engineering","Yes"],["Jorgensen-Bem","Philippa","philippa.jorgensenbem@duke.example","School of Medicine","Yes"],["Duplessis","Halvard","halvard.duplessis@duke.example","Graduate School, The","Yes"],["Chatterjee-Kohl","Theodora","theodora.chatterjeekohl@duke.example","Trinity College of Arts & Sciences","Yes"],["Jamieson-Ude","Obiageli","obiageli.jamiesonude@duke.example","School of Law","Yes"],["Hartsfield","Yolanda","yolanda.hartsfield@duke.example","Trinity College of Arts & Sciences","Yes"],["Hendriksen","Gustav","gustav.hendriksen@duke.example","Fuqua School of Business","Yes"],["Quintrell","Perpetua","perpetua.quintrell@duke.example","Trinity College of Arts & Sciences","Yes"],["Selby-Adichie","Osvaldo","osvaldo.selbyadichie@duke.example","School of Nursing","Yes"],["Dembélé-Hart","Antoinette","antoinette.dembelehart@duke.example","School of Medicine","Yes"],["Adeniran-Cole","Augustin","augustin.adenirancole@duke.example","Nicholas School of the Environment","Yes"],["Rademacher","Ngozi","ngozi.rademacher@duke.example","Trinity College of Arts & Sciences","Yes"],["Ekwueme","Simone","simone.ekwueme@example.org","External","No"],["Lautenberg","Radoslav","radoslav.lautenberg@duke.example","Sanford School of Public Policy","Yes"],["Mbeki-Rourke","Abiodun","abiodun.mbekirourke@duke.example","School of Medicine","Yes"],["Kestrelman","Bertrand","bertrand.kestrelman@duke.example","Trinity College of Arts & Sciences","Yes"],["Quaranta","Ifeoma","ifeoma.quaranta@duke.example","Pratt School of Engineering","Yes"],["Kruspe-Nwosu","Ilse","ilse.kruspenwosu@duke.example","School of Medicine","Yes"],["Bracewell","Beatrix","beatrix.bracewell@duke.example","Trinity College of Arts & Sciences","Yes"],["Beauchêne","Chidinma","chidinma.beauchene@duke.example","School of Medicine","Yes"],["Lindenbaum","Océane","oceane.lindenbaum@duke.example","Sanford School of Public Policy","Yes"],["Yarborough","Henrike","henrike.yarborough@duke.example","Graduate School, The","Yes"],["Ostrowski","Ambrose","ambrose.ostrowski@duke.example","Pratt School of Engineering","Yes"],["Rothermere","Thaddeus","thaddeus.rothermere@duke.example","School of Medicine","Yes"],["Uzoigwe","Lorcan","lorcan.uzoigwe@duke.example","Trinity College of Arts & Sciences","Yes"],["Wexler-Adeyemi","Ingrid","ingrid.wexleradeyemi@duke.example","University Institutes and Centers","Yes"],["Uttridge","Marisol","marisol.uttridge@duke.example","Trinity College of Arts & Sciences","Yes"],["Aldringham","Rosalind","rosalind.aldringham@duke.example","Nicholas School of the Environment","Yes"],["Trelawney","Kwabena","kwabena.trelawney@duke.example","Pratt School of Engineering","Yes"],["Steenkamp","Reinhold","reinhold.steenkamp@duke.example","Trinity College of Arts & Sciences","Yes"],["Grahamslaw","Wilhelmina","wilhelmina.grahamslaw@duke.example","School of Medicine","Yes"],["Marchetti-Osei","Nadira","nadira.marchettiosei@duke.example","Pratt School of Engineering","Yes"],["Tamplin","Tobias","tobias.tamplin@duke.example","School of Medicine","Yes"],["Falkenrath","Ferdinand","ferdinand.falkenrath@duke.example","Sanford School of Public Policy","Yes"],["Halvorsen-Ba","Katarina","katarina.halvorsenba@duke.example","University Initiatives & Academic Support Units","Yes"],["Everington","Zoltán","zoltan.everington@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Jastrzebski","Rafael","rafael.jastrzebski@duke.example","Graduate School, The","Yes"],["Larkspur","Cassius","cassius.larkspur@duke.example","School of Medicine","Yes"],["Skarsgård-Obi","Sunniva","sunniva.skarsgardobi@duke.example","Pratt School of Engineering","Yes"],["Breckinridge","Adaeze","adaeze.breckinridge@duke.example","Pratt School of Engineering","Yes"],["Verhoeven","Yevgeni","yevgeni.verhoeven@duke.example","School of Medicine","Yes"],["Ustinova","Xiomara","xiomara.ustinova@duke.example","Pratt School of Engineering","Yes"],["Yaroslav","Marianne","marianne.yaroslav@duke.example","Fuqua School of Business","Yes"],["Erlichman","Emmeline","emmeline.erlichman@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Dunmore","Casimir","casimir.dunmore@duke.example","Trinity College of Arts & Sciences","Yes"],["Lindqvist","Sigrid","sigrid.lindqvist@duke.example","Sanford School of Public Policy","Yes"],["Quirtland","Verity","verity.quirtland@duke.example","Fuqua School of Business","Yes"],["Pemberton-Hale","Folasade","folasade.pembertonhale@duke.example","Sanford School of Public Policy","Yes"],["Edelstein","Leontine","leontine.edelstein@duke.example","Sanford School of Public Policy","Yes"],["Bettencourt","Liesbeth","liesbeth.bettencourt@duke.example","Pratt School of Engineering","Yes"],["Muirhead-Nnamdi","Solveig","solveig.muirheadnnamdi@duke.example","Pratt School of Engineering","Yes"],["Fenwick","Marisol","marisol.fenwick@duke.example","University Institutes and Centers","Yes"],["Vestergaard","Mirembe","mirembe.vestergaard@duke.example","School of Nursing","Yes"],["Ysebaert","Babajide","babajide.ysebaert@duke.example","Fuqua School of Business","Yes"],["Lindberg-Ude","Faustina","faustina.lindbergude@duke.example","School of Law","Yes"],["Fenn","Nkechi","nkechi.fenn@duke.example","Trinity College of Arts & Sciences","Yes"],["Jelinek","Kolawole","kolawole.jelinek@duke.example","Trinity College of Arts & Sciences","Yes"],["Hollingsworth","Isolde","isolde.hollingsworth@duke.example","School of Medicine","Yes"],["Grünhagen","Adaora","adaora.grunhagen@duke.example","Sanford School of Public Policy","Yes"],["Oglethorpe","Clothilde","clothilde.oglethorpe@duke.example","Pratt School of Engineering","Yes"],["Gonzalez-Thay","Bartholomew","bartholomew.gonzalezthay@duke.example","School of Law","Yes"],["Iwuchukwu","Mattias","mattias.iwuchukwu@duke.example","Trinity College of Arts & Sciences","Yes"],["Mbaye-Winterle","Ravindra","ravindra.mbayewinterle@duke.example","Trinity College of Arts & Sciences","Yes"],["Thornbury","Aurelio","aurelio.thornbury@duke.example","Trinity College of Arts & Sciences","Yes"],["Renn","Tobias","tobias.renn@duke.example","Trinity College of Arts & Sciences","Yes"],["Jandali","Oluwaseun","oluwaseun.jandali@duke.example","Fuqua School of Business","Yes"],["Baek","Amaranta","amaranta.baek@duke.example","Fuqua School of Business","Yes"],["Vanbrugh","Desmond","desmond.vanbrugh@duke.example","Sanford School of Public Policy","Yes"],["Oosterhuis","Nikolai","nikolai.oosterhuis@duke.example","Pratt School of Engineering","Yes"],["Xhaferi","Evander","evander.xhaferi@duke.example","School of Medicine","Yes"],["Rowntree","Anneliese","anneliese.rowntree@duke.example","Other Duke Unit","Yes"],["Lyngstad","Cordelia","cordelia.lyngstad@duke.example","University Initiatives & Academic Support Units","Yes"],["Ravenscroft","Lachlan","lachlan.ravenscroft@example.org","External","No"],["Thorsby","Emeka","emeka.thorsby@duke.example","School of Medicine","Yes"],["Vanterpool","Ezequiel","ezequiel.vanterpool@duke.example","University Initiatives & Academic Support Units","Yes"],["Draycott","Philippa","philippa.draycott@duke.example","School of Medicine","Yes"],["Ottoline","Halvard","halvard.ottoline@duke.example","Pratt School of Engineering","Yes"],["Garrickson","Theodora","theodora.garrickson@duke.example","Trinity College of Arts & Sciences","Yes"],["Ubaldi","Obiageli","obiageli.ubaldi@duke.example","Pratt School of Engineering","Yes"],["Whitcombe","Yolanda","yolanda.whitcombe@duke.example","Graduate School, The","Yes"],["Nyongesa","Gustav","gustav.nyongesa@duke.example","Pratt School of Engineering","Yes"],["Zaborowski","Perpetua","perpetua.zaborowski@duke.example","Trinity College of Arts & Sciences","Yes"],["Pattinson-Ayo","Osvaldo","osvaldo.pattinsonayo@duke.example","Fuqua School of Business","Yes"],["Vercingetorix","Antoinette","antoinette.vercingetorix@duke.example","Trinity College of Arts & Sciences","Yes"],["Quaintance","Augustin","augustin.quaintance@duke.example","Divinity School","Yes"],["Ollivander","Ngozi","ngozi.ollivander@duke.example","Trinity College of Arts & Sciences","Yes"],["Yerkovich","Simone","simone.yerkovich@duke.example","School of Medicine","Yes"],["Eskildsen","Radoslav","radoslav.eskildsen@duke.example","Graduate School, The","Yes"],["Isakovic","Abiodun","abiodun.isakovic@duke.example","School of Medicine","Yes"],["Zdenek","Bertrand","bertrand.zdenek@duke.example","University Initiatives & Academic Support Units","Yes"],["Lachlan","Priya","priya.lachlan@duke.example","University Institutes and Centers","Yes"],["Fenwick","Ilse","ilse.fenwick@duke.example","School of Nursing","Yes"],["Sotomayor-Quist","Beatrix","beatrix.sotomayorquist@duke.example","School of Nursing","Yes"],["Lomborg","Chidinma","chidinma.lomborg@duke.example","Trinity College of Arts & Sciences","Yes"],["Delamere","Océane","oceane.delamere@duke.example","Nicholas School of the Environment","Yes"],["Bergstrom-Ola","Henrike","henrike.bergstromola@duke.example","University Initiatives & Academic Support Units","Yes"],["Ekwueme","Ambrose","ambrose.ekwueme@duke.example","School of Medicine","Yes"],["Lautenberg","Thaddeus","thaddeus.lautenberg@duke.example","Pratt School of Engineering","Yes"],["Mbeki-Rourke","Lorcan","lorcan.mbekirourke@duke.example","Duke Kunshan University (DKU)","Yes"],["Kestrelman","Ingrid","ingrid.kestrelman@duke.example","School of Nursing","Yes"],["Quaranta","Marisol","marisol.quaranta@duke.example","Divinity School","Yes"],["Kruspe-Nwosu","Rosalind","rosalind.kruspenwosu@duke.example","University Initiatives & Academic Support Units","Yes"],["Bracewell","Kwabena","kwabena.bracewell@duke.example","University Institutes and Centers","Yes"],["Beauchêne","Reinhold","reinhold.beauchene@duke.example","Trinity College of Arts & Sciences","Yes"],["Lindenbaum","Wilhelmina","wilhelmina.lindenbaum@duke.example","Nicholas School of the Environment","Yes"],["Yarborough","Nadira","nadira.yarborough@duke.example","Pratt School of Engineering","Yes"],["Applewhaite","Tobias","tobias.applewhaite@duke.example","Trinity College of Arts & Sciences","Yes"],["Yankovich","Ferdinand","ferdinand.yankovich@duke.example","School of Nursing","Yes"],["Oyelaran-Hume","Katarina","katarina.oyelaranhume@duke.example","Other Duke Unit","Yes"],["Fairweather","Zoltán","zoltan.fairweather@duke.example","Trinity College of Arts & Sciences","Yes"],["Hasselblad","Rafael","rafael.hasselblad@duke.example","Sanford School of Public Policy","Yes"],["Quenneville","Cassius","cassius.quenneville@duke.example","School of Medicine","Yes"],["Wildeboer","Sunniva","sunniva.wildeboer@duke.example","University Institutes and Centers","Yes"],["Rennebohm","Adaeze","adaeze.rennebohm@duke.example","Pratt School of Engineering","Yes"],["Innocenti","Yevgeni","yevgeni.innocenti@duke.example","University Institutes and Centers","Yes"],["Underhill-Osei","Xiomara","xiomara.underhillosei@duke.example","Trinity College of Arts & Sciences","Yes"],["Cunningham-Ife","Marianne","marianne.cunninghamife@duke.example","School of Medicine","Yes"],["Paik","Emmeline","emmeline.paik@duke.example","Divinity School","Yes"],["Nkemdirim","Casimir","casimir.nkemdirim@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Cazorla-Nnaji","Sigrid","sigrid.cazorlannaji@duke.example","Graduate School, The","Yes"],["Okonkwo-Sable","Verity","verity.okonkwosable@duke.example","University Initiatives & Academic Support Units","Yes"],["Zimmerli","Folasade","folasade.zimmerli@duke.example","Trinity College of Arts & Sciences","Yes"],["Swinburne","Leontine","leontine.swinburne@duke.example","Pratt School of Engineering","Yes"],["Mordaunt","Liesbeth","liesbeth.mordaunt@duke.example","Pratt School of Engineering","Yes"],["Nussbaumer","Solveig","solveig.nussbaumer@duke.example","Duke Kunshan University (DKU)","Yes"],["Gwynneth","Torvald","torvald.gwynneth@duke.example","Pratt School of Engineering","Yes"],["Mortenson","Mirembe","mirembe.mortenson@duke.example","Trinity College of Arts & Sciences","Yes"],["Sandoval-Ime","Babajide","babajide.sandovalime@duke.example","University Initiatives & Academic Support Units","Yes"],["Ashcombe","Faustina","faustina.ashcombe@duke.example","Pratt School of Engineering","Yes"],["Vandermolen","Nkechi","nkechi.vandermolen@duke.example","Trinity College of Arts & Sciences","Yes"],["Ellingsworth","Kolawole","kolawole.ellingsworth@duke.example","Sanford School of Public Policy","Yes"],["Haverkamp","Isolde","isolde.haverkamp@duke.example","School of Nursing","Yes"],["Quimby-Ade","Adaora","adaora.quimbyade@duke.example","Pratt School of Engineering","Yes"],["Broadhurst","Clothilde","clothilde.broadhurst@duke.example","Trinity College of Arts & Sciences","Yes"],["Delacroix","Bartholomew","bartholomew.delacroix@duke.example","University Initiatives & Academic Support Units","Yes"],["Thistlewood","Mattias","mattias.thistlewood@duke.example","Fuqua School of Business","Yes"],["Glazebrook","Ravindra","ravindra.glazebrook@duke.example","Pratt School of Engineering","Yes"],["Renn","Aurelio","aurelio.renn@duke.example","School of Medicine","Yes"]];
+      const DEMO_CONTACTS = [["Isakovic","Ambrose","ambrose.isakovic@duke.example","School of Medicine","Yes"],["Zdenek","Thaddeus","thaddeus.zdenek@duke.example","Fuqua School of Business","Yes"],["Ingelbrecht","Lorcan","lorcan.ingelbrecht@duke.example","University Initiatives & Academic Support Units","Yes"],["Fenwick","Ingrid","ingrid.fenwick@duke.example","Fuqua School of Business","Yes"],["Sotomayor-Quist","Marisol","marisol.sotomayorquist@duke.example","Graduate School, The","Yes"],["Lomborg","Rosalind","rosalind.lomborg@duke.example","Trinity College of Arts & Sciences","Yes"],["Delamere","Kwabena","kwabena.delamere@duke.example","Trinity College of Arts & Sciences","Yes"],["Bergstrom-Ola","Reinhold","reinhold.bergstromola@duke.example","Pratt School of Engineering","Yes"],["Okpara-Lentz","Wilhelmina","wilhelmina.okparalentz@duke.example","Trinity College of Arts & Sciences","Yes"],["Ulyanova","Nadira","nadira.ulyanova@duke.example","School of Nursing","Yes"],["Allingham","Tobias","tobias.allingham@duke.example","School of Medicine","Yes"],["Achterberg","Ferdinand","ferdinand.achterberg@duke.example","Pratt School of Engineering","Yes"],["Vasilenko","Katarina","katarina.vasilenko@duke.example","Sanford School of Public Policy","Yes"],["Castaneda-Roos","Zoltán","zoltan.castanedaroos@duke.example","Fuqua School of Business","Yes"],["Villalobos-Fenn","Rafael","rafael.villalobosfenn@duke.example","Pratt School of Engineering","Yes"],["Grenfell-Oba","Cassius","cassius.grenfelloba@duke.example","Trinity College of Arts & Sciences","Yes"],["Ryszard","Sunniva","sunniva.ryszard@duke.example","Trinity College of Arts & Sciences","Yes"],["Kowalczyk-Ade","Adaeze","adaeze.kowalczykade@duke.example","Trinity College of Arts & Sciences","Yes"],["Mainwaring","Yevgeni","yevgeni.mainwaring@duke.example","University Institutes and Centers","Yes"],["Janowitz","Xiomara","xiomara.janowitz@duke.example","University Institutes and Centers","Yes"],["Drummond-Iyer","Marianne","marianne.drummondiyer@duke.example","Sanford School of Public Policy","Yes"],["Lemercier","Emmeline","emmeline.lemercier@duke.example","School of Medicine","Yes"],["Nordstrand","Casimir","casimir.nordstrand@duke.example","Divinity School","Yes"],["Zabriskie","Sigrid","sigrid.zabriskie@duke.example","Trinity College of Arts & Sciences","Yes"],["Kestenbaum","Verity","verity.kestenbaum@duke.example","Graduate School, The","Yes"],["Carmichael-Efe","Folasade","folasade.carmichaelefe@duke.example","School of Medicine","Yes"],["Fothergill","Leontine","leontine.fothergill@duke.example","Graduate School, The","Yes"],["Fontanella","Liesbeth","liesbeth.fontanella@duke.example","University Institutes and Centers","Yes"],["Danziger","Solveig","solveig.danziger@duke.example","Sanford School of Public Policy","Yes"],["Wrightsman","Torvald","torvald.wrightsman@duke.example","Graduate School, The","Yes"],["Jourdain","Mirembe","mirembe.jourdain@duke.example","School of Medicine","Yes"],["Krisanthemum","Babajide","babajide.krisanthemum@duke.example","School of Medicine","Yes"],["Zetterlund","Faustina","faustina.zetterlund@duke.example","Sanford School of Public Policy","Yes"],["Ashworth-Dike","Nkechi","nkechi.ashworthdike@duke.example","Trinity College of Arts & Sciences","Yes"],["Ibarruri","Kolawole","kolawole.ibarruri@duke.example","Pratt School of Engineering","Yes"],["Stavropoulos","Isolde","isolde.stavropoulos@duke.example","Graduate School, The","Yes"],["Fitzwilliam","Adaora","adaora.fitzwilliam@duke.example","Trinity College of Arts & Sciences","Yes"],["Novotny","Clothilde","clothilde.novotny@duke.example","Fuqua School of Business","Yes"],["Quennell","Bartholomew","bartholomew.quennell@duke.example","School of Medicine","Yes"],["Lindegaard","Mattias","mattias.lindegaard@duke.example","University Institutes and Centers","Yes"],["Wetherington","Ravindra","ravindra.wetherington@duke.example","Pratt School of Engineering","Yes"],["Eichenwald","Aurelio","aurelio.eichenwald@duke.example","Graduate School, The","Yes"],["Kingscote","Kolawole","kolawole.kingscote@duke.example","Sanford School of Public Policy","Yes"],["Marchbanks","Oluwaseun","oluwaseun.marchbanks@duke.example","School of Medicine","Yes"],["Kirkbride","Amaranta","amaranta.kirkbride@duke.example","Other Duke Unit","Yes"],["Nkosi-Reinholt","Desmond","desmond.nkosireinholt@duke.example","Trinity College of Arts & Sciences","Yes"],["Abernethy","Nikolai","nikolai.abernethy@duke.example","Trinity College of Arts & Sciences","Yes"],["Pilkington-Sow","Evander","evander.pilkingtonsow@duke.example","Graduate School, The","Yes"],["Neuwirth","Anneliese","anneliese.neuwirth@duke.example","Pratt School of Engineering","Yes"],["Fenniman","Cordelia","cordelia.fenniman@duke.example","Pratt School of Engineering","Yes"],["Restrepo-Lund","Lachlan","lachlan.restrepolund@duke.example","Other Duke Unit","Yes"],["Hjelmslev","Emeka","emeka.hjelmslev@duke.example","Divinity School","Yes"],["Prendergast","Ezequiel","ezequiel.prendergast@duke.example","Pratt School of Engineering","Yes"],["Jorgensen-Bem","Philippa","philippa.jorgensenbem@duke.example","School of Medicine","Yes"],["Duplessis","Halvard","halvard.duplessis@duke.example","Graduate School, The","Yes"],["Chatterjee-Kohl","Theodora","theodora.chatterjeekohl@duke.example","Trinity College of Arts & Sciences","Yes"],["Jamieson-Ude","Obiageli","obiageli.jamiesonude@duke.example","School of Law","Yes"],["Hartsfield","Peregrine","peregrine.hartsfield@duke.example","Trinity College of Arts & Sciences","Yes"],["Hendriksen","Gustav","gustav.hendriksen@duke.example","Fuqua School of Business","Yes"],["Quintrell","Perpetua","perpetua.quintrell@duke.example","Trinity College of Arts & Sciences","Yes"],["Selby-Adichie","Osvaldo","osvaldo.selbyadichie@duke.example","School of Nursing","Yes"],["Dembélé-Sandqvist","Antoinette","antoinette.dembelesandqvist@duke.example","School of Medicine","Yes"],["Adeniran-Cole","Augustin","augustin.adenirancole@duke.example","Nicholas School of the Environment","Yes"],["Rademacher","Ngozi","ngozi.rademacher@duke.example","Trinity College of Arts & Sciences","Yes"],["Ekwueme","Chidubem","chidubem.ekwueme@example.org","External","No"],["Lautenberg","Radoslav","radoslav.lautenberg@duke.example","Sanford School of Public Policy","Yes"],["Mbeki-Rourke","Abiodun","abiodun.mbekirourke@duke.example","School of Medicine","Yes"],["Kestrelman","Bertrand","bertrand.kestrelman@duke.example","Trinity College of Arts & Sciences","Yes"],["Quaranta","Ifeoma","ifeoma.quaranta@duke.example","Pratt School of Engineering","Yes"],["Kruspe-Nwosu","Ilse","ilse.kruspenwosu@duke.example","School of Medicine","Yes"],["Bracewell","Beatrix","beatrix.bracewell@duke.example","Trinity College of Arts & Sciences","Yes"],["Beauchêne","Chidinma","chidinma.beauchene@duke.example","School of Medicine","Yes"],["Lindenbaum","Océane","oceane.lindenbaum@duke.example","Sanford School of Public Policy","Yes"],["Yarborough","Henrike","henrike.yarborough@duke.example","Graduate School, The","Yes"],["Ostrowski","Ambrose","ambrose.ostrowski@duke.example","Pratt School of Engineering","Yes"],["Rothermere","Thaddeus","thaddeus.rothermere@duke.example","School of Medicine","Yes"],["Uzoigwe","Lorcan","lorcan.uzoigwe@duke.example","Trinity College of Arts & Sciences","Yes"],["Wexler-Adeyemi","Ingrid","ingrid.wexleradeyemi@duke.example","University Institutes and Centers","Yes"],["Uttridge","Marisol","marisol.uttridge@duke.example","Trinity College of Arts & Sciences","Yes"],["Aldringham","Rosalind","rosalind.aldringham@duke.example","Nicholas School of the Environment","Yes"],["Trelawney","Kwabena","kwabena.trelawney@duke.example","Pratt School of Engineering","Yes"],["Steenkamp","Reinhold","reinhold.steenkamp@duke.example","Trinity College of Arts & Sciences","Yes"],["Grahamslaw","Wilhelmina","wilhelmina.grahamslaw@duke.example","School of Medicine","Yes"],["Marchetti-Osei","Nadira","nadira.marchettiosei@duke.example","Pratt School of Engineering","Yes"],["Tamplin","Tobias","tobias.tamplin@duke.example","School of Medicine","Yes"],["Falkenrath","Ferdinand","ferdinand.falkenrath@duke.example","Sanford School of Public Policy","Yes"],["Halvorsen-Ba","Katarina","katarina.halvorsenba@duke.example","University Initiatives & Academic Support Units","Yes"],["Everington","Zoltán","zoltan.everington@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Jastrzebski","Rafael","rafael.jastrzebski@duke.example","Graduate School, The","Yes"],["Larkspur","Cassius","cassius.larkspur@duke.example","School of Medicine","Yes"],["Skarsgård-Obi","Sunniva","sunniva.skarsgardobi@duke.example","Pratt School of Engineering","Yes"],["Breckinridge","Adaeze","adaeze.breckinridge@duke.example","Pratt School of Engineering","Yes"],["Verhoeven","Yevgeni","yevgeni.verhoeven@duke.example","School of Medicine","Yes"],["Ustinova","Xiomara","xiomara.ustinova@duke.example","Pratt School of Engineering","Yes"],["Yaroslav","Marianne","marianne.yaroslav@duke.example","Fuqua School of Business","Yes"],["Erlichman","Emmeline","emmeline.erlichman@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Dunmore","Casimir","casimir.dunmore@duke.example","Trinity College of Arts & Sciences","Yes"],["Lindqvist","Sigrid","sigrid.lindqvist@duke.example","Sanford School of Public Policy","Yes"],["Quirtland","Verity","verity.quirtland@duke.example","Fuqua School of Business","Yes"],["Pemberton-Hale","Folasade","folasade.pembertonhale@duke.example","Sanford School of Public Policy","Yes"],["Edelstein","Leontine","leontine.edelstein@duke.example","Sanford School of Public Policy","Yes"],["Bettencourt","Liesbeth","liesbeth.bettencourt@duke.example","Pratt School of Engineering","Yes"],["Muirhead-Nnamdi","Solveig","solveig.muirheadnnamdi@duke.example","Pratt School of Engineering","Yes"],["Fenwick","Marisol","marisol.fenwick@duke.example","University Institutes and Centers","Yes"],["Vestergaard","Mirembe","mirembe.vestergaard@duke.example","School of Nursing","Yes"],["Ysebaert","Babajide","babajide.ysebaert@duke.example","Fuqua School of Business","Yes"],["Lindberg-Ude","Faustina","faustina.lindbergude@duke.example","School of Law","Yes"],["Fenn","Nkechi","nkechi.fenn@duke.example","Trinity College of Arts & Sciences","Yes"],["Jelinek","Kolawole","kolawole.jelinek@duke.example","Trinity College of Arts & Sciences","Yes"],["Hollingsworth","Isolde","isolde.hollingsworth@duke.example","School of Medicine","Yes"],["Grünhagen","Adaora","adaora.grunhagen@duke.example","Sanford School of Public Policy","Yes"],["Oglethorpe","Clothilde","clothilde.oglethorpe@duke.example","Pratt School of Engineering","Yes"],["Gonzalez-Thay","Bartholomew","bartholomew.gonzalezthay@duke.example","School of Law","Yes"],["Iwuchukwu","Mattias","mattias.iwuchukwu@duke.example","Trinity College of Arts & Sciences","Yes"],["Mbaye-Winterle","Ravindra","ravindra.mbayewinterle@duke.example","Trinity College of Arts & Sciences","Yes"],["Thornbury","Aurelio","aurelio.thornbury@duke.example","Trinity College of Arts & Sciences","Yes"],["Renn","Tobias","tobias.renn@duke.example","Trinity College of Arts & Sciences","Yes"],["Jandali","Oluwaseun","oluwaseun.jandali@duke.example","Fuqua School of Business","Yes"],["Baek","Amaranta","amaranta.baek@duke.example","Fuqua School of Business","Yes"],["Vanbrugh","Desmond","desmond.vanbrugh@duke.example","Sanford School of Public Policy","Yes"],["Oosterhuis","Nikolai","nikolai.oosterhuis@duke.example","Pratt School of Engineering","Yes"],["Xhaferi","Evander","evander.xhaferi@duke.example","School of Medicine","Yes"],["Rowntree","Anneliese","anneliese.rowntree@duke.example","Other Duke Unit","Yes"],["Lyngstad","Cordelia","cordelia.lyngstad@duke.example","University Initiatives & Academic Support Units","Yes"],["Ravenscroft","Lachlan","lachlan.ravenscroft@example.org","External","No"],["Thorsby","Emeka","emeka.thorsby@duke.example","School of Medicine","Yes"],["Vanterpool","Ezequiel","ezequiel.vanterpool@duke.example","University Initiatives & Academic Support Units","Yes"],["Draycott","Philippa","philippa.draycott@duke.example","School of Medicine","Yes"],["Ottoline","Halvard","halvard.ottoline@duke.example","Pratt School of Engineering","Yes"],["Garrickson","Theodora","theodora.garrickson@duke.example","Trinity College of Arts & Sciences","Yes"],["Ubaldi","Obiageli","obiageli.ubaldi@duke.example","Pratt School of Engineering","Yes"],["Whitcombe","Barnaby","barnaby.whitcombe@duke.example","Graduate School, The","Yes"],["Nyongesa","Gustav","gustav.nyongesa@duke.example","Pratt School of Engineering","Yes"],["Zaborowski","Perpetua","perpetua.zaborowski@duke.example","Trinity College of Arts & Sciences","Yes"],["Pattinson-Ayo","Osvaldo","osvaldo.pattinsonayo@duke.example","Fuqua School of Business","Yes"],["Vercingetorix","Antoinette","antoinette.vercingetorix@duke.example","Trinity College of Arts & Sciences","Yes"],["Quaintance","Augustin","augustin.quaintance@duke.example","Divinity School","Yes"],["Ollivander","Ngozi","ngozi.ollivander@duke.example","Trinity College of Arts & Sciences","Yes"],["Yerkovich","Bogumil","bogumil.yerkovich@duke.example","School of Medicine","Yes"],["Eskildsen","Radoslav","radoslav.eskildsen@duke.example","Graduate School, The","Yes"],["Isakovic","Abiodun","abiodun.isakovic@duke.example","School of Medicine","Yes"],["Zdenek","Bertrand","bertrand.zdenek@duke.example","University Initiatives & Academic Support Units","Yes"],["Lachlan","Priya","priya.lachlan@duke.example","University Institutes and Centers","Yes"],["Fenwick","Ilse","ilse.fenwick@duke.example","School of Nursing","Yes"],["Sotomayor-Quist","Beatrix","beatrix.sotomayorquist@duke.example","School of Nursing","Yes"],["Lomborg","Chidinma","chidinma.lomborg@duke.example","Trinity College of Arts & Sciences","Yes"],["Delamere","Océane","oceane.delamere@duke.example","Nicholas School of the Environment","Yes"],["Bergstrom-Ola","Henrike","henrike.bergstromola@duke.example","University Initiatives & Academic Support Units","Yes"],["Ekwueme","Ambrose","ambrose.ekwueme@duke.example","School of Medicine","Yes"],["Lautenberg","Thaddeus","thaddeus.lautenberg@duke.example","Pratt School of Engineering","Yes"],["Mbeki-Rourke","Lorcan","lorcan.mbekirourke@duke.example","Duke Kunshan University (DKU)","Yes"],["Kestrelman","Ingrid","ingrid.kestrelman@duke.example","School of Nursing","Yes"],["Quaranta","Marisol","marisol.quaranta@duke.example","Divinity School","Yes"],["Kruspe-Nwosu","Rosalind","rosalind.kruspenwosu@duke.example","University Initiatives & Academic Support Units","Yes"],["Bracewell","Kwabena","kwabena.bracewell@duke.example","University Institutes and Centers","Yes"],["Beauchêne","Reinhold","reinhold.beauchene@duke.example","Trinity College of Arts & Sciences","Yes"],["Lindenbaum","Wilhelmina","wilhelmina.lindenbaum@duke.example","Nicholas School of the Environment","Yes"],["Yarborough","Nadira","nadira.yarborough@duke.example","Pratt School of Engineering","Yes"],["Applewhaite","Tobias","tobias.applewhaite@duke.example","Trinity College of Arts & Sciences","Yes"],["Yankovich","Ferdinand","ferdinand.yankovich@duke.example","School of Nursing","Yes"],["Oyelaran-Hume","Katarina","katarina.oyelaranhume@duke.example","Other Duke Unit","Yes"],["Fairweather","Zoltán","zoltan.fairweather@duke.example","Trinity College of Arts & Sciences","Yes"],["Hasselblad","Rafael","rafael.hasselblad@duke.example","Sanford School of Public Policy","Yes"],["Quenneville","Cassius","cassius.quenneville@duke.example","School of Medicine","Yes"],["Wildeboer","Sunniva","sunniva.wildeboer@duke.example","University Institutes and Centers","Yes"],["Rennebohm","Adaeze","adaeze.rennebohm@duke.example","Pratt School of Engineering","Yes"],["Innocenti","Yevgeni","yevgeni.innocenti@duke.example","University Institutes and Centers","Yes"],["Underhill-Osei","Xiomara","xiomara.underhillosei@duke.example","Trinity College of Arts & Sciences","Yes"],["Cunningham-Ife","Marianne","marianne.cunninghamife@duke.example","School of Medicine","Yes"],["Paik","Emmeline","emmeline.paik@duke.example","Divinity School","Yes"],["Nkemdirim","Casimir","casimir.nkemdirim@duke.example","Health, Wellness, and Physical Education (HWPE)","Yes"],["Cazorla-Nnaji","Sigrid","sigrid.cazorlannaji@duke.example","Graduate School, The","Yes"],["Okonkwo-Sable","Verity","verity.okonkwosable@duke.example","University Initiatives & Academic Support Units","Yes"],["Zimmerli","Folasade","folasade.zimmerli@duke.example","Trinity College of Arts & Sciences","Yes"],["Swinburne","Leontine","leontine.swinburne@duke.example","Pratt School of Engineering","Yes"],["Mordaunt","Liesbeth","liesbeth.mordaunt@duke.example","Pratt School of Engineering","Yes"],["Nussbaumer","Solveig","solveig.nussbaumer@duke.example","Duke Kunshan University (DKU)","Yes"],["Gwynneth","Torvald","torvald.gwynneth@duke.example","Pratt School of Engineering","Yes"],["Mortenson","Mirembe","mirembe.mortenson@duke.example","Trinity College of Arts & Sciences","Yes"],["Sandoval-Ime","Babajide","babajide.sandovalime@duke.example","University Initiatives & Academic Support Units","Yes"],["Ashcombe","Faustina","faustina.ashcombe@duke.example","Pratt School of Engineering","Yes"],["Vandermolen","Nkechi","nkechi.vandermolen@duke.example","Trinity College of Arts & Sciences","Yes"],["Ellingsworth","Kolawole","kolawole.ellingsworth@duke.example","Sanford School of Public Policy","Yes"],["Haverkamp","Isolde","isolde.haverkamp@duke.example","School of Nursing","Yes"],["Quimby-Ade","Adaora","adaora.quimbyade@duke.example","Pratt School of Engineering","Yes"],["Broadhurst","Clothilde","clothilde.broadhurst@duke.example","Trinity College of Arts & Sciences","Yes"],["Delacroix","Bartholomew","bartholomew.delacroix@duke.example","University Initiatives & Academic Support Units","Yes"],["Thistlewood","Mattias","mattias.thistlewood@duke.example","Fuqua School of Business","Yes"],["Glazebrook","Ravindra","ravindra.glazebrook@duke.example","Pratt School of Engineering","Yes"],["Renn","Aurelio","aurelio.renn@duke.example","School of Medicine","Yes"]];
       let knownContacts = [],
         recentEntries = [];
 
-      function parseCSV(t) {
-        const R = [];
-        let c = "",
-          q = false,
-          r = [];
-        for (let i = 0; i < t.length; i++) {
-          const x = t[i];
-          if (q) {
-            if (x === '"' && t[i + 1] === '"') {
-              c += '"';
-              i++;
-            } else if (x === '"') q = false;
-            else c += x;
-          } else {
-            if (x === '"') q = true;
-            else if (x === ",") {
-              r.push(c.trim());
-              c = "";
-            } else if (x === "\n" || (x === "\r" && t[i + 1] === "\n")) {
-              r.push(c.trim());
-              c = "";
-              if (r.some((v) => v)) R.push(r);
-              r = [];
-              if (x === "\r") i++;
-            } else c += x;
-          }
-        }
-        if (c || r.length) {
-          r.push(c.trim());
-          if (r.some((v) => v)) R.push(r);
-        }
-        return R;
-      }
-      function extCol(rows, i) {
-        return rows
-          .slice(2)
-          .map((r) => (r[i] || "").trim())
-          .filter((v) => v);
-      }
-      async function fetchCSV(gid) {
-        const r = await fetch(
-          `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${gid}`,
-        );
-        if (!r.ok) throw new Error(r.status);
-        return parseCSV(await r.text());
+      /* One payload shape, two sources. Live: injected by Router.gs at serve
+         time from fdcBuildQuickLogPayload_() (QuickLogData.gs). Demo: the
+         sentinel was never replaced, so DEMO_PAYLOAD stands in. The shape is
+         identical, so both states run one code path, and the live-mode
+         harness, which injects this page's own DEMO_PAYLOAD, exercises the
+         live shape. contacts reuses DEMO_CONTACTS as it stands: the gate's
+         name extraction and coherence checks read that literal. */
+      const DEMO_PAYLOAD = {
+        meta: { mode: "demo", homeUrl: "index.html" },
+        lists: {
+          engagementTypes: ENGAGEMENT_TYPES.slice(),
+          topicAreas: TOPIC_AREAS.slice(),
+          facDevPrograms: [],
+          dukeSchools: DUKE_SCHOOLS.slice(),
+          staff: DEMO_STAFF.slice(),
+        },
+        contacts: DEMO_CONTACTS,
+        recent: [],
+      };
+      const DATA = DEMO_MODE ? DEMO_PAYLOAD : INJECTED_PAYLOAD;
+
+      /* Every sheet value that reaches markup goes through esc(). Intake and
+         Contacts text is typed by people, and a stray angle bracket in a note
+         must render as text, never as an element (step 7 review, finding 1). */
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
-      async function loadLookups() {
-        if (SPREADSHEET_ID === "YOUR_SPREADSHEET_ID_HERE") {
-          STAFF = DEMO_STAFF.slice();
-          return;
-        }
-        try {
-          const R = await fetchCSV(LOOKUPS_GID);
-          const e = extCol(R, 1),
-            t = extCol(R, 3),
-            p = extCol(R, 4),
-            s = extCol(R, 5),
-            st = extCol(R, 7),
-            em = extCol(R, 8);
-          if (e.length) ENGAGEMENT_TYPES = e;
-          if (t.length) TOPIC_AREAS = t;
-          if (p.length) FAC_DEV_PROGRAMS = p;
-          if (s.length) DUKE_SCHOOLS = s;
-          if (st.length) {
-            STAFF = st;
-            STAFF_EMAILS = {};
-            st.forEach((n, i) => {
-              if (em[i]) STAFF_EMAILS[n] = em[i];
-            });
-          } else {
-            // The fetch succeeded and column 7 came back empty. An empty roster
-            // is not a roster, and must not be reported as one.
-            staffLoadFailed = true;
+      /* google.script.run as a promise. Never reached in demo mode: the
+         explicit check turns a missing server into a readable error. */
+      function serverCall(fn, arg) {
+        return new Promise(function (resolve, reject) {
+          if (typeof google === "undefined" || !google.script || !google.script.run) {
+            reject(new Error("No server connection is available from this page."));
+            return;
           }
-        } catch (e) {
-          console.warn("Lookups:", e);
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(function (e) {
+              reject(new Error(e && e.message ? e.message : String(e)));
+            });
+          if (arg === undefined) runner[fn]();
+          else runner[fn](arg);
+        });
+      }
+
+      function loadLookups() {
+        const L = DATA.lists || {};
+        if (L.engagementTypes && L.engagementTypes.length) ENGAGEMENT_TYPES = L.engagementTypes;
+        if (L.topicAreas && L.topicAreas.length) TOPIC_AREAS = L.topicAreas;
+        if (L.facDevPrograms && L.facDevPrograms.length) FAC_DEV_PROGRAMS = L.facDevPrograms;
+        if (L.dukeSchools && L.dukeSchools.length) DUKE_SCHOOLS = L.dukeSchools;
+        if (L.staff && L.staff.length) {
+          STAFF = L.staff.slice();
+        } else {
+          // The server read Lookups and found no staff. An empty roster is not
+          // a roster, and must not be reported as one.
           staffLoadFailed = true;
         }
       }
-      async function loadContacts() {
-        if (SPREADSHEET_ID === "YOUR_SPREADSHEET_ID_HERE") {
-          knownContacts = DEMO_CONTACTS.map(function (r) {
-            return { lastName: r[0], firstName: r[1], email: r[2], school: r[3], internal: r[4] };
-          });
-          return;
-        }
-        if (CONTACTS_GID === "YOUR_CONTACTS_GID_HERE") return;
-        try {
-          const R = await fetchCSV(CONTACTS_GID);
-          if (R.length < 3) return;
-          let hI = 0;
-          if (R.length > 1 && R[1].filter((c) => c).length > R[0].filter((c) => c).length) hI = 1;
-          const h = R[hI].map((x) => (x || "").trim().toLowerCase()),
-            d = R.slice(hI + 1);
-          const fc = (...k) => h.findIndex((x) => k.some((kk) => x.includes(kk)));
-          const cL = fc("last name"),
-            cF = fc("first name"),
-            cE = fc("preferred email", "email"),
-            cS = fc("parent org", "school"),
-            cI = fc("internal");
-          knownContacts = d
-            .map((r) => ({
-              lastName: (r[cL] || "").trim(),
-              firstName: (r[cF] || "").trim(),
-              email: (r[cE] || "").trim(),
-              school: cS >= 0 ? (r[cS] || "").trim() : "",
-              internal: cI >= 0 ? (r[cI] || "").trim() : "",
-            }))
-            .filter((c) => c.lastName);
-        } catch (e) {
-          console.warn("Contacts:", e);
-        }
+      function loadContacts() {
+        knownContacts = (DATA.contacts || []).map(function (r) {
+          return { lastName: r[0], firstName: r[1], email: r[2], school: r[3], internal: r[4] };
+        });
       }
-      async function loadRecentRaw() {
-        if (SPREADSHEET_ID === "YOUR_SPREADSHEET_ID_HERE") return;
-        try {
-          const R = await fetchCSV(QUICKLOG_GID);
-          if (R.length < 2) {
-            recentEntries = [];
-            return;
-          }
-          const h = R[0].map((x) => (x || "").trim()),
-            d = R.slice(1);
-          recentEntries = d
-            .map((r) => {
-              const o = {};
-              h.forEach((hh, i) => {
-                o[hh] = (r[i] || "").trim();
-              });
-              return o;
-            })
-            .filter((o) => Object.values(o).some((v) => v));
-          const cut = new Date();
-          cut.setDate(cut.getDate() - 7);
-          recentEntries = recentEntries.filter((e) => {
-            const dd = e["Date"] || e["Timestamp"] || "";
-            if (!dd) return true;
-            const p = new Date(dd);
-            return !isNaN(p) && p >= cut;
-          });
-        } catch (e) {
+      function applyRecent(rows) {
+        recentEntries = Array.isArray(rows) ? rows : [];
+      }
+      // Seven days of Intake, already filtered and stringified by the server.
+      function loadRecent() {
+        applyRecent(DATA.recent);
+      }
+      function refreshRecent() {
+        if (DEMO_MODE) return Promise.resolve();
+        return serverCall("fdcQuickLogRecent").then(applyRecent, function (e) {
           console.warn("Recent:", e);
-        }
+        });
       }
 
       let currentStep = 1,
@@ -1183,7 +1123,7 @@
         document.getElementById("tabRecent").classList.toggle("active", m === "recent");
         document.getElementById("formMode").classList.toggle("hidden", m !== "form");
         document.getElementById("recentMode").classList.toggle("hidden", m !== "recent");
-        if (m === "recent") loadRecentRaw().then(renderRecent);
+        if (m === "recent") refreshRecent().then(renderRecent);
       }
       function renderRecent() {
         const f = document.getElementById("recentStaffFilter").value;
@@ -1195,7 +1135,10 @@
           `${E.length} ${E.length === 1 ? "entry" : "entries"} in last 7 days`;
         const el = document.getElementById("recentList");
         if (!E.length) {
-          el.innerHTML = '<div class="ql-empty">No entries found for this period.</div>';
+          const unread = (DATA.meta && DATA.meta.warnings || []).indexOf("recent") !== -1;
+          el.innerHTML = unread
+            ? '<div class="ql-empty">Recent entries could not be read, so duplicate checking is off. Submitting still works.</div>'
+            : '<div class="ql-empty">No entries found for this period.</div>';
           return;
         }
         el.innerHTML = E.slice()
@@ -1213,7 +1156,7 @@
                   .join(" · ")
               : [e["Primary Event Topic"], e["Event Topic"]].filter(Boolean).join(" · ");
             const n = e["Notes"] || e["Event Notes"] || "";
-            return `<div class="ql-entry-card"><div class="ql-entry-top"><div><span class="ql-entry-name">${nm}</span><span class="ql-entry-badge ${bc}">${bt}</span></div><span class="ql-entry-date">${e["Date"] || ""}</span></div><div class="ql-entry-detail">${det || "—"}</div><div class="ql-entry-staff">Logged by ${e["Staff Member"] || "—"}</div>${n ? `<div class="ql-entry-notes">${n}</div>` : ""}</div>`;
+            return `<div class="ql-entry-card"><div class="ql-entry-top"><div><span class="ql-entry-name">${esc(nm)}</span><span class="ql-entry-badge ${bc}">${bt}</span></div><span class="ql-entry-date">${esc(e["Date"] || "")}</span></div><div class="ql-entry-detail">${esc(det || "—")}</div><div class="ql-entry-staff">Logged by ${esc(e["Staff Member"] || "—")}</div>${n ? `<div class="ql-entry-notes">${esc(n)}</div>` : ""}</div>`;
           })
           .join("");
       }
@@ -1234,7 +1177,7 @@
         L.innerHTML = m
           .map(
             (c, i) =>
-              `<div class="ql-suggest-item" onclick="pickContact(${i})"><div class="ql-suggest-name">${c.lastName}, ${c.firstName}</div><div class="ql-suggest-detail">${c.email}${c.school ? " · " + c.school : ""}</div></div>`,
+              `<div class="ql-suggest-item" onclick="pickContact(${i})"><div class="ql-suggest-name">${esc(c.lastName)}, ${esc(c.firstName)}</div><div class="ql-suggest-detail">${esc(c.email)}${c.school ? " · " + esc(c.school) : ""}</div></div>`,
           )
           .join("");
         L._m = m;
@@ -1317,7 +1260,21 @@
 
       function buildSelect(id, label, opts, key, req, ph) {
         document.getElementById(id).innerHTML =
-          `<label class="ql-label">${label}${req ? '<span class="req">*</span>' : ""}</label><div class="ql-select-wrap"><div class="ql-select-trigger placeholder" id="sel_${key}" onclick="toggleDD('${key}')"><span id="sel_${key}_text">${ph || "Select..."}</span><svg class="ql-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4L6 8L10 4" stroke="#64748b" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ql-dropdown" id="dd_${key}">${opts.map((o) => `<div class="ql-dropdown-item" onclick="selOpt('${key}',\`${o.replace(/`/g, "")}\`,this)">${o}</div>`).join("")}</div></div>`;
+          `<label class="ql-label">${label}${req ? '<span class="req">*</span>' : ""}</label><div class="ql-select-wrap"><div class="ql-select-trigger placeholder" id="sel_${key}" onclick="toggleDD('${key}')"><span id="sel_${key}_text">${ph || "Select..."}</span><svg class="ql-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4L6 8L10 4" stroke="#64748b" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ql-dropdown" id="dd_${key}"></div></div>`;
+        // The shell above is built from this file's own strings (label, key,
+        // placeholder). The options are sheet values, so they are built as
+        // nodes, never as markup or as handler text: HTML-escaping cannot
+        // protect a value inside an onclick template literal (review v2, 2).
+        const dd = document.getElementById("dd_" + key);
+        opts.forEach(function (o) {
+          const item = document.createElement("div");
+          item.className = "ql-dropdown-item";
+          item.textContent = o;
+          item.addEventListener("click", function () {
+            selOpt(key, o, item);
+          });
+          dd.appendChild(item);
+        });
       }
       function staffPlaceholder() {
         if (STAFF.length) return "Select staff member";
@@ -1459,7 +1416,6 @@
           formData.eventAttendees = document.getElementById("eventAttendees").value;
           formData.eventNotes = document.getElementById("evtNotes").value;
         }
-        formData.staffEmail = STAFF_EMAILS[formData.staffMember] || "";
       }
       async function submitForm() {
         const btn =
@@ -1470,20 +1426,24 @@
         btn.innerHTML = '<span class="ql-busy"></span>Submitting...';
         document.getElementById("errorBanner").classList.remove("visible");
         try {
-          if (APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_URL_HERE") {
+          if (DEMO_MODE) {
             await new Promise((r) => setTimeout(r, 800));
           } else {
-            await fetch(APPS_SCRIPT_URL, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(formData),
-            });
+            // Resolves only once the row is written (fdcQuickLogSubmit). The
+            // no-cors POST this replaces showed success whether or not it was.
+            await serverCall("fdcQuickLogSubmit", formData);
           }
           showSuccess();
+          // So a second entry for the same person and date is caught too.
+          refreshRecent();
         } catch (e) {
+          // "May not": a failure can arrive after the row was written. Refresh
+          // Recent, so a retry of an entry that did land is caught as a duplicate.
+          refreshRecent();
           document.getElementById("errorBanner").textContent =
-            "Something went wrong. Please try again.";
+            "Something went wrong, and the entry may not have been recorded. " +
+            "Check Recent Entries before trying again." +
+            (e && e.message ? " (" + e.message + ")" : "");
           document.getElementById("errorBanner").classList.add("visible");
           btn.disabled = false;
           btn.textContent = "Submit Entry";
@@ -1509,13 +1469,22 @@
    demo mode and asserted the banner was PRESENT; nothing asserted it was
    absent when configured. */
       function hideDemoBannerIfLive() {
-        if (
-          APPS_SCRIPT_URL !== "YOUR_APPS_SCRIPT_URL_HERE" &&
-          SPREADSHEET_ID !== "YOUR_SPREADSHEET_ID_HERE"
-        ) {
+        if (!DEMO_MODE) {
           const b = document.querySelector(".demo-banner");
           if (b) b.remove();
         }
+      }
+      /* Live: the absolute front-page URL from the payload. Relative would
+         resolve against the sandbox frame's origin (§C7). Demo keeps the
+         relative index.html already in the markup. */
+      function applyHomeLink() {
+        const a = document.querySelector("a.ql-home-btn");
+        const url = DATA.meta && DATA.meta.homeUrl;
+        if (!a || DEMO_MODE) return;
+        // Live with no URL: hide the button rather than leave a relative href
+        // that would resolve against the sandbox frame.
+        if (url) a.setAttribute("href", url);
+        else a.style.display = "none";
       }
       function resetForm() {
         formData = {
@@ -1604,8 +1573,11 @@
       }
       document.addEventListener("DOMContentLoaded", async function () {
         hideDemoBannerIfLive();
+        applyHomeLink();
         document.getElementById("dateInput").value = formData.date;
-        await Promise.all([loadLookups(), loadContacts(), loadRecentRaw()]);
+        loadLookups();
+        loadContacts();
+        loadRecent();
         buildSelect("staffField", "Your Name", STAFF, "staffMember", true, staffPlaceholder());
         buildSelect(
           "schoolField",

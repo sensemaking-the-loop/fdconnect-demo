@@ -1417,7 +1417,7 @@ function renderSingleProgramCard(name, progEngagements, contactRankMap) {
     </div>`;
   }).join('');
 
-  // By Rank (via Contacts join; falls back to rank on engagement itself if present)
+  // By Rank (via Contacts join; the engagement's own rank is the fallback, if present)
   const rankCounts = {};
   progEngagements.forEach(e => {
     const cid = getField(e, 'Contact ID');
