@@ -1,18 +1,18 @@
 {
   "schema": "fdconnect-demo-provenance/1",
-  "generated_at": "2026-11-13T19:21:53+00:00",
+  "generated_at": "2026-12-07T23:42:05+00:00",
   "source": {
-    "commit": "2bb6d613c68c74e3eadae866db1681cea7246a0e",
-    "commit_short": "2bb6d613",
+    "commit": "49184591fd9e11ec97d1b271b2cdf751390db516",
+    "commit_short": "49184591",
     "branch": "main",
-    "committed_at": "2026-11-13T11:35:46-05:00",
+    "committed_at": "2026-12-07T18:32:14-05:00",
     "tree_clean": true,
     "note": "Commit in the private canonical repository. Recorded so the team can identify the exact source state; it grants no access. The remote URL is deliberately omitted."
   },
   "derivation": {
     "deriver": {
-      "path": "tools/derive_demo_v14.py",
-      "sha256": "74496ddfb85a340cba0b7e0b662a567f33e9f5b59c83d715b6b76fde6775f888"
+      "path": "tools/derive_demo_v15.py",
+      "sha256": "369e975ad255605df38b04ebfba97245c23491d9782083c51fc81282cfc89a1e"
     },
     "real_values_harvested_and_denied": 0,
     "assertion_classes_run": [
@@ -38,13 +38,13 @@
     "files": [
       {
         "name": "DossierDirectory.html",
-        "bytes": 130412,
-        "sha256": "abcd267fd561efdc50bafd1bc3a4d452dadcd15aafd685ee8a638ecd881b9e4f"
+        "bytes": 158509,
+        "sha256": "2dc8eab8e97e9081decf8996bc6d41ad0c1120f414142767b58b21a187026fe9"
       },
       {
         "name": "DossierFullView.html",
-        "bytes": 55264,
-        "sha256": "708a45434b50faefc5f6530e84b56c5c326ffaf3cdb3074226d158b9e514ac07"
+        "bytes": 55278,
+        "sha256": "ce0b177dc85d528faaa22c19db43c4b26878e7066f8dc91814dce81222ad217f"
       },
       {
         "name": "about.html",
@@ -53,8 +53,8 @@
       },
       {
         "name": "dashboard.html",
-        "bytes": 113688,
-        "sha256": "f77c02dc4243036b3d1dd37a5ca8d5569a92fe559a56c677f647c074ed404182"
+        "bytes": 138704,
+        "sha256": "33acaae39b93912c1b2a201f6d0b8c68f5c192630b37ca56f3398da5782492be"
       },
       {
         "name": "index.html",
@@ -63,11 +63,11 @@
       },
       {
         "name": "quicklog.html",
-        "bytes": 74711,
-        "sha256": "6eb3c81d2d26c947dc357a8126a0c49918942524bb46c9241c16961062fe6d20"
+        "bytes": 74601,
+        "sha256": "b8faf13f2b5ff349088a246412194b87ee62f435adbe7f30b364a1fe1016f268"
       }
     ]
   },
   "about": "Every person, engagement, program, and number in this demonstration is fictional. The taxonomy and the workflow are the real ones. This build was derived from the commit above and published only after every assertion in the derivation gate passed, including screening all synthetic names against the real contact roster.",
-  "human_summary": "Derived from 2bb6d613 on 2026-11-13. All gate assertions passed."
+  "human_summary": "Derived from 49184591 on 2026-12-07. All gate assertions passed."
 }

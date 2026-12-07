@@ -50,6 +50,7 @@
     background: #fff; border-bottom: 1px solid #e8edf2;
     padding: 0 20px; position: sticky; top: 0; z-index: 50;
     box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    overflow-x: auto;
   }
   .db-tabs-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 4px; }
   .db-tab {
@@ -75,7 +76,11 @@
   .db-yoy-banner { background:#eaf2fb; color:#1a5276; font-size:13px; line-height:1.5; border-radius:8px; padding:9px 14px; margin:0 0 16px; }
   .db-yoy-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; color:#64748b; margin:0 0 4px; }
   .db-yoy-legend .k { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
-  .db-yoy-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+  /* Six headline tiles: three to a row, two rows (decided December 2, K82); two to a row,
+     then one, as the page narrows. */
+  .db-yoy-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  @media (max-width:860px){ .db-yoy-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:560px){ .db-yoy-kpis { grid-template-columns:1fr; } }
   .db-yoy-kpi { background:#f8fafc; border:1px solid #e8edf2; border-radius:10px; padding:14px 16px; }
   .db-yoy-kpi-label { font-size:13px; color:#64748b; margin-bottom:6px; }
   .db-yoy-kpi-row { display:flex; align-items:center; gap:8px; margin-top:6px; }
@@ -101,6 +106,35 @@
   .db-yoy-pf-sub { font-size:12px; color:#64748b; margin-bottom:2px; }
   .db-yoy-pf-prog { padding:8px 0; border-top:1px solid #e8edf2; }
   .db-yoy-pf-name { font-size:13px; color:#1a2a3a; }
+  .db-yoy-pf-name { overflow-wrap: anywhere; }
+  .db-yoy-pf-name .db-go, .db-yoy-pf-name .db-prog-flag { margin-left: 8px; }
+  /* Summary of Programs, condensed (K83) */
+  .db-panel-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .db-panel-aside { font-size: 12.5px; color: #64748b; }
+  .db-prog-row { display: grid; grid-template-columns: minmax(0, 1fr) 100px 200px 200px 110px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; color: #64748b; }
+  .db-prog-row.db-prog-hd { font-size: 11px; color: #94a3b8; padding: 8px 0; border-bottom: 1px solid #e8edf2; }
+  .db-prog-name { font-size: 14px; font-weight: 600; color: #1a2a3a; overflow-wrap: anywhere; min-width: 0; }
+  .db-prog-id { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #64748b; margin-left: 8px; font-weight: 400; }
+  .db-prog-other { font-size: 12px; font-weight: 400; color: #64748b; margin-top: 4px; }
+  .db-prog-n b { color: #1a2a3a; }
+  .db-prog-lab { display: none; }
+  .db-prog-open { text-align: right; }
+  .db-prog-n .db-go, .db-prog-other .db-go { margin-left: 8px; }
+  .db-panel-note.db-prog-foot { margin: 14px 0 0; }
+  .db-prog-none { color: #94a3b8; }
+  .db-prog-flag { font-size: 11px; color: #993399; font-style: italic; }
+  .db-prog-warn { color: #993399; }
+  .db-st { display: inline-block; padding: 2px 9px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+  .db-st-a { background: #1a5276; color: #FFFFFF; border: 1px solid #1a5276; }
+  .db-st-c { background: #FFFFFF; color: #475569; border: 1px solid #94a3b8; }
+  .db-st-p { background: #FFFFFF; color: #475569; border: 1px dashed #94a3b8; }
+  @media (max-width: 760px) {
+    .db-prog-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .db-prog-row.db-prog-hd { display: none; }
+    .db-prog-n { grid-column: 1 / -1; }
+    .db-prog-lab { display: block; font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+    .db-prog-open { grid-column: 1 / -1; text-align: left; }
+  }
   .db-yoy-pf-tag { font-size:11px; color:#1a5276; background:#eaf2fb; border-radius:4px; padding:1px 6px; margin-left:4px; white-space:nowrap; }
   .db-yoy-pf-stats { display:flex; flex-wrap:wrap; gap:12px; margin-top:4px; font-size:12px; color:#64748b; }
   .db-yoy-pf-stats b { color:#1a2a3a; font-weight:700; }
@@ -326,6 +360,69 @@
     text-transform: uppercase; letter-spacing: 0.5px;
   }
   .db-legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  /* K81: Engagement by Type lists every type with its people and a link. */
+  .db-type-legend { flex: 999 1 420px; min-width: 0; }
+  .db-type-row {
+    display: grid; grid-template-columns: 14px minmax(0,1fr) auto 76px;
+    gap: 6px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9;
+  }
+  .db-type-head { font-size: 11px; color: #94a3b8; border-bottom-color: #e8edf2; padding-top: 0; }
+  .db-type-num { font-size: 12.5px; color: #64748b; white-space: nowrap; text-align: right; }
+  .db-type-num b { color: #1a2a3a; font-weight: 700; }
+  .db-go { font-size: 12.5px; font-weight: 700; color: #1a5276; text-decoration: none; white-space: nowrap; text-align: right; }
+  a.db-go:hover { text-decoration: underline; color: #003366; }
+  .db-go-inert { color: #94a3b8; font-weight: 600; cursor: default; }
+  .db-bar-people { display: flex; gap: 10px; align-items: baseline; font-size: 12px; color: #64748b; white-space: nowrap; }
+  .db-people { min-width: 64px; }
+  .db-kpi-go { margin-top: 8px; }
+  .db-program-go { display: flex; justify-content: flex-end; margin: -6px 0 12px; }
+  .db-program-go a.db-go, .db-program-go .db-go-inert {
+    font-size: 13px; color: #fff; background: #1a5276; border-radius: 8px; padding: 10px 14px;
+  }
+  .db-program-go .db-go-inert { background: #cbd5e1; }
+  .db-reach-go .db-go { font-size: 11.5px; font-weight: 600; margin-left: 6px; }
+  /* K82: Services. Pedagogy in the dashboard's blues; research in Duke Piedmont
+     with a light Magnolia edge (Piedmont is under 3:1 on white, so every research
+     figure carries its number in text beside it); program rows in slate. */
+  .db-svc-kpis { margin-bottom: 20px; }
+  .db-svc-panel { margin-bottom: 20px; }
+  .db-svc-splits { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+  .db-svc-split { flex: 1 1 260px; min-width: 0; border: 1px solid #e8edf2; border-radius: 12px; padding: 16px 18px; background: #f8fafc; }
+  .db-svc-split-research { background: #F9FAF1; border-color: #E2E9C4; }
+  .db-svc-split-h { font-size: 13px; font-weight: 700; color: #1a2a3a; }
+  .db-svc-split-n { font-size: 13px; color: #64748b; margin-top: 6px; }
+  .db-svc-split-n b { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #1a2a3a; font-weight: 800; }
+  .db-svc-rule { font-size: 11.5px; color: #64748b; margin-top: 4px; }
+  .db-svc-split-go { margin-top: 8px; }
+  .db-svc-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; vertical-align: 0; }
+  .db-svc-pedagogy { background: linear-gradient(90deg, #1a5276, #2e86c1); }
+  .db-svc-sw.db-svc-pedagogy { background: #1a5276; }
+  .db-svc-research { background: #A1B70D; box-shadow: inset 0 0 0 1px rgba(29,99,99,0.28); }
+  .db-svc-program { background: #5B7A8E; }
+  .db-svc-sub { font-size: 12px; font-weight: 600; color: #475569; margin: 18px 0 8px; }
+  .db-svc-row { display: grid; grid-template-columns: 200px minmax(0,1fr) 120px 76px; gap: 12px; align-items: center; padding: 4px 0; }
+  .db-svc-label { font-size: 12.5px; color: #475569; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .db-svc-track { height: 18px; background: #f1f5f9; border-radius: 6px; overflow: hidden; }
+  .db-svc-fill { display: block; height: 100%; border-radius: 6px; }
+  .db-svc-val { font-size: 12.5px; color: #64748b; white-space: nowrap; }
+  .db-svc-flag { grid-column: 1; text-align: right; margin-top: -4px; white-space: nowrap; }
+  .db-svc-val b { color: #1a2a3a; font-weight: 700; }
+  .db-svc-prog { margin-top: 22px; padding-top: 16px; border-top: 1px solid #eef2f6; }
+  .db-svc-prog .db-svc-sub { margin-top: 0; }
+  .db-svc-lede { font-size: 12.5px; color: #475569; margin: 0 0 10px; max-width: 78ch; line-height: 1.5; }
+  .db-svc-lede b { color: #1a2a3a; }
+  .db-svc-note { font-size: 11.5px; color: #94a3b8; font-style: italic; margin: 12px 0 0; }
+  .db-svc-empty { font-size: 13px; color: #94a3b8; font-style: italic; margin: 14px 0 0; }
+  .db-svc-yoy-row { grid-template-columns: 200px 1fr; }
+  .db-svc-yoy-val { min-width: 150px; }
+  @media (max-width: 700px) {
+    .db-svc-row { grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; }
+    .db-svc-label { grid-column: 1 / -1; text-align: left; }
+    .db-svc-flag { grid-column: 1 / -1; text-align: left; margin-top: 0; }
+    .db-svc-track { grid-column: 1 / -1; }
+    .db-svc-yoy-row { grid-template-columns: 110px 1fr; }
+    .db-svc-yoy-val { min-width: 0; }
+  }
   .db-legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
   .db-legend-text { font-size: 12px; color: #475569; flex: 1; }
   .db-legend-val { font-size: 12px; font-weight: 700; color: #1a2a3a; }
@@ -416,11 +513,6 @@
   const INJECTED_PAYLOAD = "__FDC_PAYLOAD__";
   const DEMO_MODE = (typeof INJECTED_PAYLOAD === "string");
 
-  // The fiscal year shown on first load. Display configuration, not a
-  // credential — the fiscal years themselves are discovered server-side from
-  // the workbook's tab names and arrive in payload.meta.fys.
-  const DEFAULT_FY = "FY26-27";
-
   // Set to true to show the Staff tab, false to hide it
   const SHOW_STAFF_TAB = false;
 </script>
@@ -458,6 +550,7 @@
     <button class="db-tab" onclick="switchTab('schools',this)">Schools & Reach</button>
     <button class="db-tab" onclick="switchTab('topics',this)">Topics & Types</button>
     <button class="db-tab" onclick="switchTab('events',this)">Events</button>
+    <button class="db-tab" onclick="switchTab('services',this)">Services</button>
     <button class="db-tab" onclick="switchTab('yoy',this)">Year over Year</button>
     <button class="db-tab" id="staffTabBtn" onclick="switchTab('staff',this)">Staff</button>
   </div>
@@ -487,6 +580,8 @@
   <div id="tab-topics" class="db-section hidden"></div>
   <!-- Events -->
   <div id="tab-events" class="db-section hidden"></div>
+  <!-- Services -->
+  <div id="tab-services" class="db-section hidden"></div>
   <!-- Year over Year -->
   <div id="tab-yoy" class="db-section hidden"></div>
   <!-- Staff -->
@@ -571,7 +666,10 @@ let contacts = [];
 // `engagements` / `events` globals above; applyFY() points them at the selected year's slice.
 let engagementsByFY = {};
 let eventsByFY = {};
-let currentFY = DEFAULT_FY;
+// K59 (decided November 16): the first load opens on the newest fiscal year
+// that has any engagements, so a new year's tab is shown once it has rows;
+// Refresh keeps the year being looked at. Was a pinned DEFAULT_FY.
+let currentFY = '';
 // Fiscal years present in the payload, in ascending order. Replaces the old
 // per-year GID table: adding a year to the workbook now needs no edit here,
 // because the server discovers years from the tab names.
@@ -607,7 +705,7 @@ async function loadAllData(forceServer) {
     applyChrome(payload);
 
     document.getElementById('loading').classList.add('hidden');
-    if (FY_LIST.indexOf(currentFY) === -1) currentFY = FY_LIST[0];
+    if (FY_LIST.indexOf(currentFY) === -1) currentFY = newestFyWithEngagements();
     populateFYSelect();
     if (fybar) fybar.classList.remove('hidden');
     applyFY(currentFY);
@@ -616,7 +714,7 @@ async function loadAllData(forceServer) {
   } catch (err) {
     document.getElementById('loading').innerHTML =
       `<p style="color:#dc2626;">Error loading data: ${err.message}</p>
-       <p style="color:#94a3b8;margin-top:8px;">The dashboard reads through Apps Script rather than the sheet directly. If this persists, check that you are signed in with your Duke account and that your address appears on the staff list on the Lookups tab.</p>
+       <p style="color:#94a3b8;margin-top:8px;">The dashboard reads through Apps Script rather than the sheet directly. If this persists, check that you are signed in with your Duke account and that the NetID address you sign in with appears in the Staff Login Email (NetID) column on the Lookups tab.</p>
        <button onclick="loadAllData(true)" style="margin-top:16px;padding:10px 24px;border-radius:10px;border:1.5px solid #003366;background:#fff;color:#003366;font-weight:600;cursor:pointer;">Retry</button>`;
   }
 }
@@ -685,6 +783,23 @@ function applyChrome(payload) {
   /* Served from /exec, a relative href resolves to nothing. */
   const home = document.getElementById('homeLink');
   if (home && payload.meta.homeUrl) home.setAttribute('href', payload.meta.homeUrl);
+
+  /* The Directory's address, built on the server. Empty in the demo, where
+     every people link renders inert. */
+  directoryUrl = (!demo && payload.meta.directoryUrl) ? payload.meta.directoryUrl : '';
+
+  /* The Program Dossier's address, and which logged names have one (K83).
+     Empty and null in the demo, where "Open" stays inert. */
+  programUrl = (!demo && payload.meta.programUrl) ? payload.meta.programUrl : '';
+  programRegistry = (!demo && payload.programs) ? payload.programs : null;
+}
+
+// The newest fiscal year holding any engagement; with none anywhere, the newest year.
+function newestFyWithEngagements() {
+  for (let i = FY_LIST.length - 1; i >= 0; i--) {
+    if ((engagementsByFY[FY_LIST[i]] || []).length) return FY_LIST[i];
+  }
+  return FY_LIST[FY_LIST.length - 1];
 }
 
 // Points the flat `engagements` / `events` globals at the selected fiscal year, resets the
@@ -730,9 +845,9 @@ function demoPayload() {
      the site next term, which the previous Math.random() generator
      could not promise.
      ─────────────────────────────────────────────────────────────── */
-  const T = {"sc":["Duke Kunshan University (DKU)","Divinity School","Fuqua School of Business","Graduate School, The","Health, Wellness, and Physical Education (HWPE)","Nicholas School of the Environment","Pratt School of Engineering","Sanford School of Public Policy","School of Law","School of Medicine","School of Nursing","Trinity College of Arts & Sciences","University Initiatives & Academic Support Units","University Institutes and Centers","Other Duke Unit","External"],"ty":["Inquiry","Consultation","Office Hours","Fac Dev Program","Training","Other"],"tp":["Course Design","Curriculum Development","Assessment & Grading","Teaching Practices","Instructional Technology","Inclusive Teaching","AI in Teaching & Learning","New Faculty Orientation & Support","Program/Dept-Level Consulting","Educational Research"],"pr":["","Faculty Peer Course Evaluation Program","Engaging Learners and Building Community","Collaborative Project Courses Faculty Fellows (CPC 2026-2027)","AI in Education at Duke Summit, Pre-Summit Workshops"],"st":["Completed","In Progress","New"],"rk":["Tenured & Tenure Track Faculty","Regular Rank Non Tenure Track faculty","Non-Regular Rank Faculty","Grad Student/Postdoc","Staff","Other"],"sf":["Dana Whitlock","Yusuf Barlowe","Imani Castellanos","Rosalind Achebe-Voss","Theo Nakashima"]};
+  const T = {"sc":["Duke Kunshan University (DKU)","Divinity School","Fuqua School of Business","Graduate School, The","Health, Wellness, and Physical Education (HWPE)","Nicholas School of the Environment","Pratt School of Engineering","Sanford School of Public Policy","School of Law","School of Medicine","School of Nursing","Trinity College of Arts & Sciences","University Initiatives & Academic Support Units","University Institutes and Centers","Other Duke Unit","External"],"ty":["Inquiry","Consultation","Office Hours","Fac Dev Program","Training","Other"],"tp":["Course Design","Curriculum Development","Assessment & Grading","Teaching Practices","Instructional Technology","Inclusive Teaching","AI in Teaching & Learning","New Faculty Orientation & Support","Program/Dept-Level Consulting","Educational Research"],"pr":["","Faculty Peer Course Evaluation Program","Engaging Learners and Building Community","Collaborative Project Courses Faculty Fellows (CPC 2026-2027)","AI in Education at Duke Summit, Pre-Summit Workshops"],"st":["Completed","In Progress","New"],"rk":["Tenured & Tenure Track Faculty","Regular Rank Non Tenure Track faculty","Non-Regular Rank Faculty","Grad Student/Postdoc","Staff","Other"],"sf":["Dana Whitlock","Yusuf Barlowe","Imani Castellanos","Rosalind Achebe-Voss","Theo Nakashima"],"ca":["","consult-pedagogy","consult-research","inquiry-pedagogy","inquiry-research"],"ro":["","participation","related-service","related-other"]};
   const C = [["DEMO-0001",9,"Medicine"],["DEMO-0002",2,""],["DEMO-0003",12,"Duke Center for Teaching and Learning"],["DEMO-0004",2,"Fuqua, general"],["DEMO-0005",3,"Graduate Liberal Studies"],["DEMO-0006",11,"African & African American Studies"],["DEMO-0007",11,"Romance Studies"],["DEMO-0008",6,"Pierre R. Lamond Department of Electrical and Computer Engineering"],["DEMO-0009",11,"Political Science"],["DEMO-0010",10,"DUSON, general"],["DEMO-0011",9,"Population Health Sciences"],["DEMO-0012",6,""],["DEMO-0013",7,"Sanford Faculty & Research"],["DEMO-0014",2,"Innovation & Entrepreneurship"],["DEMO-0015",6,"Duke Quantum Center"],["DEMO-0016",11,"Asian & Middle Eastern Studies"],["DEMO-0017",11,"German Studies"],["DEMO-0018",11,"German Studies"],["DEMO-0019",13,"Duke Global Health Institute (DGHI)"],["DEMO-0020",13,"Duke Institute for Brain Sciences"],["DEMO-0021",7,"Sanford Faculty & Research"],["DEMO-0022",9,"Population Health Sciences"],["DEMO-0023",1,"Divinity, general"],["DEMO-0024",11,"Slavic & Eurasian Studies"],["DEMO-0025",3,"English for International Students"],["DEMO-0026",9,"Emergency Medicine"],["DEMO-0027",3,"English for International Students"],["DEMO-0028",13,"Duke Institute for Brain Sciences"],["DEMO-0029",7,"Hart Leadership Program"],["DEMO-0030",3,""],["DEMO-0031",9,"Pathology"],["DEMO-0032",9,"Duke Clinical Research Institute"],["DEMO-0033",7,"Center for Child and Family Policy"],["DEMO-0034",11,"Biology"],["DEMO-0035",6,"Engineering Graduate and Professional Programs"],["DEMO-0036",3,"Graduate Liberal Studies"],["DEMO-0037",11,"Romance Studies"],["DEMO-0038",2,"Innovation & Entrepreneurship"],["DEMO-0039",9,"Pathology"],["DEMO-0040",13,"Duke Institute for Brain Sciences"],["DEMO-0041",6,"Thomas Lord Department of Mechanical Engineering and Materials Science"],["DEMO-0042",3,"Graduate Liberal Studies"],["DEMO-0043",7,"Center for Child and Family Policy"],["DEMO-0044",9,"Neurology"],["DEMO-0045",14,"Duke Student Affairs"],["DEMO-0046",11,"Cultural Anthropology"],["DEMO-0047",11,"African & African American Studies"],["DEMO-0048",3,"Graduate Liberal Studies"],["DEMO-0049",6,"Engineering Graduate and Professional Programs"],["DEMO-0050",6,"Biomedical Engineering"],["DEMO-0051",14,"Nasher Museum of Art"],["DEMO-0052",1,"Divinity, general"],["DEMO-0053",6,"Civil and Environmental Engineering"],["DEMO-0054",9,"Medicine"],["DEMO-0055",3,"Graduate Liberal Studies"],["DEMO-0056",11,"Music"],["DEMO-0057",8,"Law, general"],["DEMO-0058",11,"Dance Program"],["DEMO-0059",2,"Innovation & Entrepreneurship"],["DEMO-0060",11,"Theater Studies"],["DEMO-0061",10,""],["DEMO-0062",9,"Neurology"],["DEMO-0063",5,"Environmental Social Systems"],["DEMO-0064",11,"Music"],["DEMO-0065",15,"External"],["DEMO-0066",7,"Center for Child and Family Policy"],["DEMO-0067",9,"Cell Biology"],["DEMO-0068",11,"Cultural Anthropology"],["DEMO-0069",6,"Pratt, general"],["DEMO-0070",9,"Pediatrics"],["DEMO-0071",11,"Religious Studies"],["DEMO-0072",9,"Pediatrics"],["DEMO-0073",7,"DeWitt Wallace Center for Media and Democracy"],["DEMO-0074",3,"English for International Students"],["DEMO-0075",6,"Pierre R. Lamond Department of Electrical and Computer Engineering"],["DEMO-0076",9,"Duke Cancer Center"],["DEMO-0077",11,"German Studies"],["DEMO-0078",13,""],["DEMO-0079",11,"German Studies"],["DEMO-0080",5,"Marine Science and Conservation"],["DEMO-0081",6,"Christensen Family Center for Innovation"],["DEMO-0082",11,"Gender, Sexuality & Feminist Studies"],["DEMO-0083",9,"Emergency Medicine"],["DEMO-0084",6,"Engineering Graduate and Professional Programs"],["DEMO-0085",9,"Psychiatry & Behavioral Sciences"],["DEMO-0086",7,"DeWitt Wallace Center for Media and Democracy"],["DEMO-0087",12,""],["DEMO-0088",4,"HWPE, general"],["DEMO-0089",3,""],["DEMO-0090",9,"Pediatrics"],["DEMO-0091",6,"Pratt, general"],["DEMO-0092",6,"Christensen Family Center for Innovation"],["DEMO-0093",9,"Duke Cancer Center"],["DEMO-0094",6,"Pratt, general"],["DEMO-0095",2,"Innovation & Entrepreneurship"],["DEMO-0096",4,"HWPE, general"],["DEMO-0097",11,"Linguistics"],["DEMO-0098",7,"Hart Leadership Program"],["DEMO-0099",2,"Fuqua, general"],["DEMO-0100",7,"Sanford Faculty & Research"],["DEMO-0101",7,"DeWitt Wallace Center for Media and Democracy"],["DEMO-0102",6,""],["DEMO-0103",6,"Civil and Environmental Engineering"],["DEMO-0104",13,"Duke Global Health Institute (DGHI)"],["DEMO-0105",10,""],["DEMO-0106",2,"Fuqua, general"],["DEMO-0107",8,"Law, general"],["DEMO-0108",11,"Cultural Anthropology"],["DEMO-0109",11,"Biology"],["DEMO-0110",9,"Pediatrics"],["DEMO-0111",7,"DeWitt Wallace Center for Media and Democracy"],["DEMO-0112",6,"Duke Quantum Center"],["DEMO-0113",8,""],["DEMO-0114",11,"German Studies"],["DEMO-0115",11,"Information Science + Studies"],["DEMO-0116",11,"Sociology (incl. Markets & Management Studies)"],["DEMO-0117",11,"Statistical Science"],["DEMO-0118",2,"Fuqua, general"],["DEMO-0119",2,"Innovation & Entrepreneurship"],["DEMO-0120",7,"Center for Child and Family Policy"],["DEMO-0121",6,"Thomas Lord Department of Mechanical Engineering and Materials Science"],["DEMO-0122",9,"Duke Cancer Center"],["DEMO-0123",14,"Nasher Museum of Art"],["DEMO-0124",12,"Duke University Libraries"],["DEMO-0125",15,"External"],["DEMO-0126",9,"Cell Biology"],["DEMO-0127",12,"Rhodes Information Initiative at Duke"],["DEMO-0128",9,"Pediatrics"],["DEMO-0129",6,""],["DEMO-0130",11,"African & African American Studies"],["DEMO-0131",6,"Christensen Family Center for Innovation"],["DEMO-0132",3,"English for International Students"],["DEMO-0133",6,"Pierre R. Lamond Department of Electrical and Computer Engineering"],["DEMO-0134",11,"Religious Studies"],["DEMO-0135",2,"Fuqua, general"],["DEMO-0136",11,"Mathematics"],["DEMO-0137",1,"Divinity, general"],["DEMO-0138",11,"German Studies"],["DEMO-0139",9,"Obstetrics and Gynecology"],["DEMO-0140",3,"English for International Students"],["DEMO-0141",9,"Population Health Sciences"],["DEMO-0142",12,"Duke University Libraries"],["DEMO-0143",13,"Duke Global Health Institute (DGHI)"],["DEMO-0144",10,"DUSON, general"],["DEMO-0145",10,"DUSON, general"],["DEMO-0146",11,"Biology"],["DEMO-0147",5,"Environmental Social Systems"],["DEMO-0148",12,"Duke University Libraries"],["DEMO-0149",9,"Obstetrics and Gynecology"],["DEMO-0150",6,"Thomas Lord Department of Mechanical Engineering and Materials Science"],["DEMO-0151",0,"DKU, English"],["DEMO-0152",10,"DUSON, general"],["DEMO-0153",1,"Divinity, general"],["DEMO-0154",12,"Duke University Libraries"],["DEMO-0155",13,"Kenan Institute for Ethics"],["DEMO-0156",11,"Statistical Science"],["DEMO-0157",5,"Marine Science and Conservation"],["DEMO-0158",6,"Christensen Family Center for Innovation"],["DEMO-0159",11,"Computer Science"],["DEMO-0160",10,""],["DEMO-0161",14,"Office of the Provost"],["DEMO-0162",11,"Dance Program"],["DEMO-0163",7,"Center for Child and Family Policy"],["DEMO-0164",9,"Cell Biology"],["DEMO-0165",13,"Social Science Research Institute"],["DEMO-0166",6,""],["DEMO-0167",13,"Duke Institute for Brain Sciences"],["DEMO-0168",11,"Biology"],["DEMO-0169",9,"Population Health Sciences"],["DEMO-0170",1,"Divinity, general"],["DEMO-0171",4,"HWPE, general"],["DEMO-0172",3,"English for International Students"],["DEMO-0173",12,"Duke University Libraries"],["DEMO-0174",11,"Physics"],["DEMO-0175",6,"Civil and Environmental Engineering"],["DEMO-0176",6,"Civil and Environmental Engineering"],["DEMO-0177",0,"DKU, English"],["DEMO-0178",6,"Thomas Lord Department of Mechanical Engineering and Materials Science"],["DEMO-0179",11,"Linguistics"],["DEMO-0180",12,"Duke Science & Society"],["DEMO-0181",6,"Christensen Family Center for Innovation"],["DEMO-0182",11,"Theater Studies"],["DEMO-0183",7,"Hart Leadership Program"],["DEMO-0184",10,"DUSON, general"],["DEMO-0185",6,""],["DEMO-0186",11,"Classical Studies"],["DEMO-0187",12,"Duke University Libraries"],["DEMO-0188",2,"Fuqua, general"],["DEMO-0189",6,"Pratt, general"],["DEMO-0190",9,"Duke Cancer Center"]];
-  const E = {"FY25-26":[["ENG-FY2526-0191",119,7,1,"2025-07-02",0,0,0,0,0],["ENG-FY2526-0117",171,3,2,"2025-07-10",1,0,0,0,0],["ENG-FY2526-0153",40,6,1,"2025-07-10",2,3,0,3,0],["ENG-FY2526-0020",29,3,0,"2025-07-11",4,5,0,0,0],["ENG-FY2526-0090",137,11,4,"2025-07-15",4,6,0,4,0],["ENG-FY2526-0009",15,11,0,"2025-07-16",0,3,0,3,0],["ENG-FY2526-0129",183,10,0,"2025-07-19",1,0,0,1,0],["ENG-FY2526-0167",100,7,4,"2025-07-19",1,0,0,0,0],["ENG-FY2526-0196",20,7,1,"2025-07-21",3,3,0,0,0],["ENG-FY2526-0014",20,7,3,"2025-07-23",1,5,2,0,0],["ENG-FY2526-0186",0,9,2,"2025-07-23",3,1,0,0,0],["ENG-FY2526-0112",164,13,2,"2025-07-24",0,0,0,3,0],["ENG-FY2526-0004",7,6,0,"2025-07-25",2,0,0,3,0],["ENG-FY2526-0155",183,10,4,"2025-07-26",3,3,0,1,0],["ENG-FY2526-0201",43,9,1,"2025-07-26",1,3,0,3,0],["ENG-FY2526-0176",148,9,1,"2025-08-02",0,0,0,0,0],["ENG-FY2526-0083",127,9,3,"2025-08-04",1,5,2,3,0],["ENG-FY2526-0107",157,6,1,"2025-08-05",2,3,1,4,0],["ENG-FY2526-0193",7,6,4,"2025-08-05",2,5,0,3,2],["ENG-FY2526-0133",189,9,1,"2025-08-08",0,7,0,0,0],["ENG-FY2526-0128",182,7,3,"2025-08-10",3,6,2,4,0],["ENG-FY2526-0034",47,3,2,"2025-08-11",0,1,4,2,0],["ENG-FY2526-0067",95,4,0,"2025-08-13",1,4,0,0,0],["ENG-FY2526-0021",30,9,4,"2025-08-14",3,3,0,1,0],["ENG-FY2526-0035",49,6,1,"2025-08-14",3,6,0,3,0],["ENG-FY2526-0051",70,11,3,"2025-08-14",0,5,4,0,0],["ENG-FY2526-0136",70,11,4,"2025-08-14",4,2,0,0,1],["ENG-FY2526-0205",20,7,0,"2025-08-16",1,1,1,0,0],["ENG-FY2526-0146",182,7,5,"2025-08-19",0,2,0,4,0],["ENG-FY2526-0074",110,7,0,"2025-08-20",0,6,0,3,0],["ENG-FY2526-0188",106,8,3,"2025-08-20",0,0,4,3,0],["ENG-FY2526-0190",176,0,4,"2025-08-21",2,3,0,0,0],["ENG-FY2526-0159",143,10,5,"2025-08-23",2,6,0,4,1],["ENG-FY2526-0118",172,12,2,"2025-08-24",2,7,0,3,0],["ENG-FY2526-0002",5,11,1,"2025-08-26",4,0,0,1,1],["ENG-FY2526-0097",145,11,3,"2025-08-26",3,9,1,0,0],["ENG-FY2526-0178",148,9,2,"2025-08-26",4,1,0,0,0],["ENG-FY2526-0185",152,1,0,"2025-08-26",4,6,0,1,0],["ENG-FY2526-0017",25,9,1,"2025-08-27",0,0,0,3,0],["ENG-FY2526-0060",84,9,0,"2025-09-05",1,6,0,2,1],["ENG-FY2526-0093",140,9,1,"2025-09-06",1,7,0,1,0],["ENG-FY2526-0106",156,5,1,"2025-09-06",2,5,0,4,0],["ENG-FY2526-0200",119,7,3,"2025-09-06",3,3,4,0,0],["ENG-FY2526-0040",56,8,0,"2025-09-08",1,4,1,1,0],["ENG-FY2526-0151",4,3,3,"2025-09-10",0,5,4,0,0],["ENG-FY2526-0052",71,9,5,"2025-09-11",1,7,0,4,0],["ENG-FY2526-0080",120,6,1,"2025-09-12",0,5,0,4,0],["ENG-FY2526-0092",139,3,0,"2025-09-12",3,3,1,1,1],["ENG-FY2526-0066",93,6,4,"2025-09-19",2,6,0,2,0],["ENG-FY2526-0098",146,5,1,"2025-09-19",1,8,0,3,0],["ENG-FY2526-0016",24,3,0,"2025-09-20",2,3,0,0,0],["ENG-FY2526-0046",64,15,2,"2025-09-21",1,2,0,5,0],["ENG-FY2526-0132",188,6,4,"2025-09-22",0,3,4,0,0],["ENG-FY2526-0010",16,11,4,"2025-09-26",2,6,0,4,0],["ENG-FY2526-0049",68,6,1,"2025-09-28",2,5,0,1,0],["ENG-FY2526-0165",20,7,2,"2025-09-28",2,3,0,0,0],["ENG-FY2526-0204",148,9,2,"2025-09-28",4,0,0,0,0],["ENG-FY2526-0041",58,2,1,"2025-10-01",0,0,1,1,0],["ENG-FY2526-0003",6,11,3,"2025-10-07",3,1,1,2,2],["ENG-FY2526-0053",72,7,3,"2025-10-07",0,7,1,3,0],["ENG-FY2526-0182",72,7,1,"2025-10-13",1,2,0,3,2],["ENG-FY2526-0101",149,6,1,"2025-10-18",2,5,0,2,1],["ENG-FY2526-0119",173,11,3,"2025-10-21",2,7,4,1,0],["ENG-FY2526-0007",12,7,1,"2025-10-22",0,9,0,3,0],["ENG-FY2526-0170",118,2,1,"2025-10-22",0,2,0,2,0],["ENG-FY2526-0187",7,6,1,"2025-10-23",1,6,0,3,0],["ENG-FY2526-0194",128,6,3,"2025-10-24",4,8,1,2,0],["ENG-FY2526-0104",153,12,1,"2025-10-27",0,3,0,0,0],["ENG-FY2526-0018",26,3,1,"2025-10-28",1,0,0,5,2],["ENG-FY2526-0122",176,0,1,"2025-11-01",0,6,0,0,1],["ENG-FY2526-0115",167,11,2,"2025-11-02",2,9,0,1,0],["ENG-FY2526-0169",20,7,1,"2025-11-03",3,9,0,0,0],["ENG-FY2526-0047",66,9,1,"2025-11-05",2,0,2,0,0],["ENG-FY2526-0179",128,6,1,"2025-11-06",3,8,0,2,0],["ENG-FY2526-0161",40,6,0,"2025-11-07",0,3,0,3,0],["ENG-FY2526-0033",46,11,0,"2025-11-08",1,5,0,0,0],["ENG-FY2526-0025",34,6,0,"2025-11-09",0,6,0,5,0],["ENG-FY2526-0096",143,10,1,"2025-11-09",2,3,0,4,0],["ENG-FY2526-0138",26,3,4,"2025-11-10",4,2,0,5,0],["ENG-FY2526-0192",4,3,2,"2025-11-11",4,8,0,0,0],["ENG-FY2526-0043",60,10,1,"2025-11-12",3,4,0,1,0],["ENG-FY2526-0131",187,2,0,"2025-11-13",0,3,0,0,0],["ENG-FY2526-0077",115,11,3,"2025-11-15",0,0,2,3,1],["ENG-FY2526-0177",128,6,0,"2025-11-15",4,5,0,2,0],["ENG-FY2526-0069",98,2,1,"2025-11-17",3,3,0,0,1],["ENG-FY2526-0111",163,9,1,"2025-11-22",0,1,0,0,0],["ENG-FY2526-0152",151,10,4,"2025-11-23",1,6,0,0,1],["ENG-FY2526-0197",180,6,1,"2025-11-23",0,0,2,3,1],["ENG-FY2526-0037",51,1,2,"2025-11-24",0,0,0,0,0],["ENG-FY2526-0100",148,9,3,"2025-11-25",3,4,2,0,0],["ENG-FY2526-0105",154,13,0,"2025-11-26",4,6,0,4,0],["ENG-FY2526-0173",42,7,1,"2025-11-28",1,8,0,1,2],["ENG-FY2526-0203",15,11,3,"2025-11-28",1,1,1,3,2],["ENG-FY2526-0123",177,6,1,"2025-12-01",1,3,0,1,1],["ENG-FY2526-0029",41,3,3,"2025-12-02",4,0,1,0,0],["ENG-FY2526-0057",81,11,1,"2025-12-02",3,9,0,1,0],["ENG-FY2526-0075",111,6,4,"2025-12-03",0,6,0,3,2],["ENG-FY2526-0011",17,11,1,"2025-12-04",4,3,0,3,0],["ENG-FY2526-0044",61,9,4,"2025-12-04",3,7,0,0,0],["ENG-FY2526-0137",105,2,3,"2025-12-07",0,0,2,4,0],["ENG-FY2526-0086",132,6,4,"2025-12-08",3,2,0,2,2],["ENG-FY2526-0116",169,1,1,"2025-12-15",2,3,0,0,0],["ENG-FY2526-0141",5,11,5,"2025-12-16",1,6,0,1,0],["ENG-FY2526-0158",183,10,1,"2025-12-16",0,1,0,1,0],["ENG-FY2526-0127",181,11,1,"2025-12-17",1,1,0,0,0],["ENG-FY2526-0168",113,11,0,"2025-12-18",3,3,2,1,0],["ENG-FY2526-0171",112,8,4,"2025-12-18",0,2,0,1,0],["ENG-FY2526-0056",79,5,5,"2025-12-20",1,6,0,2,0],["ENG-FY2526-0103",152,1,1,"2025-12-20",0,1,0,1,2],["ENG-FY2526-0180",1,2,3,"2025-12-20",0,3,4,0,0],["ENG-FY2526-0195",152,1,1,"2025-12-22",2,3,0,1,0],["ENG-FY2526-0084",129,11,1,"2025-12-23",2,9,0,5,0],["ENG-FY2526-0094",141,12,1,"2025-12-25",0,9,0,2,0],["ENG-FY2526-0108",159,10,1,"2026-01-02",2,6,0,3,0],["ENG-FY2526-0071",101,6,5,"2026-01-03",1,5,0,3,0],["ENG-FY2526-0125",179,12,0,"2026-01-05",0,6,0,4,2],["ENG-FY2526-0036",50,14,5,"2026-01-06",4,6,0,0,0],["ENG-FY2526-0166",132,6,1,"2026-01-07",1,6,0,2,0],["ENG-FY2526-0062",87,4,1,"2026-01-14",0,1,2,4,0],["ENG-FY2526-0145",1,2,2,"2026-01-16",3,1,0,0,0],["ENG-FY2526-0045",63,11,0,"2026-01-17",1,8,0,1,0],["ENG-FY2526-0082",126,12,2,"2026-01-17",1,6,0,0,0],["ENG-FY2526-0148",15,11,4,"2026-01-17",4,5,0,3,0],["ENG-FY2526-0087",133,11,1,"2026-01-19",3,7,0,3,0],["ENG-FY2526-0012",18,13,4,"2026-01-26",0,4,0,0,0],["ENG-FY2526-0031",43,9,3,"2026-02-02",2,0,4,3,0],["ENG-FY2526-0054",73,3,1,"2026-02-03",3,2,0,4,1],["ENG-FY2526-0013",19,13,3,"2026-02-10",0,0,4,3,0],["ENG-FY2526-0030",42,7,2,"2026-02-12",1,4,0,1,0],["ENG-FY2526-0183",48,6,4,"2026-02-13",2,0,0,1,1],["ENG-FY2526-0005",9,10,0,"2026-02-17",4,0,0,4,0],["ENG-FY2526-0121",175,6,1,"2026-02-17",2,5,1,0,0],["ENG-FY2526-0130",186,12,3,"2026-02-18",3,8,3,2,1],["ENG-FY2526-0163",119,7,2,"2026-02-22",0,6,0,0,1],["ENG-FY2526-0154",16,11,1,"2026-02-23",3,9,0,4,0],["ENG-FY2526-0172",143,10,3,"2026-02-23",4,0,1,4,0],["ENG-FY2526-0081",124,15,0,"2026-02-24",4,4,0,5,0],["ENG-FY2526-0050",69,9,4,"2026-02-26",4,3,0,0,0],["ENG-FY2526-0135",143,10,3,"2026-02-26",1,6,2,4,2],["ENG-FY2526-0085",130,6,2,"2026-02-27",3,3,0,0,0],["ENG-FY2526-0079",118,2,3,"2026-02-28",0,3,2,2,2],["ENG-FY2526-0143",4,3,1,"2026-03-01",4,5,0,0,0],["ENG-FY2526-0073",108,11,0,"2026-03-03",1,7,0,0,0],["ENG-FY2526-0157",43,9,1,"2026-03-03",1,4,0,3,0],["ENG-FY2526-0144",70,11,1,"2026-03-04",4,0,0,0,1],["ENG-FY2526-0032",45,11,4,"2026-03-05",4,3,0,3,0],["ENG-FY2526-0139",70,11,1,"2026-03-08",0,7,0,0,1],["ENG-FY2526-0028",39,13,1,"2026-03-09",0,4,0,0,0],["ENG-FY2526-0109",161,11,3,"2026-03-09",0,1,3,0,1],["ENG-FY2526-0038",52,6,1,"2026-03-10",0,8,4,3,0],["ENG-FY2526-0068",96,11,3,"2026-03-13",4,4,2,2,0],["ENG-FY2526-0088",134,2,4,"2026-03-13",0,6,0,1,0],["ENG-FY2526-0120",174,6,1,"2026-03-13",3,1,0,0,0],["ENG-FY2526-0015",21,9,1,"2026-03-17",4,7,0,3,0],["ENG-FY2526-0189",82,9,1,"2026-03-18",1,1,0,4,0],["ENG-FY2526-0198",1,2,1,"2026-03-18",1,3,0,0,0],["ENG-FY2526-0064",89,9,2,"2026-03-19",4,1,0,1,1],["ENG-FY2526-0089",136,1,1,"2026-03-19",3,5,1,4,0],["ENG-FY2526-0055",76,11,0,"2026-03-24",3,1,0,1,0],["ENG-FY2526-0160",7,6,1,"2026-03-26",2,0,3,3,0],["ENG-FY2526-0132",103,13,0,"2026-04-02",2,5,0,1,0],["ENG-FY2526-0181",156,5,3,"2026-04-02",4,5,2,4,0],["ENG-FY2526-0174",158,11,0,"2026-04-03",3,4,0,0,0],["ENG-FY2526-0078",117,2,4,"2026-04-04",2,4,0,1,0],["ENG-FY2526-0124",178,11,3,"2026-04-04",1,5,1,4,0],["ENG-FY2526-0150",4,3,1,"2026-04-04",2,1,0,0,0],["ENG-FY2526-0102",150,0,1,"2026-04-05",1,8,0,1,0],["ENG-FY2526-0110",162,7,3,"2026-04-06",2,7,1,0,1],["ENG-FY2526-0140",28,7,0,"2026-04-09",0,0,0,0,0],["ENG-FY2526-0147",16,11,0,"2026-04-10",0,6,3,4,0],["ENG-FY2526-0126",180,6,3,"2026-04-11",0,2,3,3,0],["ENG-FY2526-0027",38,9,0,"2026-04-12",3,5,3,2,0],["ENG-FY2526-0154",103,13,0,"2026-04-16",0,6,0,1,0],["ENG-FY2526-0039",55,11,0,"2026-04-19",4,7,0,4,0],["ENG-FY2526-0099",147,12,2,"2026-04-23",0,3,0,1,0],["ENG-FY2526-0058",82,9,1,"2026-04-24",1,7,0,4,0],["ENG-FY2526-0175",106,8,0,"2026-04-26",1,6,0,3,2],["ENG-FY2526-0177",103,13,4,"2026-04-30",0,4,0,1,0],["ENG-FY2526-0001",3,2,2,"2026-05-03",0,5,0,0,0],["ENG-FY2526-0023",32,7,4,"2026-05-08",4,6,0,0,0],["ENG-FY2526-0076",112,8,3,"2026-05-09",2,6,1,1,1],["ENG-FY2526-0022",31,9,4,"2026-05-10",4,4,0,1,0],["ENG-FY2526-0142",172,12,0,"2026-05-13",2,6,0,3,0],["ENG-FY2526-0208",103,13,3,"2026-05-14",1,3,3,1,0],["ENG-FY2526-0061",85,7,1,"2026-05-16",0,0,0,3,2],["ENG-FY2526-0184",182,7,1,"2026-05-16",0,0,0,4,0],["ENG-FY2526-0048",67,11,1,"2026-05-19",1,6,0,4,0],["ENG-FY2526-0042",59,11,3,"2026-05-22",1,0,3,1,2],["ENG-FY2526-0091",138,9,1,"2026-05-24",2,2,4,0,0],["ENG-FY2526-0134",149,6,1,"2026-05-24",1,0,0,2,0],["ENG-FY2526-0231",103,13,3,"2026-05-28",1,3,2,1,0],["ENG-FY2526-0149",28,7,1,"2026-06-03",1,4,0,0,0],["ENG-FY2526-0162",128,6,3,"2026-06-06",0,4,4,2,0],["ENG-FY2526-0008",14,6,4,"2026-06-07",3,6,0,0,0],["ENG-FY2526-0024",33,11,0,"2026-06-07",3,7,0,0,0],["ENG-FY2526-0026",36,11,3,"2026-06-07",1,1,1,0,0],["ENG-FY2526-0065",92,9,2,"2026-06-08",1,0,0,3,0],["ENG-FY2526-0063",88,3,1,"2026-06-09",2,0,0,1,0],["ENG-FY2526-0114",166,13,2,"2026-06-09",4,0,0,0,1],["ENG-FY2526-0243",142,13,1,"2026-06-09",1,8,0,1,0],["ENG-FY2526-0244",103,13,1,"2026-06-09",1,8,0,1,0],["ENG-FY2526-0156",20,7,1,"2026-06-11",3,8,0,0,0],["ENG-FY2526-0070",99,7,1,"2026-06-13",1,0,0,0,0],["ENG-FY2526-0113",165,6,1,"2026-06-13",2,2,0,4,0],["ENG-FY2526-0019",27,13,3,"2026-06-15",2,4,3,5,0],["ENG-FY2526-0006",10,9,3,"2026-06-16",0,3,3,2,0],["ENG-FY2526-0202",96,11,1,"2026-06-16",1,1,0,2,1],["ENG-FY2526-0059",83,6,3,"2026-06-18",0,7,3,4,0],["ENG-FY2526-0261",103,13,1,"2026-06-18",0,1,0,1,0],["ENG-FY2526-0262",142,13,1,"2026-06-18",0,1,0,1,0],["ENG-FY2526-0265",103,13,0,"2026-06-23",0,0,0,1,0],["ENG-FY2526-0164",70,11,3,"2026-06-24",1,7,1,0,0],["ENG-FY2526-0199",28,7,0,"2026-06-27",3,1,3,0,0]],"FY26-27":[["ENG-FY2627-0009",103,13,2,"2026-07-02",1,2,0,1,0],["ENG-FY2627-0082",28,7,4,"2026-07-02",0,0,0,0,0],["ENG-FY2627-0006",11,6,4,"2026-07-03",1,0,0,0,0],["ENG-FY2627-0044",123,12,1,"2026-07-04",0,8,0,0,1],["ENG-FY2627-0077",15,11,4,"2026-07-06",2,1,0,3,0],["ENG-FY2627-0114",183,10,0,"2026-07-06",4,5,0,1,1],["ENG-FY2627-0121",105,2,2,"2026-07-06",0,8,0,4,0],["ENG-FY2627-0067",183,10,1,"2026-07-07",3,8,3,1,0],["ENG-FY2627-0018",103,13,0,"2026-07-08",0,4,0,1,0],["ENG-FY2627-0128",113,11,1,"2026-07-10",0,3,0,1,0],["ENG-FY2627-0136",7,6,1,"2026-07-13",1,3,0,3,1],["ENG-FY2627-0018",57,11,0,"2026-07-15",1,0,0,4,0],["ENG-FY2627-0020",65,7,3,"2026-07-15",1,5,1,0,0],["ENG-FY2627-0119",15,11,0,"2026-07-15",2,1,0,3,1],["ENG-FY2627-0023",77,13,0,"2026-07-16",2,0,2,1,1],["ENG-FY2627-0031",116,11,5,"2026-07-16",2,7,0,0,0],["ENG-FY2627-0039",114,11,4,"2026-07-16",1,0,0,4,0],["ENG-FY2627-0070",118,2,0,"2026-07-16",1,6,0,2,0],["ENG-FY2627-0094",128,6,1,"2026-07-16",0,0,0,2,1],["ENG-FY2627-0108",100,7,3,"2026-07-16",0,0,2,0,0],["ENG-FY2627-0111",141,12,3,"2026-07-17",2,6,2,2,0],["ENG-FY2627-0081",143,10,0,"2026-07-20",2,1,0,4,1],["ENG-FY2627-0005",8,11,3,"2026-07-21",3,0,2,1,0],["ENG-FY2627-0036",103,13,1,"2026-07-21",0,0,0,1,0],["ENG-FY2627-0062",0,9,2,"2026-07-22",3,3,0,0,0],["ENG-FY2627-0064",5,11,0,"2026-07-22",1,1,0,1,1],["ENG-FY2627-0079",119,7,4,"2026-07-22",2,2,0,0,1],["ENG-FY2627-0124",118,2,3,"2026-07-22",3,2,1,2,1],["ENG-FY2627-0009",23,11,0,"2026-07-24",2,3,0,1,0],["ENG-FY2627-0013",40,6,2,"2026-07-24",4,5,0,3,0],["ENG-FY2627-0137",180,6,5,"2026-07-24",3,0,0,3,1],["ENG-FY2627-0004",4,3,2,"2026-07-25",1,5,0,0,0],["ENG-FY2627-0054",168,9,1,"2026-07-26",1,3,0,1,0],["ENG-FY2627-0109",180,6,1,"2026-07-26",0,7,0,3,0],["ENG-FY2627-0057",185,11,1,"2026-07-28",4,6,0,0,0],["ENG-FY2627-0017",54,3,2,"2026-08-02",2,1,0,0,0],["ENG-FY2627-0102",5,11,2,"2026-08-02",4,6,0,1,0],["ENG-FY2627-0045",125,9,1,"2026-08-03",0,5,0,1,0],["ENG-FY2627-0049",144,10,1,"2026-08-03",1,5,0,3,0],["ENG-FY2627-0132",50,14,0,"2026-08-05",0,0,0,0,0],["ENG-FY2627-0011",35,3,1,"2026-08-07",0,1,0,1,0],["ENG-FY2627-0042",121,9,1,"2026-08-07",0,6,0,1,0],["ENG-FY2627-0028",91,6,2,"2026-08-08",2,0,1,4,0],["ENG-FY2627-0076",178,11,3,"2026-08-10",0,3,3,4,0],["ENG-FY2627-0092",118,2,0,"2026-08-12",4,1,0,2,0],["ENG-FY2627-0063",109,9,0,"2026-08-13",0,8,0,0,0],["ENG-FY2627-0024",78,11,2,"2026-08-14",1,4,0,4,0],["ENG-FY2627-0033",104,10,1,"2026-08-14",3,2,0,0,0],["ENG-FY2627-0078",151,10,3,"2026-08-14",0,1,3,0,0],["ENG-FY2627-0038",113,11,2,"2026-08-15",4,5,3,1,0],["ENG-FY2627-0068",143,10,1,"2026-08-15",3,4,0,4,0],["ENG-FY2627-0113",172,12,0,"2026-08-16",2,2,0,3,1],["ENG-FY2627-0083",5,11,2,"2026-08-17",3,1,0,1,2],["ENG-FY2627-0091",118,2,3,"2026-08-17",1,3,3,2,2],["ENG-FY2627-0056",184,6,0,"2026-08-19",3,9,0,3,1],["ENG-FY2627-0016",53,9,0,"2026-08-20",0,1,0,4,0],["ENG-FY2627-0029",94,2,1,"2026-08-20",2,3,0,1,0],["ENG-FY2627-0058",178,11,0,"2026-08-21",3,0,0,4,0],["ENG-FY2627-0085",143,10,4,"2026-08-22",4,6,0,4,0],["ENG-FY2627-0090",16,11,0,"2026-08-25",1,9,0,4,0],["ENG-FY2627-0061",7,6,4,"2026-08-26",1,6,0,3,0],["ENG-FY2627-0050",151,10,1,"2026-08-27",3,0,0,0,2],["ENG-FY2627-0107",182,7,1,"2026-08-27",2,6,0,4,1],["ENG-FY2627-0133",156,5,0,"2026-08-27",3,5,0,4,2],["ENG-FY2627-0003",2,12,3,"2026-08-28",4,3,1,0,0],["ENG-FY2627-0075",128,6,4,"2026-09-05",4,7,0,2,1],["ENG-FY2627-0007",13,2,4,"2026-09-06",1,7,0,0,0],["ENG-FY2627-0025",80,6,2,"2026-09-07",1,3,0,1,0],["ENG-FY2627-0032",102,6,1,"2026-09-07",2,6,0,4,1],["ENG-FY2627-0074",183,10,2,"2026-09-07",2,4,0,1,1],["ENG-FY2627-0022",75,9,5,"2026-09-08",0,2,0,4,0],["ENG-FY2627-0110",26,3,3,"2026-09-08",4,0,3,5,0],["ENG-FY2627-0008",22,1,2,"2026-09-09",0,5,0,0,0],["ENG-FY2627-0115",28,7,3,"2026-09-09",2,2,1,0,0],["ENG-FY2627-0099",113,11,1,"2026-09-10",0,7,0,1,0],["ENG-FY2627-0030",97,7,2,"2026-09-11",4,0,0,0,0],["ENG-FY2627-0080",152,1,4,"2026-09-14",1,8,0,1,0],["ENG-FY2627-0019",62,5,1,"2026-09-15",3,4,0,2,0],["ENG-FY2627-0096",42,7,5,"2026-09-15",3,1,0,1,2],["ENG-FY2627-0014",44,14,1,"2026-09-16",2,9,0,1,0],["ENG-FY2627-0047",131,3,3,"2026-09-17",0,8,2,1,1],["ENG-FY2627-0093",72,7,4,"2026-09-22",0,2,0,3,0],["ENG-FY2627-0065",172,12,1,"2026-09-26",0,2,0,3,0],["ENG-FY2627-0131",20,7,2,"2026-09-28",2,7,0,0,0],["ENG-FY2627-0106",100,7,4,"2026-10-02",0,2,0,0,0],["ENG-FY2627-0084",96,11,4,"2026-10-04",0,6,0,2,0],["ENG-FY2627-0135",158,11,4,"2026-10-06",1,0,0,0,0],["ENG-FY2627-0100",158,11,1,"2026-10-08",4,5,0,0,2],["ENG-FY2627-0126",28,7,1,"2026-10-08",1,2,0,0,0],["ENG-FY2627-0053",160,14,3,"2026-10-09",2,0,3,0,0],["ENG-FY2627-0036",107,11,2,"2026-10-15",3,4,0,0,0],["ENG-FY2627-0103",158,11,3,"2026-10-15",3,4,3,0,0],["ENG-FY2627-0012",37,2,2,"2026-10-16",2,7,0,0,0],["ENG-FY2627-0055",170,4,2,"2026-10-16",0,2,0,3,0],["ENG-FY2627-0138",20,7,0,"2026-10-16",1,5,0,0,0],["ENG-FY2627-0104",183,10,1,"2026-10-17",1,6,0,1,0],["ENG-FY2627-0116",132,6,1,"2026-10-17",1,1,0,2,0],["ENG-FY2627-0051",155,11,1,"2026-10-23",1,3,0,1,0],["ENG-FY2627-0010",28,7,0,"2026-10-26",2,6,0,0,0],["ENG-FY2627-0034",105,2,3,"2026-10-26",2,0,2,4,0],["ENG-FY2627-0112",50,14,1,"2026-10-27",1,3,0,0,0],["ENG-FY2627-0046",128,6,2,"2026-10-28",4,6,0,2,0],["ENG-FY2627-0071",16,11,3,"2026-11-01",0,6,3,4,0],["ENG-FY2627-0097",26,3,1,"2026-11-02",0,0,0,5,0],["ENG-FY2627-0037",109,9,1,"2026-11-03",1,0,0,0,0],["ENG-FY2627-0069",156,5,4,"2026-11-04",1,3,0,4,1],["ENG-FY2627-0117",43,9,1,"2026-11-04",2,9,0,3,0],["ENG-FY2627-0095",96,11,1,"2026-11-06",1,2,0,2,0],["ENG-FY2627-0001",0,9,1,"2026-11-08",0,6,0,0,0],["ENG-FY2627-0060",100,7,0,"2026-11-08",3,2,0,0,0],["ENG-FY2627-0015",48,6,0,"2026-11-09",1,6,0,1,0],["ENG-FY2627-0122",43,9,0,"2026-11-10",4,6,3,3,0],["ENG-FY2627-0130",176,0,1,"2026-11-11",1,4,0,0,0],["ENG-FY2627-0134",178,11,0,"2026-11-13",3,3,1,4,0],["ENG-FY2627-0027",90,6,2,"2026-11-16",0,7,0,0,1],["ENG-FY2627-0086",42,7,1,"2026-11-17",4,1,0,1,0],["ENG-FY2627-0089",172,12,3,"2026-11-19",3,4,1,3,0],["ENG-FY2627-0120",105,2,3,"2026-11-19",3,8,1,4,0],["ENG-FY2627-0072",5,11,3,"2026-11-21",2,8,1,1,0],["ENG-FY2627-0002",1,2,3,"2026-11-22",1,2,1,0,0],["ENG-FY2627-0021",74,6,1,"2026-11-27",0,2,0,4,0],["ENG-FY2627-0043",122,14,0,"2026-12-05",3,5,0,1,0],["ENG-FY2627-0052",158,11,4,"2026-12-06",0,7,0,0,0],["ENG-FY2627-0059",184,6,4,"2026-12-07",3,3,0,3,0],["ENG-FY2627-0026",86,12,4,"2026-12-08",0,8,0,0,0],["ENG-FY2627-0031",100,7,3,"2026-12-08",1,6,3,0,0],["ENG-FY2627-0087",48,6,3,"2026-12-09",0,1,3,1,1],["ENG-FY2627-0066",106,8,3,"2026-12-12",0,3,1,3,0],["ENG-FY2627-0127",50,14,3,"2026-12-13",4,5,3,0,0],["ENG-FY2627-0118",42,7,4,"2026-12-14",4,8,0,1,0],["ENG-FY2627-0035",106,8,1,"2026-12-16",2,3,0,3,0],["ENG-FY2627-0088",7,6,2,"2026-12-16",4,8,0,3,0],["ENG-FY2627-0048",135,11,2,"2026-12-17",0,3,0,0,1],["ENG-FY2627-0129",156,5,0,"2026-12-18",0,8,0,4,0],["ENG-FY2627-0123",156,5,0,"2026-12-20",3,3,3,4,0],["ENG-FY2627-0041",119,7,5,"2026-12-22",2,2,1,0,0],["ENG-FY2627-0125",70,11,1,"2026-12-23",0,3,0,0,0],["ENG-FY2627-0073",105,2,3,"2026-12-26",4,4,1,4,0],["ENG-FY2627-0098",170,4,3,"2026-12-26",1,7,1,3,0],["ENG-FY2627-0101",184,6,2,"2026-12-27",0,1,0,3,0],["ENG-FY2627-0105",149,6,5,"2026-12-28",0,0,0,2,2]]};
+  const E = {"FY25-26":[["ENG-FY2526-0191",119,7,1,"2025-07-02",0,0,0,0,0,1,0],["ENG-FY2526-0117",171,3,2,"2025-07-10",1,0,0,0,0,0,0],["ENG-FY2526-0153",40,6,1,"2025-07-10",2,3,0,3,0,1,0],["ENG-FY2526-0020",29,3,0,"2025-07-11",4,5,0,0,0,3,0],["ENG-FY2526-0090",137,11,4,"2025-07-15",4,6,0,4,0,0,0],["ENG-FY2526-0009",15,11,0,"2025-07-16",0,3,0,3,0,3,0],["ENG-FY2526-0129",183,10,0,"2025-07-19",1,0,0,1,0,3,0],["ENG-FY2526-0167",100,7,4,"2025-07-19",1,0,0,0,0,0,0],["ENG-FY2526-0196",20,7,1,"2025-07-21",3,3,0,0,0,1,0],["ENG-FY2526-0014",20,7,3,"2025-07-23",1,5,2,0,0,0,1],["ENG-FY2526-0186",0,9,2,"2025-07-23",3,1,0,0,0,0,0],["ENG-FY2526-0112",164,13,2,"2025-07-24",0,0,0,3,0,0,0],["ENG-FY2526-0004",7,6,0,"2025-07-25",2,0,0,3,0,3,0],["ENG-FY2526-0155",183,10,4,"2025-07-26",3,3,0,1,0,0,0],["ENG-FY2526-0201",43,9,1,"2025-07-26",1,3,0,3,0,1,0],["ENG-FY2526-0176",148,9,1,"2025-08-02",0,0,0,0,0,1,0],["ENG-FY2526-0083",127,9,3,"2025-08-04",1,5,2,3,0,0,1],["ENG-FY2526-0107",157,6,1,"2025-08-05",2,3,1,4,0,1,2],["ENG-FY2526-0193",7,6,4,"2025-08-05",2,5,0,3,2,0,0],["ENG-FY2526-0133",189,9,1,"2025-08-08",0,7,0,0,0,1,0],["ENG-FY2526-0128",182,7,3,"2025-08-10",3,6,2,4,0,0,1],["ENG-FY2526-0034",47,3,2,"2025-08-11",0,1,4,2,0,0,3],["ENG-FY2526-0067",95,4,0,"2025-08-13",1,4,0,0,0,3,0],["ENG-FY2526-0021",30,9,4,"2025-08-14",3,3,0,1,0,0,0],["ENG-FY2526-0035",49,6,1,"2025-08-14",3,6,0,3,0,1,0],["ENG-FY2526-0051",70,11,3,"2025-08-14",0,5,4,0,0,0,1],["ENG-FY2526-0136",70,11,4,"2025-08-14",4,2,0,0,1,0,0],["ENG-FY2526-0205",20,7,0,"2025-08-16",1,1,1,0,0,3,2],["ENG-FY2526-0146",182,7,5,"2025-08-19",0,2,0,4,0,0,0],["ENG-FY2526-0074",110,7,0,"2025-08-20",0,6,0,3,0,3,0],["ENG-FY2526-0188",106,8,3,"2025-08-20",0,0,4,3,0,0,1],["ENG-FY2526-0190",176,0,4,"2025-08-21",2,3,0,0,0,0,0],["ENG-FY2526-0159",143,10,5,"2025-08-23",2,6,0,4,1,0,0],["ENG-FY2526-0118",172,12,2,"2025-08-24",2,7,0,3,0,0,0],["ENG-FY2526-0002",5,11,1,"2025-08-26",4,0,0,1,1,1,0],["ENG-FY2526-0097",145,11,3,"2025-08-26",3,9,1,0,0,0,1],["ENG-FY2526-0178",148,9,2,"2025-08-26",4,1,0,0,0,0,0],["ENG-FY2526-0185",152,1,0,"2025-08-26",4,6,0,1,0,3,0],["ENG-FY2526-0017",25,9,1,"2025-08-27",0,0,0,3,0,1,0],["ENG-FY2526-0060",84,9,0,"2025-09-05",1,6,0,2,1,3,0],["ENG-FY2526-0093",140,9,1,"2025-09-06",1,7,0,1,0,1,0],["ENG-FY2526-0106",156,5,1,"2025-09-06",2,5,0,4,0,1,0],["ENG-FY2526-0200",119,7,3,"2025-09-06",3,3,4,0,0,0,1],["ENG-FY2526-0040",56,8,0,"2025-09-08",1,4,1,1,0,3,2],["ENG-FY2526-0151",4,3,3,"2025-09-10",0,5,4,0,0,0,1],["ENG-FY2526-0052",71,9,5,"2025-09-11",1,7,0,4,0,0,0],["ENG-FY2526-0080",120,6,1,"2025-09-12",0,5,0,4,0,1,0],["ENG-FY2526-0092",139,3,0,"2025-09-12",3,3,1,1,1,3,2],["ENG-FY2526-0066",93,6,4,"2025-09-19",2,6,0,2,0,0,0],["ENG-FY2526-0098",146,5,1,"2025-09-19",1,8,0,3,0,1,0],["ENG-FY2526-0016",24,3,0,"2025-09-20",2,3,0,0,0,3,0],["ENG-FY2526-0046",64,15,2,"2025-09-21",1,2,0,5,0,0,0],["ENG-FY2526-0132",188,6,4,"2025-09-22",0,3,4,0,0,0,3],["ENG-FY2526-0010",16,11,4,"2025-09-26",2,6,0,4,0,0,0],["ENG-FY2526-0049",68,6,1,"2025-09-28",2,5,0,1,0,1,0],["ENG-FY2526-0165",20,7,2,"2025-09-28",2,3,0,0,0,0,0],["ENG-FY2526-0204",148,9,2,"2025-09-28",4,0,0,0,0,0,0],["ENG-FY2526-0041",58,2,1,"2025-10-01",0,0,1,1,0,1,2],["ENG-FY2526-0003",6,11,3,"2025-10-07",3,1,1,2,2,0,1],["ENG-FY2526-0053",72,7,3,"2025-10-07",0,7,1,3,0,0,1],["ENG-FY2526-0182",72,7,1,"2025-10-13",1,2,0,3,2,1,0],["ENG-FY2526-0101",149,6,1,"2025-10-18",2,5,0,2,1,1,0],["ENG-FY2526-0119",173,11,3,"2025-10-21",2,7,4,1,0,0,1],["ENG-FY2526-0007",12,7,1,"2025-10-22",0,9,0,3,0,2,0],["ENG-FY2526-0170",118,2,1,"2025-10-22",0,2,0,2,0,1,0],["ENG-FY2526-0187",7,6,1,"2025-10-23",1,6,0,3,0,1,0],["ENG-FY2526-0194",128,6,3,"2025-10-24",4,8,1,2,0,0,1],["ENG-FY2526-0104",153,12,1,"2025-10-27",0,3,0,0,0,1,0],["ENG-FY2526-0018",26,3,1,"2025-10-28",1,0,0,5,2,1,0],["ENG-FY2526-0122",176,0,1,"2025-11-01",0,6,0,0,1,1,0],["ENG-FY2526-0115",167,11,2,"2025-11-02",2,9,0,1,0,0,0],["ENG-FY2526-0169",20,7,1,"2025-11-03",3,9,0,0,0,2,0],["ENG-FY2526-0047",66,9,1,"2025-11-05",2,0,2,0,0,1,2],["ENG-FY2526-0179",128,6,1,"2025-11-06",3,8,0,2,0,1,0],["ENG-FY2526-0161",40,6,0,"2025-11-07",0,3,0,3,0,3,0],["ENG-FY2526-0033",46,11,0,"2025-11-08",1,5,0,0,0,3,0],["ENG-FY2526-0025",34,6,0,"2025-11-09",0,6,0,5,0,3,0],["ENG-FY2526-0096",143,10,1,"2025-11-09",2,3,0,4,0,1,0],["ENG-FY2526-0138",26,3,4,"2025-11-10",4,2,0,5,0,0,0],["ENG-FY2526-0192",4,3,2,"2025-11-11",4,8,0,0,0,0,0],["ENG-FY2526-0043",60,10,1,"2025-11-12",3,4,0,1,0,1,0],["ENG-FY2526-0131",187,2,0,"2025-11-13",0,3,0,0,0,3,0],["ENG-FY2526-0077",115,11,3,"2025-11-15",0,0,2,3,1,0,1],["ENG-FY2526-0177",128,6,0,"2025-11-15",4,5,0,2,0,3,0],["ENG-FY2526-0069",98,2,1,"2025-11-17",3,3,0,0,1,1,0],["ENG-FY2526-0111",163,9,1,"2025-11-22",0,1,0,0,0,1,0],["ENG-FY2526-0152",151,10,4,"2025-11-23",1,6,0,0,1,0,0],["ENG-FY2526-0197",180,6,1,"2025-11-23",0,0,2,3,1,1,2],["ENG-FY2526-0037",51,1,2,"2025-11-24",0,0,0,0,0,0,0],["ENG-FY2526-0100",148,9,3,"2025-11-25",3,4,2,0,0,0,1],["ENG-FY2526-0105",154,13,0,"2025-11-26",4,6,0,4,0,3,0],["ENG-FY2526-0173",42,7,1,"2025-11-28",1,8,0,1,2,1,0],["ENG-FY2526-0203",15,11,3,"2025-11-28",1,1,1,3,2,0,1],["ENG-FY2526-0123",177,6,1,"2025-12-01",1,3,0,1,1,1,0],["ENG-FY2526-0029",41,3,3,"2025-12-02",4,0,1,0,0,0,1],["ENG-FY2526-0057",81,11,1,"2025-12-02",3,9,0,1,0,2,0],["ENG-FY2526-0075",111,6,4,"2025-12-03",0,6,0,3,2,0,0],["ENG-FY2526-0011",17,11,1,"2025-12-04",4,3,0,3,0,1,0],["ENG-FY2526-0044",61,9,4,"2025-12-04",3,7,0,0,0,0,0],["ENG-FY2526-0137",105,2,3,"2025-12-07",0,0,2,4,0,0,1],["ENG-FY2526-0086",132,6,4,"2025-12-08",3,2,0,2,2,0,0],["ENG-FY2526-0116",169,1,1,"2025-12-15",2,3,0,0,0,1,0],["ENG-FY2526-0141",5,11,5,"2025-12-16",1,6,0,1,0,0,0],["ENG-FY2526-0158",183,10,1,"2025-12-16",0,1,0,1,0,1,0],["ENG-FY2526-0127",181,11,1,"2025-12-17",1,1,0,0,0,1,0],["ENG-FY2526-0168",113,11,0,"2025-12-18",3,3,2,1,0,3,2],["ENG-FY2526-0171",112,8,4,"2025-12-18",0,2,0,1,0,0,0],["ENG-FY2526-0056",79,5,5,"2025-12-20",1,6,0,2,0,0,0],["ENG-FY2526-0103",152,1,1,"2025-12-20",0,1,0,1,2,1,0],["ENG-FY2526-0180",1,2,3,"2025-12-20",0,3,4,0,0,0,1],["ENG-FY2526-0195",152,1,1,"2025-12-22",2,3,0,1,0,1,0],["ENG-FY2526-0084",129,11,1,"2025-12-23",2,9,0,5,0,2,0],["ENG-FY2526-0094",141,12,1,"2025-12-25",0,9,0,2,0,2,0],["ENG-FY2526-0108",159,10,1,"2026-01-02",2,6,0,3,0,1,0],["ENG-FY2526-0071",101,6,5,"2026-01-03",1,5,0,3,0,0,0],["ENG-FY2526-0125",179,12,0,"2026-01-05",0,6,0,4,2,3,0],["ENG-FY2526-0036",50,14,5,"2026-01-06",4,6,0,0,0,0,0],["ENG-FY2526-0166",132,6,1,"2026-01-07",1,6,0,2,0,1,0],["ENG-FY2526-0062",87,4,1,"2026-01-14",0,1,2,4,0,1,2],["ENG-FY2526-0145",1,2,2,"2026-01-16",3,1,0,0,0,0,0],["ENG-FY2526-0045",63,11,0,"2026-01-17",1,8,0,1,0,3,0],["ENG-FY2526-0082",126,12,2,"2026-01-17",1,6,0,0,0,0,0],["ENG-FY2526-0148",15,11,4,"2026-01-17",4,5,0,3,0,0,0],["ENG-FY2526-0087",133,11,1,"2026-01-19",3,7,0,3,0,1,0],["ENG-FY2526-0012",18,13,4,"2026-01-26",0,4,0,0,0,0,0],["ENG-FY2526-0031",43,9,3,"2026-02-02",2,0,4,3,0,0,1],["ENG-FY2526-0054",73,3,1,"2026-02-03",3,2,0,4,1,1,0],["ENG-FY2526-0013",19,13,3,"2026-02-10",0,0,4,3,0,0,1],["ENG-FY2526-0030",42,7,2,"2026-02-12",1,4,0,1,0,0,0],["ENG-FY2526-0183",48,6,4,"2026-02-13",2,0,0,1,1,0,0],["ENG-FY2526-0005",9,10,0,"2026-02-17",4,0,0,4,0,3,0],["ENG-FY2526-0121",175,6,1,"2026-02-17",2,5,1,0,0,1,2],["ENG-FY2526-0130",186,12,3,"2026-02-18",3,8,3,2,1,0,1],["ENG-FY2526-0163",119,7,2,"2026-02-22",0,6,0,0,1,0,0],["ENG-FY2526-0154",16,11,1,"2026-02-23",3,9,0,4,0,2,0],["ENG-FY2526-0172",143,10,3,"2026-02-23",4,0,1,4,0,0,1],["ENG-FY2526-0081",124,15,0,"2026-02-24",4,4,0,5,0,3,0],["ENG-FY2526-0050",69,9,4,"2026-02-26",4,3,0,0,0,0,0],["ENG-FY2526-0135",143,10,3,"2026-02-26",1,6,2,4,2,0,1],["ENG-FY2526-0085",130,6,2,"2026-02-27",3,3,0,0,0,0,0],["ENG-FY2526-0079",118,2,3,"2026-02-28",0,3,2,2,2,0,1],["ENG-FY2526-0143",4,3,1,"2026-03-01",4,5,0,0,0,1,0],["ENG-FY2526-0073",108,11,0,"2026-03-03",1,7,0,0,0,3,0],["ENG-FY2526-0157",43,9,1,"2026-03-03",1,4,0,3,0,1,0],["ENG-FY2526-0144",70,11,1,"2026-03-04",4,0,0,0,1,1,0],["ENG-FY2526-0032",45,11,4,"2026-03-05",4,3,0,3,0,0,0],["ENG-FY2526-0139",70,11,1,"2026-03-08",0,7,0,0,1,1,0],["ENG-FY2526-0028",39,13,1,"2026-03-09",0,4,0,0,0,1,0],["ENG-FY2526-0109",161,11,3,"2026-03-09",0,1,3,0,1,0,1],["ENG-FY2526-0038",52,6,1,"2026-03-10",0,8,4,3,0,1,2],["ENG-FY2526-0068",96,11,3,"2026-03-13",4,4,2,2,0,0,1],["ENG-FY2526-0088",134,2,4,"2026-03-13",0,6,0,1,0,0,0],["ENG-FY2526-0120",174,6,1,"2026-03-13",3,1,0,0,0,1,0],["ENG-FY2526-0015",21,9,1,"2026-03-17",4,7,0,3,0,1,0],["ENG-FY2526-0189",82,9,1,"2026-03-18",1,1,0,4,0,1,0],["ENG-FY2526-0198",1,2,1,"2026-03-18",1,3,0,0,0,1,0],["ENG-FY2526-0064",89,9,2,"2026-03-19",4,1,0,1,1,0,0],["ENG-FY2526-0089",136,1,1,"2026-03-19",3,5,1,4,0,1,2],["ENG-FY2526-0055",76,11,0,"2026-03-24",3,1,0,1,0,3,0],["ENG-FY2526-0160",7,6,1,"2026-03-26",2,0,3,3,0,1,2],["ENG-FY2526-0132",103,13,0,"2026-04-02",2,5,0,1,0,3,0],["ENG-FY2526-0181",156,5,3,"2026-04-02",4,5,2,4,0,0,1],["ENG-FY2526-0174",158,11,0,"2026-04-03",3,4,0,0,0,3,0],["ENG-FY2526-0078",117,2,4,"2026-04-04",2,4,0,1,0,0,0],["ENG-FY2526-0124",178,11,3,"2026-04-04",1,5,1,4,0,0,1],["ENG-FY2526-0150",4,3,1,"2026-04-04",2,1,0,0,0,1,0],["ENG-FY2526-0102",150,0,1,"2026-04-05",1,8,0,1,0,1,0],["ENG-FY2526-0110",162,7,3,"2026-04-06",2,7,1,0,1,0,1],["ENG-FY2526-0140",28,7,0,"2026-04-09",0,0,0,0,0,3,0],["ENG-FY2526-0147",16,11,0,"2026-04-10",0,6,3,4,0,3,2],["ENG-FY2526-0126",180,6,3,"2026-04-11",0,2,3,3,0,0,1],["ENG-FY2526-0027",38,9,0,"2026-04-12",3,5,3,2,0,3,2],["ENG-FY2526-0154",103,13,0,"2026-04-16",0,6,0,1,0,3,0],["ENG-FY2526-0039",55,11,0,"2026-04-19",4,7,0,4,0,3,0],["ENG-FY2526-0099",147,12,2,"2026-04-23",0,3,0,1,0,0,0],["ENG-FY2526-0058",82,9,1,"2026-04-24",1,7,0,4,0,1,0],["ENG-FY2526-0175",106,8,0,"2026-04-26",1,6,0,3,2,3,0],["ENG-FY2526-0177",103,13,4,"2026-04-30",0,4,0,1,0,0,0],["ENG-FY2526-0001",3,2,2,"2026-05-03",0,5,0,0,0,0,0],["ENG-FY2526-0023",32,7,4,"2026-05-08",4,6,0,0,0,0,0],["ENG-FY2526-0076",112,8,3,"2026-05-09",2,6,1,1,1,0,1],["ENG-FY2526-0022",31,9,4,"2026-05-10",4,4,0,1,0,0,0],["ENG-FY2526-0142",172,12,0,"2026-05-13",2,6,0,3,0,3,0],["ENG-FY2526-0208",103,13,3,"2026-05-14",1,3,3,1,0,0,1],["ENG-FY2526-0061",85,7,1,"2026-05-16",0,0,0,3,2,1,0],["ENG-FY2526-0184",182,7,1,"2026-05-16",0,0,0,4,0,1,0],["ENG-FY2526-0048",67,11,1,"2026-05-19",1,6,0,4,0,1,0],["ENG-FY2526-0042",59,11,3,"2026-05-22",1,0,3,1,2,0,1],["ENG-FY2526-0091",138,9,1,"2026-05-24",2,2,4,0,0,1,2],["ENG-FY2526-0134",149,6,1,"2026-05-24",1,0,0,2,0,1,0],["ENG-FY2526-0231",103,13,3,"2026-05-28",1,3,2,1,0,0,1],["ENG-FY2526-0149",28,7,1,"2026-06-03",1,4,0,0,0,1,0],["ENG-FY2526-0162",128,6,3,"2026-06-06",0,4,4,2,0,0,1],["ENG-FY2526-0008",14,6,4,"2026-06-07",3,6,0,0,0,0,0],["ENG-FY2526-0024",33,11,0,"2026-06-07",3,7,0,0,0,3,0],["ENG-FY2526-0026",36,11,3,"2026-06-07",1,1,1,0,0,0,1],["ENG-FY2526-0065",92,9,2,"2026-06-08",1,0,0,3,0,0,0],["ENG-FY2526-0063",88,3,1,"2026-06-09",2,0,0,1,0,1,0],["ENG-FY2526-0114",166,13,2,"2026-06-09",4,0,0,0,1,0,0],["ENG-FY2526-0243",142,13,1,"2026-06-09",1,8,0,1,0,1,0],["ENG-FY2526-0244",103,13,1,"2026-06-09",1,8,0,1,0,1,0],["ENG-FY2526-0156",20,7,1,"2026-06-11",3,8,0,0,0,1,0],["ENG-FY2526-0070",99,7,1,"2026-06-13",1,0,0,0,0,1,0],["ENG-FY2526-0113",165,6,1,"2026-06-13",2,2,0,4,0,1,0],["ENG-FY2526-0019",27,13,3,"2026-06-15",2,4,3,5,0,0,1],["ENG-FY2526-0006",10,9,3,"2026-06-16",0,3,3,2,0,0,1],["ENG-FY2526-0202",96,11,1,"2026-06-16",1,1,0,2,1,1,0],["ENG-FY2526-0059",83,6,3,"2026-06-18",0,7,3,4,0,0,1],["ENG-FY2526-0261",103,13,1,"2026-06-18",0,1,0,1,0,1,0],["ENG-FY2526-0262",142,13,1,"2026-06-18",0,1,0,1,0,1,0],["ENG-FY2526-0265",103,13,0,"2026-06-23",0,0,0,1,0,3,0],["ENG-FY2526-0164",70,11,3,"2026-06-24",1,7,1,0,0,0,1],["ENG-FY2526-0199",28,7,0,"2026-06-27",3,1,3,0,0,3,2]],"FY26-27":[["ENG-FY2627-0009",103,13,2,"2026-07-02",1,2,0,1,0,0,0],["ENG-FY2627-0082",28,7,4,"2026-07-02",0,0,0,0,0,0,0],["ENG-FY2627-0006",11,6,4,"2026-07-03",1,0,0,0,0,0,0],["ENG-FY2627-0044",123,12,1,"2026-07-04",0,8,0,0,1,1,0],["ENG-FY2627-0077",15,11,4,"2026-07-06",2,1,0,3,0,0,0],["ENG-FY2627-0114",183,10,0,"2026-07-06",4,5,0,1,1,3,0],["ENG-FY2627-0121",105,2,2,"2026-07-06",0,8,0,4,0,0,0],["ENG-FY2627-0067",183,10,1,"2026-07-07",3,8,3,1,0,1,2],["ENG-FY2627-0018",103,13,0,"2026-07-08",0,4,0,1,0,3,0],["ENG-FY2627-0128",113,11,1,"2026-07-10",0,3,0,1,0,1,0],["ENG-FY2627-0136",7,6,1,"2026-07-13",1,3,0,3,1,1,0],["ENG-FY2627-0018",57,11,0,"2026-07-15",1,0,0,4,0,3,0],["ENG-FY2627-0020",65,7,3,"2026-07-15",1,5,1,0,0,0,1],["ENG-FY2627-0119",15,11,0,"2026-07-15",2,1,0,3,1,3,0],["ENG-FY2627-0023",77,13,0,"2026-07-16",2,0,2,1,1,3,2],["ENG-FY2627-0031",116,11,5,"2026-07-16",2,7,0,0,0,0,0],["ENG-FY2627-0039",114,11,4,"2026-07-16",1,0,0,4,0,0,0],["ENG-FY2627-0070",118,2,0,"2026-07-16",1,6,0,2,0,3,0],["ENG-FY2627-0094",128,6,1,"2026-07-16",0,0,0,2,1,1,0],["ENG-FY2627-0108",100,7,3,"2026-07-16",0,0,2,0,0,0,1],["ENG-FY2627-0111",141,12,3,"2026-07-17",2,6,2,2,0,0,1],["ENG-FY2627-0081",143,10,0,"2026-07-20",2,1,0,4,1,3,0],["ENG-FY2627-0005",8,11,3,"2026-07-21",3,0,2,1,0,0,1],["ENG-FY2627-0036",103,13,1,"2026-07-21",0,0,0,1,0,1,0],["ENG-FY2627-0062",0,9,2,"2026-07-22",3,3,0,0,0,0,0],["ENG-FY2627-0064",5,11,0,"2026-07-22",1,1,0,1,1,3,0],["ENG-FY2627-0079",119,7,4,"2026-07-22",2,2,0,0,1,0,0],["ENG-FY2627-0124",118,2,3,"2026-07-22",3,2,1,2,1,0,1],["ENG-FY2627-0009",23,11,0,"2026-07-24",2,3,0,1,0,3,0],["ENG-FY2627-0013",40,6,2,"2026-07-24",4,5,0,3,0,0,0],["ENG-FY2627-0137",180,6,5,"2026-07-24",3,0,0,3,1,0,0],["ENG-FY2627-0004",4,3,2,"2026-07-25",1,5,0,0,0,0,0],["ENG-FY2627-0054",168,9,1,"2026-07-26",1,3,0,1,0,1,0],["ENG-FY2627-0109",180,6,1,"2026-07-26",0,7,0,3,0,1,0],["ENG-FY2627-0057",185,11,1,"2026-07-28",4,6,0,0,0,1,0],["ENG-FY2627-0017",54,3,2,"2026-08-02",2,1,0,0,0,0,0],["ENG-FY2627-0102",5,11,2,"2026-08-02",4,6,0,1,0,0,0],["ENG-FY2627-0045",125,9,1,"2026-08-03",0,5,0,1,0,1,0],["ENG-FY2627-0049",144,10,1,"2026-08-03",1,5,0,3,0,1,0],["ENG-FY2627-0132",50,14,0,"2026-08-05",0,0,0,0,0,3,0],["ENG-FY2627-0011",35,3,1,"2026-08-07",0,1,0,1,0,1,0],["ENG-FY2627-0042",121,9,1,"2026-08-07",0,6,0,1,0,1,0],["ENG-FY2627-0028",91,6,2,"2026-08-08",2,0,1,4,0,0,3],["ENG-FY2627-0076",178,11,3,"2026-08-10",0,3,3,4,0,0,1],["ENG-FY2627-0092",118,2,0,"2026-08-12",4,1,0,2,0,3,0],["ENG-FY2627-0063",109,9,0,"2026-08-13",0,8,0,0,0,3,0],["ENG-FY2627-0024",78,11,2,"2026-08-14",1,4,0,4,0,0,0],["ENG-FY2627-0033",104,10,1,"2026-08-14",3,2,0,0,0,1,0],["ENG-FY2627-0078",151,10,3,"2026-08-14",0,1,3,0,0,0,1],["ENG-FY2627-0038",113,11,2,"2026-08-15",4,5,3,1,0,0,3],["ENG-FY2627-0068",143,10,1,"2026-08-15",3,4,0,4,0,1,0],["ENG-FY2627-0113",172,12,0,"2026-08-16",2,2,0,3,1,3,0],["ENG-FY2627-0083",5,11,2,"2026-08-17",3,1,0,1,2,0,0],["ENG-FY2627-0091",118,2,3,"2026-08-17",1,3,3,2,2,0,1],["ENG-FY2627-0056",184,6,0,"2026-08-19",3,9,0,3,1,4,0],["ENG-FY2627-0016",53,9,0,"2026-08-20",0,1,0,4,0,3,0],["ENG-FY2627-0029",94,2,1,"2026-08-20",2,3,0,1,0,1,0],["ENG-FY2627-0058",178,11,0,"2026-08-21",3,0,0,4,0,3,0],["ENG-FY2627-0085",143,10,4,"2026-08-22",4,6,0,4,0,0,0],["ENG-FY2627-0090",16,11,0,"2026-08-25",1,9,0,4,0,4,0],["ENG-FY2627-0061",7,6,4,"2026-08-26",1,6,0,3,0,0,0],["ENG-FY2627-0050",151,10,1,"2026-08-27",3,0,0,0,2,1,0],["ENG-FY2627-0107",182,7,1,"2026-08-27",2,6,0,4,1,1,0],["ENG-FY2627-0133",156,5,0,"2026-08-27",3,5,0,4,2,3,0],["ENG-FY2627-0003",2,12,3,"2026-08-28",4,3,1,0,0,0,1],["ENG-FY2627-0075",128,6,4,"2026-09-05",4,7,0,2,1,0,0],["ENG-FY2627-0007",13,2,4,"2026-09-06",1,7,0,0,0,0,0],["ENG-FY2627-0025",80,6,2,"2026-09-07",1,3,0,1,0,0,0],["ENG-FY2627-0032",102,6,1,"2026-09-07",2,6,0,4,1,1,0],["ENG-FY2627-0074",183,10,2,"2026-09-07",2,4,0,1,1,0,0],["ENG-FY2627-0022",75,9,5,"2026-09-08",0,2,0,4,0,0,0],["ENG-FY2627-0110",26,3,3,"2026-09-08",4,0,3,5,0,0,1],["ENG-FY2627-0008",22,1,2,"2026-09-09",0,5,0,0,0,0,0],["ENG-FY2627-0115",28,7,3,"2026-09-09",2,2,1,0,0,0,1],["ENG-FY2627-0099",113,11,1,"2026-09-10",0,7,0,1,0,1,0],["ENG-FY2627-0030",97,7,2,"2026-09-11",4,0,0,0,0,0,0],["ENG-FY2627-0080",152,1,4,"2026-09-14",1,8,0,1,0,0,0],["ENG-FY2627-0019",62,5,1,"2026-09-15",3,4,0,2,0,1,0],["ENG-FY2627-0096",42,7,5,"2026-09-15",3,1,0,1,2,0,0],["ENG-FY2627-0014",44,14,1,"2026-09-16",2,9,0,1,0,2,0],["ENG-FY2627-0047",131,3,3,"2026-09-17",0,8,2,1,1,0,1],["ENG-FY2627-0093",72,7,4,"2026-09-22",0,2,0,3,0,0,0],["ENG-FY2627-0065",172,12,1,"2026-09-26",0,2,0,3,0,1,0],["ENG-FY2627-0131",20,7,2,"2026-09-28",2,7,0,0,0,0,0],["ENG-FY2627-0106",100,7,4,"2026-10-02",0,2,0,0,0,0,0],["ENG-FY2627-0084",96,11,4,"2026-10-04",0,6,0,2,0,0,0],["ENG-FY2627-0135",158,11,4,"2026-10-06",1,0,0,0,0,0,0],["ENG-FY2627-0100",158,11,1,"2026-10-08",4,5,0,0,2,1,0],["ENG-FY2627-0126",28,7,1,"2026-10-08",1,2,0,0,0,1,0],["ENG-FY2627-0053",160,14,3,"2026-10-09",2,0,3,0,0,0,1],["ENG-FY2627-0036",107,11,2,"2026-10-15",3,4,0,0,0,0,0],["ENG-FY2627-0103",158,11,3,"2026-10-15",3,4,3,0,0,0,1],["ENG-FY2627-0012",37,2,2,"2026-10-16",2,7,0,0,0,0,0],["ENG-FY2627-0055",170,4,2,"2026-10-16",0,2,0,3,0,0,0],["ENG-FY2627-0138",20,7,0,"2026-10-16",1,5,0,0,0,3,0],["ENG-FY2627-0104",183,10,1,"2026-10-17",1,6,0,1,0,1,0],["ENG-FY2627-0116",132,6,1,"2026-10-17",1,1,0,2,0,1,0],["ENG-FY2627-0051",155,11,1,"2026-10-23",1,3,0,1,0,1,0],["ENG-FY2627-0010",28,7,0,"2026-10-26",2,6,0,0,0,3,0],["ENG-FY2627-0034",105,2,3,"2026-10-26",2,0,2,4,0,0,1],["ENG-FY2627-0112",50,14,1,"2026-10-27",1,3,0,0,0,1,0],["ENG-FY2627-0046",128,6,2,"2026-10-28",4,6,0,2,0,0,0],["ENG-FY2627-0071",16,11,3,"2026-11-01",0,6,3,4,0,0,1],["ENG-FY2627-0097",26,3,1,"2026-11-02",0,0,0,5,0,1,0],["ENG-FY2627-0037",109,9,1,"2026-11-03",1,0,0,0,0,1,0],["ENG-FY2627-0069",156,5,4,"2026-11-04",1,3,0,4,1,0,0],["ENG-FY2627-0117",43,9,1,"2026-11-04",2,9,0,3,0,2,0],["ENG-FY2627-0095",96,11,1,"2026-11-06",1,2,0,2,0,1,0],["ENG-FY2627-0001",0,9,1,"2026-11-08",0,6,0,0,0,1,0],["ENG-FY2627-0060",100,7,0,"2026-11-08",3,2,0,0,0,3,0],["ENG-FY2627-0015",48,6,0,"2026-11-09",1,6,0,1,0,3,0],["ENG-FY2627-0122",43,9,0,"2026-11-10",4,6,3,3,0,3,2],["ENG-FY2627-0130",176,0,1,"2026-11-11",1,4,0,0,0,1,0],["ENG-FY2627-0134",178,11,0,"2026-11-13",3,3,1,4,0,3,2],["ENG-FY2627-0027",90,6,2,"2026-11-16",0,7,0,0,1,0,0],["ENG-FY2627-0086",42,7,1,"2026-11-17",4,1,0,1,0,1,0],["ENG-FY2627-0089",172,12,3,"2026-11-19",3,4,1,3,0,0,1],["ENG-FY2627-0120",105,2,3,"2026-11-19",3,8,1,4,0,0,1],["ENG-FY2627-0072",5,11,3,"2026-11-21",2,8,1,1,0,0,1],["ENG-FY2627-0002",1,2,3,"2026-11-22",1,2,1,0,0,0,1],["ENG-FY2627-0021",74,6,1,"2026-11-27",0,2,0,4,0,1,0],["ENG-FY2627-0043",122,14,0,"2026-12-05",3,5,0,1,0,3,0],["ENG-FY2627-0052",158,11,4,"2026-12-06",0,7,0,0,0,0,0],["ENG-FY2627-0059",184,6,4,"2026-12-07",3,3,0,3,0,0,0],["ENG-FY2627-0026",86,12,4,"2026-12-08",0,8,0,0,0,0,0],["ENG-FY2627-0031",100,7,3,"2026-12-08",1,6,3,0,0,0,1],["ENG-FY2627-0087",48,6,3,"2026-12-09",0,1,3,1,1,0,1],["ENG-FY2627-0066",106,8,3,"2026-12-12",0,3,1,3,0,0,1],["ENG-FY2627-0127",50,14,3,"2026-12-13",4,5,3,0,0,0,1],["ENG-FY2627-0118",42,7,4,"2026-12-14",4,8,0,1,0,0,0],["ENG-FY2627-0035",106,8,1,"2026-12-16",2,3,0,3,0,1,0],["ENG-FY2627-0088",7,6,2,"2026-12-16",4,8,0,3,0,0,0],["ENG-FY2627-0048",135,11,2,"2026-12-17",0,3,0,0,1,0,0],["ENG-FY2627-0129",156,5,0,"2026-12-18",0,8,0,4,0,3,0],["ENG-FY2627-0123",156,5,0,"2026-12-20",3,3,3,4,0,3,2],["ENG-FY2627-0041",119,7,5,"2026-12-22",2,2,1,0,0,0,3],["ENG-FY2627-0125",70,11,1,"2026-12-23",0,3,0,0,0,1,0],["ENG-FY2627-0073",105,2,3,"2026-12-26",4,4,1,4,0,0,1],["ENG-FY2627-0098",170,4,3,"2026-12-26",1,7,1,3,0,0,1],["ENG-FY2627-0101",184,6,2,"2026-12-27",0,1,0,3,0,0,0],["ENG-FY2627-0105",149,6,5,"2026-12-28",0,0,0,2,2,0,0]]};
   const V = {"FY25-26":[],"FY26-27":[["EVT-0001","Fall Teaching Strategies Workshop","2026-10-12","Teaching Practices",45,38,7],["EVT-0002","AI in the Classroom Forum","2026-10-25","AI in Teaching & Learning",120,94,10],["EVT-0003","New Faculty Teaching Bootcamp","2026-08-18","New Faculty Orientation & Support",65,62,9],["EVT-0004","Inclusive Pedagogy Reading Group","2026-09-05","Inclusive Teaching",28,22,8],["EVT-0005","Assessment Design Clinic","2026-11-08","Assessment & Grading",30,26,6],["EVT-0006","Course Design Institute","2026-08-20","Course Design",24,22,5],["EVT-0007","Curriculum Mapping Workshop","2026-09-15","Curriculum Development",18,15,4],["EVT-0008","Program-Level Consulting Kickoff","2026-09-03","Program/Dept-Level Consulting",55,48,3],["EVT-0009","Ed Tech Show & Tell","2026-11-14","Instructional Technology",35,28,7],["EVT-0010","Teaching-Research Seminar","2026-10-18","Educational Research",22,19,5],["EVT-0011","Mid-Semester Teaching Check-In","2026-10-22","Teaching Practices",40,34,8],["EVT-0012","AI Tools Hands-On Lab","2026-11-20","AI in Teaching & Learning",48,42,9]]};
 
   /* Rank is derived per contact rather than carried per engagement, so the
@@ -773,13 +888,18 @@ function demoPayload() {
         "Date of Engagement": r[4],
         "Staff Member":       T.sf[r[5]],
         "Topic Area":         T.tp[r[6]],
-        "Fac Dev Program":    T.pr[r[7]]
+        "Fac Dev Program":    T.pr[r[7]],
+        /* Precomputed into E by demo_categories_k82.js, never worked out here:
+           the rule lives on the server alone (K82). */
+        "Service Category":   T.ca[r[10]],
+        /* Precomputed into E by demo_roles_k83.js from the same rule (K83). */
+        "Program Role":       T.ro[r[11]]
       };
     });
   });
 
   /* FY25-26 holds no events deliberately: it exercises the empty-events
-     state, and it is also the true story — the events programme began
+     state, and it is also the true story — the events program began
      in FY26-27. */
   const demoEvents = {};
   Object.keys(V).forEach(function (fy) {
@@ -840,6 +960,7 @@ function renderCurrentTab() {
     case 'schools': renderSchools(el); break;
     case 'topics': renderTopics(el); break;
     case 'events': renderEvents(el); break;
+    case 'services': renderServices(el); break;
     case 'yoy': renderYoY(el); break;
     case 'staff': renderStaff(el); break;
   }
@@ -881,8 +1002,8 @@ function uniqueByField(arr, fieldNames) {
  *
  * FIXED 13 AUGUST 2026. This array previously began with 'Aug' and carried
  * 'Jul' in the final position, so the fiscal year's FIRST month rendered as its
- * LAST. FY25-26 concealed it: the system launched in January 2026, so that year
- * holds only Jan-Jun, all in correct relative order within the back half of the
+ * LAST. FY25-26 concealed it: FDC launched in April 2026, with January to March
+ * entered later, so that year holds only Jan-Jun, all in correct relative order within the back half of the
  * old array. FY26-27 exposed it the moment it held both July and August data —
  * the Monthly Engagement Trend read "Aug, Jul".
  *
@@ -942,15 +1063,15 @@ function panelHead(title, n, knownLabel) {
   return `<div class="db-panel-head"><div class="db-panel-title">${title}</div>${chip}</div>`;
 }
 
-function barHTML(label, value, max, width, color, showPct, total) {
+function barHTML(label, value, max, width, color, showPct, total, extra) {
   const barW = max > 0 ? (value / max) * width : 0;
   const pct = showPct && total > 0 ? ` (${Math.round(value/total*100)}%)` : '';
   return `<div class="db-bar-row">
-    <div class="db-bar-label">${label}</div>
+    <div class="db-bar-label">${escapeText(label)}</div>
     <div class="db-bar-track" style="width:${width}px">
       <div class="db-bar-fill" style="width:${barW}px;background:linear-gradient(90deg,${color},${color}dd)"></div>
     </div>
-    <div class="db-bar-val">${value}${pct}</div>
+    <div class="db-bar-val">${value}${pct}</div>${extra ? `<div class="db-bar-people">${extra}</div>` : ''}
   </div>`;
 }
 
@@ -973,9 +1094,12 @@ function renderOverview(el) {
   const topicCounts = countBy(engagements, ['Topic Area','Primary Topic']);
   const topicMax = topicCounts.length ? topicCounts[0][1] : 1;
 
-  // Types
+  // Types, each with its people and its color
   const typeCounts = countBy(engagements, ['Engagement Type']);
   const typeTotal = typeCounts.reduce((s,t)=>s+t[1],0);
+  const typePeople = peopleBy(engagements, ['Engagement Type']);
+  const topicPeople = peopleBy(engagements, ['Topic Area','Primary Topic']);
+  const colorOf = typeColors(typeCounts);
 
   // Donut SVG
   const donutSize = 160, thickness = 28, r = (donutSize-thickness)/2, cx = donutSize/2, cy = donutSize/2;
@@ -992,18 +1116,23 @@ function renderOverview(el) {
     const largeArc = pct > 0.5 ? 1 : 0;
     // If there's only one segment (100%), render a full circle instead of an arc (arcs can't close on themselves)
     if (pct >= 0.999) {
-      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${DONUT_COLORS[i]}" stroke-width="${thickness}"/>`;
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colorOf[t[0]]}" stroke-width="${thickness}"/>`;
     }
-    return `<path d="M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}" fill="none" stroke="${DONUT_COLORS[i]}" stroke-width="${thickness}"/>`;
+    return `<path d="M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}" fill="none" stroke="${colorOf[t[0]]}" stroke-width="${thickness}"/>`;
   }).join('');
 
-  const legendHTML = typeCounts.slice(0,6).map((t,i) =>
-    `<div class="db-legend-item">
-      <div class="db-legend-dot" style="background:${DONUT_COLORS[i]}"></div>
-      <span class="db-legend-text">${t[0]}</span>
-      <span class="db-legend-val">${t[1]}</span>
-    </div>`
-  ).join('');
+  // Every type, as mocked: engagements and people, and a link to those people.
+  const legendHTML =
+    `<div class="db-type-row db-type-head"><span></span><span>Type</span><span>Engagements \u00b7 people</span><span></span></div>` +
+    typeCounts.map(t => {
+      const n = typePeople[t[0]] ? typePeople[t[0]].size : 0;
+      return `<div class="db-type-row">
+        <span class="db-legend-dot" style="background:${colorOf[t[0]]}"></span>
+        <span class="db-legend-text">${escapeText(t[0])}</span>
+        <span class="db-type-num"><b>${t[1]}</b> \u00b7 ${n} ${n === 1 ? 'person' : 'people'}</span>
+        ${t[0] === 'Unknown' ? '<span></span>' : peopleLink(n, { fy: currentFY, type: t[0] }, 'overview-type')}
+      </div>`;
+    }).join('');
 
   el.innerHTML = `
     <div class="db-kpis">
@@ -1012,7 +1141,8 @@ function renderOverview(el) {
         <div class="db-kpi-label">Total Engagements</div><div class="db-kpi-sub">Programs, consultations, inquiries</div></div>
       <div class="db-kpi"><div class="db-kpi-bar" style="background:#1a5276"></div>
         <div class="db-kpi-num" style="color:#1a5276">${uniqueContacts}</div>
-        <div class="db-kpi-label">Unique Contacts</div><div class="db-kpi-sub">Individual people engaged</div></div>
+        <div class="db-kpi-label">People</div><div class="db-kpi-sub">Individual people engaged</div>
+        <div class="db-kpi-go">${peopleLink(uniqueContacts, { fy: currentFY }, 'overview-people')}</div></div>
       <div class="db-kpi"><div class="db-kpi-bar" style="background:#2e86c1"></div>
         <div class="db-kpi-num" style="color:#2e86c1">${totalEvents}</div>
         <div class="db-kpi-label">Events Hosted</div><div class="db-kpi-sub">Large CTL events</div></div>
@@ -1031,23 +1161,27 @@ function renderOverview(el) {
           </div>`).join('')}
         </div>
       </div>
-      <div class="db-panel">
+    </div>
+    <div class="db-panel db-panel-full" style="margin-bottom:20px">
+      <div class="db-panel-head">
         <div class="db-panel-title">Engagement by Type</div>
-        <div class="db-donut-wrap">
-          <div class="db-donut-container">
-            <svg width="${donutSize}" height="${donutSize}">${donutPaths}</svg>
-            <div class="db-donut-center">
-              <div class="db-donut-total">${typeTotal}</div>
-              <div class="db-donut-label2">Total</div>
-            </div>
+        <div class="db-panel-total">${typeTotal} engagements \u00b7 ${uniqueContacts} people</div>
+      </div>
+      <div class="db-donut-wrap">
+        <div class="db-donut-container">
+          <svg width="${donutSize}" height="${donutSize}">${donutPaths}</svg>
+          <div class="db-donut-center">
+            <div class="db-donut-total">${typeTotal}</div>
+            <div class="db-donut-label2">engagements</div>
           </div>
-          <div style="flex:1">${legendHTML}</div>
         </div>
+        <div class="db-type-legend">${legendHTML}</div>
       </div>
     </div>
     <div class="db-panel db-panel-full">
       ${panelHead('Top Topic Areas', totalEng)}
-      ${topicCounts.slice(0,8).map(t => barHTML(TOPICS_SHORT[t[0]]||t[0], t[1], topicMax, 320, '#003366', true, totalEng)).join('')}
+      ${topicCounts.slice(0,8).map(t => barHTML(TOPICS_SHORT[t[0]]||t[0], t[1], topicMax, 320, '#003366', true, totalEng,
+          peopleCell(topicPeople, t[0], { fy: currentFY, topic: t[0] }, 'overview-topic'))).join('')}
     </div>
   `;
 }
@@ -1273,7 +1407,7 @@ function renderDrillDownDetail() {
   const noun = SCHOOL_SUBORG_NOUN[drillDownActiveSchool] || ['unit', 'units'];
   const nounLabel = namedCount === 1 ? noun[0] : noun[1];
   const engLabel = total === 1 ? 'engagement' : 'engagements';
-  const partLabel = uniqueSchool === 1 ? 'participant' : 'participants';
+  const partLabel = uniqueSchool === 1 ? 'person' : 'people';
   const shortSchool = SCHOOLS_SHORT[drillDownActiveSchool] || drillDownActiveSchool;
 
   const meta = `<div class="db-drill-meta"><strong>${shortSchool}</strong> · ${total}/${grand} ${engLabel} · ${uniqueSchool} ${partLabel} · ${namedCount} ${nounLabel}</div>`;
@@ -1324,6 +1458,68 @@ function escapeAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/* Text escaping for values placed between tags, such as program names. */
+function escapeText(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ============================================================
+// COUNTS THAT LEAD TO PEOPLE (K81)
+// ============================================================
+// A figure that counts people links to the Directory filtered to exactly those
+// people, carrying the fiscal year shown and the count it promises (n), so the
+// Directory can confirm it. Values are the raw ones the engagements carry,
+// never a short display label. A zero, or a blank shown as "Unknown", is never
+// a link; nor is anything in the demo, which has no Directory to open.
+let directoryUrl = '';
+
+function directoryHref(params) {
+  if (!directoryUrl) return '';
+  return directoryUrl + Object.keys(params).map(k => '&' + k + '=' + encodeURIComponent(params[k])).join('');
+}
+
+function peopleLink(n, params, from, label) {
+  label = label || 'People \u2192';
+  const href = n > 0 ? directoryHref(Object.assign({}, params, { n: String(n), from: from })) : '';
+  if (!href) {
+    const tip = (n > 0 && DEMO_MODE) ? ' title="In the live system this opens the Directory"' : '';
+    return `<span class="db-go db-go-inert"${tip}>${label}</span>`;
+  }
+  return `<a class="db-go" href="${escapeAttr(href)}" target="_top">${label}</a>`;
+}
+
+// Distinct Contact IDs per value of one field: the people behind each count.
+function peopleBy(arr, fieldNames) {
+  const m = {};
+  arr.forEach(item => {
+    const v = getField(item, ...fieldNames) || 'Unknown';
+    const id = getField(item, 'Contact ID');
+    if (!id) return;
+    (m[v] = m[v] || new Set()).add(id);
+  });
+  return m;
+}
+
+// "N · M people" and a link, for one bar or legend row; nothing links for Unknown.
+function peopleCell(people, value, params, from) {
+  const n = people[value] ? people[value].size : 0;
+  const link = (value === 'Unknown') ? '' : peopleLink(n, params, from);
+  return `<span class="db-people">${n} ${n === 1 ? 'person' : 'people'}</span>${link}`;
+}
+
+/* Engagement type colors. Consultation is Duke Eno wherever a type is colored
+   (decided November 20): amber means a group engagement on the dossier pages.
+   Every other type takes the palette in rank order, with its two teals left
+   out so no other type can read as Eno. */
+const typeFixedColors = { 'Consultation': '#339898' };
+function typeColors(typeCounts) {
+  const palette = DONUT_COLORS.filter(c => c !== '#148f77' && c !== '#1abc9c');
+  let i = 0;
+  const out = {};
+  typeCounts.forEach(t => { out[t[0]] = typeFixedColors[t[0]] || palette[i++ % palette.length]; });
+  return out;
+}
+
 // ============================================================
 // RENDER: Topics
 // ============================================================
@@ -1333,146 +1529,126 @@ function renderTopics(el) {
   const typeCounts = countBy(engagements, ['Engagement Type']);
   const typeMax = typeCounts.length ? typeCounts[0][1] : 1;
   const total = engagements.length;
+  const topicPeople = peopleBy(engagements, ['Topic Area','Primary Topic']);
+  const typePeople = peopleBy(engagements, ['Engagement Type']);
 
   el.innerHTML = `
     <div class="db-panels">
       <div class="db-panel">
         ${panelHead('All Topic Areas', total)}
-        ${topicCounts.map(t => barHTML(TOPICS_SHORT[t[0]]||t[0], t[1], topicMax, 280, '#003366', true, total)).join('')}
+        ${topicCounts.map(t => barHTML(TOPICS_SHORT[t[0]]||t[0], t[1], topicMax, 150, '#003366', true, total,
+            peopleCell(topicPeople, t[0], { fy: currentFY, topic: t[0] }, 'topics-topic'))).join('')}
       </div>
       <div class="db-panel">
         ${panelHead('By Engagement Type', total)}
-        ${typeCounts.map(t => barHTML(t[0], t[1], typeMax, 280, '#2e86c1', true, total)).join('')}
+        ${typeCounts.map(t => barHTML(t[0], t[1], typeMax, 150, '#2e86c1', true, total,
+            peopleCell(typePeople, t[0], { fy: currentFY, type: t[0] }, 'topics-type'))).join('')}
       </div>
     </div>
-    <div class="db-panel db-panel-full" style="margin-top:20px">
-      <div class="db-panel-title">Summary of Programs</div>
-      <p class="db-panel-note">Per-program detail for engagements in named faculty development programs.</p>
-      ${renderProgramCards()}
-    </div>
+    ${renderProgramSummary()}
   `;
 }
 
 // ============================================================
-// RENDER: Named Programs (within Topics tab)
+// SUMMARY OF PROGRAMS (Topics & Types) and "Open" links (K83)
 // ============================================================
-function renderProgramCards() {
-  // Group engagements by Program Name (skipping blanks)
-  const byProgram = {};
-  engagements.forEach(e => {
-    const p = getField(e, 'Fac Dev Program', 'Program Name');
-    if (!p) return;
-    if (!byProgram[p]) byProgram[p] = [];
-    byProgram[p].push(e);
-  });
+// One row per program carried by any engagement in the year, registered or not.
+// Counts come from each engagement's 'Program Role', set by the server's rule:
+// participation (Fac Dev Program and Event Attendee), related services
+// (inquiries and consultations), and other, related. The registry says which
+// logged names have a Program Dossier; the demo has none, so there every name
+// shows as logged and "Open" stays inert.
+let programUrl = '';
+let programRegistry = null;   // null in the demo; { readable, byLogged } when served
 
-  const programNames = Object.keys(byProgram).sort((a, b) => byProgram[b].length - byProgram[a].length);
+function programRole(e) { return getField(e, 'Program Role'); }
 
-  if (!programNames.length) {
-    return `<div class="db-program-empty">
-      No engagements logged to a named program yet. Program data will appear here as staff select a Fac Dev Program when logging engagements.
-    </div>`;
-  }
-
-  const contactRankMap = buildContactRankMap();
-
-  return programNames.map(name => renderSingleProgramCard(name, byProgram[name], contactRankMap)).join('');
+// [Program ID, Status] for a registered name, else null.
+function programEntry(name) {
+  if (!programRegistry || !programRegistry.readable) return null;
+  return Object.prototype.hasOwnProperty.call(programRegistry.byLogged, name) ? programRegistry.byLogged[name] : null;
 }
 
-function renderSingleProgramCard(name, progEngagements, contactRankMap) {
-  const total = progEngagements.length;
-
-  // Unique participants
-  const uniqueContacts = new Set();
-  progEngagements.forEach(e => {
-    const cid = getField(e, 'Contact ID');
-    if (cid) uniqueContacts.add(cid);
-  });
-  const uniqueCount = uniqueContacts.size;
-
-  // Reach by School (tiles)
-  const schoolCounts = {};
-  progEngagements.forEach(e => {
-    const s = getField(e, 'School', 'School/Unit') || 'Unknown';
-    schoolCounts[s] = (schoolCounts[s] || 0) + 1;
-  });
-  const schoolEntries = Object.entries(schoolCounts).sort((a, b) => b[1] - a[1]);
-  const maxSchool = schoolEntries.length ? schoolEntries[0][1] : 1;
-
-  function tileColor(val) {
-    const intensity = val / maxSchool;
-    if (intensity > 0.7) return { bg:'#003366', fg:'#fff' };
-    if (intensity > 0.5) return { bg:'#1a5276', fg:'#fff' };
-    if (intensity > 0.3) return { bg:'#4a7fb5', fg:'#fff' };
-    if (intensity > 0.15) return { bg:'#85b1d9', fg:'#fff' };
-    if (val > 0) return { bg:'#c5d9ed', fg:'#475569' };
-    return { bg:'#f1f5f9', fg:'#94a3b8' };
+// "Open" to a program's page, the flag for a name not in the tab, or an inert label.
+function programOpen(name) {
+  const reg = programEntry(name);
+  if (programRegistry && programRegistry.readable && !reg) {
+    return '<span class="db-prog-flag">not in the Fac Dev Programs tab</span>';
   }
+  if (!reg || !programUrl) {
+    const tip = DEMO_MODE ? ' title="In the live system this opens the program’s page"' : '';
+    return `<span class="db-go db-go-inert"${tip}>Open →</span>`;
+  }
+  return `<a class="db-go" href="${escapeAttr(programUrl + encodeURIComponent(reg[0]))}" target="_top">Open →</a>`;
+}
 
-  const tilesHTML = schoolEntries.map(([school, count]) => {
-    const c = tileColor(count);
-    return `<div class="db-tile" style="background:${c.bg};color:${c.fg}">
-      <div>${SCHOOLS_SHORT[school] || school}</div>
-      <div class="db-tile-num">${count}</div>
+// The flag alone, for a name not in a readable tab; empty otherwise (Services rows).
+function programFlag(name) {
+  return (programRegistry && programRegistry.readable && !programEntry(name))
+    ? '<span class="db-prog-flag db-svc-flag">not in the Fac Dev Programs tab</span>' : '';
+}
+
+function programStatusChip(name) {
+  const reg = programEntry(name);
+  if (!reg) return '<span class="db-prog-none">—</span>';
+  const cls = reg[1] === 'Active' ? 'a' : reg[1] === 'Planned' ? 'p' : 'c';
+  return `<span class="db-st db-st-${cls}">${escapeText(reg[1] || 'No status')}</span>`;
+}
+
+// Per program in a list of engagements: engagements and people in each role.
+function programRows(list) {
+  const by = {};
+  list.forEach(e => {
+    const name = getField(e, 'Fac Dev Program', 'Program Name');
+    if (!name) return;
+    const r = by[name] = by[name] || { name: name, part: [0, new Set()], svc: [0, new Set()], oth: [0, new Set()] };
+    const role = programRole(e), cid = getField(e, 'Contact ID');
+    const slot = role === 'participation' ? r.part : role === 'related-service' ? r.svc : r.oth;
+    slot[0]++;
+    if (cid) slot[1].add(cid);
+  });
+  return Object.values(by).sort((a, b) =>
+    b.part[0] - a.part[0] || b.svc[0] - a.svc[0] || b.oth[0] - a.oth[0] || a.name.localeCompare(b.name));
+}
+
+function programRoleCell(slot, name, role) {
+  if (!slot[0]) return '<span class="db-prog-none">—</span>';
+  const n = slot[1].size;
+  return `<b>${slot[0]}</b> · <span class="db-people">${n} ${n === 1 ? 'person' : 'people'}</span>` +
+    peopleLink(n, { fy: currentFY, program: name, role: role }, 'topics-program');
+}
+
+function renderProgramSummary() {
+  const rows = programRows(engagements);
+  const head = `<div class="db-panel-title-row"><div class="db-panel-title">Summary of Programs</div>` +
+    `<span class="db-panel-aside">Programs with engagements in ${escapeText(currentFY)}</span></div>`;
+  if (!rows.length) {
+    return `<div class="db-panel db-panel-full" style="margin-top:20px">${head}<div class="db-program-empty">
+      No engagements logged to a named program in ${escapeText(currentFY)}. Programs appear here as staff select a Fac Dev Program when logging engagements.
+    </div></div>`;
+  }
+  const unreadable = programRegistry && !programRegistry.readable
+    ? '<p class="db-panel-note db-prog-warn">The Fac Dev Programs tab couldn’t be read, so programs show as logged, without their pages.</p>' : '';
+  const body = rows.map(r => {
+    const reg = programEntry(r.name);
+    const id = reg ? `<span class="db-prog-id">${escapeText(reg[0])}</span>` : '';
+    const other = r.oth[0]
+      ? `<div class="db-prog-other">+ ${r.oth[0]} other, related · <span class="db-people">${r.oth[1].size} ${r.oth[1].size === 1 ? 'person' : 'people'}</span>` +
+        peopleLink(r.oth[1].size, { fy: currentFY, program: r.name, role: 'related-other' }, 'topics-program') + '</div>'
+      : '';
+    return `<div class="db-prog-row">
+      <div class="db-prog-name"><span>${escapeText(r.name)}</span>${id}${other}</div>
+      <div class="db-prog-st">${programStatusChip(r.name)}</div>
+      <div class="db-prog-n"><span class="db-prog-lab">Program participation</span>${programRoleCell(r.part, r.name, 'participation')}</div>
+      <div class="db-prog-n"><span class="db-prog-lab">Related services</span>${programRoleCell(r.svc, r.name, 'related-service')}</div>
+      <div class="db-prog-open">${programOpen(r.name)}</div>
     </div>`;
   }).join('');
-
-  // By Rank (via Contacts join; the engagement's own rank is the fallback, if present)
-  const rankCounts = {};
-  progEngagements.forEach(e => {
-    const cid = getField(e, 'Contact ID');
-    const rank = contactRankMap[cid] || getField(e, 'Rank') || 'Unknown';
-    rankCounts[rank] = (rankCounts[rank] || 0) + 1;
-  });
-  const rankEntries = Object.entries(rankCounts).sort((a, b) => b[1] - a[1]);
-  const maxRank = rankEntries.length ? rankEntries[0][1] : 1;
-  const rankBarsHTML = rankEntries.map(([rank, count]) =>
-    barHTML(rank, count, maxRank, 260, '#1a5276', true, total)
-  ).join('');
-
-  // Monthly sparkline (only if >15 engagements)
-  let sparkHTML = '';
-  if (total > 15) {
-    const monthCounts = {};
-    progEngagements.forEach(e => {
-      const m = getMonth(e);
-      if (m) monthCounts[m] = (monthCounts[m] || 0) + 1;
-    });
-    const monthData = FY_MONTH_ORDER.map(m => ({ month: m, count: monthCounts[m] || 0 }));
-    sparkHTML = `<div class="db-program-spark-wrap">
-      <div class="db-program-spark-label">Monthly trend</div>
-      ${sparklineSVG(monthData)}
-    </div>`;
-  }
-
-  return `<div class="db-program-card">
-    <div class="db-program-header">
-      <div>
-        <div class="db-program-name">${name}</div>
-        <div class="db-program-stats">
-          <strong>${total}</strong> ${total === 1 ? 'engagement' : 'engagements'} ·
-          <strong>${uniqueCount}</strong> unique ${uniqueCount === 1 ? 'participant' : 'participants'}
-        </div>
-      </div>
-      ${sparkHTML}
-    </div>
-    <div class="db-program-subtitle">Reach by School</div>
-    <div class="db-tiles">${tilesHTML}</div>
-    <div class="db-program-subtitle">By Rank</div>
-    ${rankBarsHTML}
+  return `<div class="db-panel db-panel-full" style="margin-top:20px">${head}${unreadable}
+    <div class="db-prog-row db-prog-hd"><span>Program</span><span>Status</span><span>Program participation</span><span>Related services</span><span></span></div>
+    ${body}
+    <p class="db-panel-note db-prog-foot">“Program participation” counts Fac Dev Program and Event Attendee engagements logged with the program; “related services” counts inquiries and consultations logged with it, and anything else logged with it shows as “other, related”. Each People link opens those Contacts in the Directory. “Open” goes to the program’s own page, with every year and the people behind each session.</p>
   </div>`;
-}
-
-function sparklineSVG(monthData) {
-  const w = 160, h = 36, gap = 2;
-  const barW = (w - gap * (monthData.length - 1)) / monthData.length;
-  const maxVal = Math.max(...monthData.map(m => m.count), 1);
-  const bars = monthData.map((m, i) => {
-    const barH = Math.max((m.count / maxVal) * (h - 2), m.count > 0 ? 1 : 0);
-    return `<rect x="${i * (barW + gap)}" y="${h - barH}" width="${barW}" height="${barH}"
-      fill="#003366" opacity="${m.count > 0 ? 0.85 : 0.12}" rx="1"/>`;
-  }).join('');
-  return `<svg width="${w}" height="${h}" style="display:block">${bars}</svg>`;
 }
 
 // ============================================================
@@ -1512,7 +1688,7 @@ function renderEvents(el) {
     <div class="db-kpis">
       <div class="db-kpi"><div class="db-kpi-bar" style="background:#8E44AD"></div>
         <div class="db-kpi-num" style="color:#8E44AD">${totalEvents}</div>
-        <div class="db-kpi-label">Events This Semester</div></div>
+        <div class="db-kpi-label">Events this Fiscal Year</div></div>
       <div class="db-kpi"><div class="db-kpi-bar" style="background:#6b21a8"></div>
         <div class="db-kpi-num" style="color:#6b21a8">${totalReg}</div>
         <div class="db-kpi-label">Total Registrations</div></div>
@@ -1531,6 +1707,138 @@ function renderEvents(el) {
           <tbody>${rowsHTML}</tbody>
         </table>
       </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// RENDER: Services (K82)
+// ============================================================
+// Consultations and inquiries, split into pedagogy and research by the server's
+// category (each engagement's 'Service Category'; the page never works the rule
+// out), then by topic and by named program. Every count of people links to the
+// Directory filtered to exactly those people, every filter true of the same
+// engagement, so a count and its list agree.
+const serviceSplits = {
+  consult: [
+    { key: 'consult-pedagogy', title: 'Pedagogy consultations', rule: 'Consultation, all topics except Educational Research', kind: 'pedagogy' },
+    { key: 'consult-research', title: 'Research consultations', rule: 'Consultation about Educational Research', kind: 'research' }
+  ],
+  inquiry: [
+    { key: 'inquiry-pedagogy', title: 'Pedagogy inquiries', rule: 'Inquiry, all topics except Educational Research', kind: 'pedagogy' },
+    { key: 'inquiry-research', title: 'Research inquiries', rule: 'Inquiry about Educational Research', kind: 'research' }
+  ]
+};
+
+function serviceOf(e) { return getField(e, 'Service Category'); }
+
+function distinctPeople(arr) {
+  const s = new Set();
+  arr.forEach(e => { const id = getField(e, 'Contact ID'); if (id) s.add(id); });
+  return s.size;
+}
+
+function peopleWord(n) { return n + ' ' + (n === 1 ? 'person' : 'people'); }
+
+// One bar per value of a field, the largest at the top, each with engagements, people and a link
+// carrying base plus { [key]: value }. kindOf(value) picks the bar's color.
+function serviceRows(arr, fieldNames, base, key, from, kindOf, flagOf) {
+  const counts = countBy(arr, fieldNames);
+  const people = peopleBy(arr, fieldNames);
+  const max = counts.length ? counts[0][1] : 1;
+  return counts.map(([value, n]) => {
+    const p = people[value] ? people[value].size : 0;
+    const link = value === 'Unknown' ? '<span></span>'
+      : peopleLink(p, Object.assign({}, base, { [key]: value }), from);
+    return `<div class="db-svc-row"><span class="db-svc-label" title="${escapeAttr(value)}">${escapeText(value)}</span>` +
+      `<span class="db-svc-track"><span class="db-svc-fill db-svc-${kindOf(value)}" style="width:${Math.round(n / max * 100)}%"></span></span>` +
+      `<span class="db-svc-val"><b>${n}</b> \u00b7 ${peopleWord(p)}</span>${link}${flagOf ? flagOf(value) : ''}</div>`;
+  }).join('');
+}
+
+function serviceTile(split, arr, from) {
+  const sub = arr.filter(e => serviceOf(e) === split.key);
+  const p = distinctPeople(sub);
+  return `<div class="db-svc-split db-svc-split-${split.kind}">
+    <div class="db-svc-split-h"><span class="db-svc-sw db-svc-${split.kind}" aria-hidden="true"></span>${split.title}</div>
+    <div class="db-svc-split-n"><b>${sub.length}</b> ${sub.length === 1 ? 'engagement' : 'engagements'} \u00b7 ${peopleWord(p)}</div>
+    <div class="db-svc-rule">${split.rule}</div>
+    <div class="db-svc-split-go">${peopleLink(p, { fy: currentFY, category: split.key }, from)}</div>
+  </div>`;
+}
+
+// The named-program rows under a service: engagements carrying any program.
+function serviceProgramSection(arr, type, heading, lede, from, note) {
+  const named = arr.filter(e => getField(e, 'Fac Dev Program', 'Program Name'));
+  const total = arr.length;
+  const share = named.length
+    ? `<b>${named.length} of the ${total}</b> ${lede(named.length)}`
+    : (total === 1 ? `The one ${type === 'Consultation' ? 'consultation was' : 'inquiry was'} not logged with a Fac Dev Program.`
+                   : `None of the ${total} ${type === 'Consultation' ? 'consultations' : 'inquiries'} were logged with a Fac Dev Program.`);
+  return `<div class="db-svc-prog">
+    <div class="db-svc-sub">${heading}</div>
+    <p class="db-svc-lede">${share}</p>
+    ${named.length ? serviceRows(named, ['Fac Dev Program', 'Program Name'], { fy: currentFY, type: type }, 'program', from, () => 'program', programFlag) : ''}
+    ${named.length && note ? `<p class="db-svc-note">${note}</p>` : ''}
+  </div>`;
+}
+
+function renderServices(el) {
+  const consults = engagements.filter(e => /^consult-/.test(serviceOf(e)));
+  const inquiries = engagements.filter(e => /^inquiry-/.test(serviceOf(e)));
+  const cp = distinctPeople(consults), ip = distinctPeople(inquiries);
+  // A topic is drawn in research color when its engagements carry a research
+  // category: taken from the data, so the topic's name is not repeated here.
+  const researchTopics = new Set(inquiries.filter(e => /-research$/.test(serviceOf(e)))
+    .map(e => getField(e, 'Topic Area', 'Primary Topic')));
+  const pedConsults = consults.filter(e => serviceOf(e) === 'consult-pedagogy');
+  const pedPeople = distinctPeople(pedConsults);
+
+  const kpi = (n, p, label, color, type, from) => `<div class="db-kpi"><div class="db-kpi-bar" style="background:${color}"></div>
+      <div class="db-kpi-num" style="color:${color}">${n}</div>
+      <div class="db-kpi-label">${label}</div><div class="db-kpi-sub">${peopleWord(p)}</div>
+      <div class="db-kpi-go">${peopleLink(p, { fy: currentFY, type: type }, from)}</div></div>`;
+
+  const consultBody = consults.length ? `
+      <div class="db-svc-sub">Pedagogy consultations by topic</div>
+      ${pedConsults.length
+        ? serviceRows(pedConsults, ['Topic Area', 'Primary Topic'], { fy: currentFY, category: 'consult-pedagogy' }, 'topic', 'services-consult-topic', () => 'pedagogy') +
+          `<p class="db-svc-note">A person can appear under several topics, so the topic rows can add up to more people than the ${peopleWord(pedPeople)} above.</p>`
+        : `<p class="db-svc-empty">No pedagogy consultations in ${escapeText(currentFY)}.</p>`}
+      ${serviceProgramSection(consults, 'Consultation', 'Related to a named program',
+          k => k === 1
+            ? 'consultation was logged with a Fac Dev Program. It is a service connected to the program, such as planning a course for it, not participation in its sessions.'
+            : 'consultations were logged with a Fac Dev Program. They are services connected to the program, such as planning a course for it, not participation in its sessions.',
+          'services-consult-program',
+          `Each \u201cPeople \u2192\u201d under a program opens the Directory with Consultation, that program and ${escapeText(currentFY)} set, all on the same engagement.`)}`
+    : `<p class="db-svc-empty">No consultations logged in ${escapeText(currentFY)}.</p>`;
+
+  const inquiryBody = inquiries.length ? `
+      <div class="db-svc-sub">What people are asking about</div>
+      ${serviceRows(inquiries, ['Topic Area', 'Primary Topic'], { fy: currentFY, type: 'Inquiry' }, 'topic', 'services-inquiry-topic',
+          v => researchTopics.has(v) ? 'research' : 'pedagogy')}
+      ${serviceProgramSection(inquiries, 'Inquiry', 'About a named program',
+          k => k === 1
+            ? 'inquiry was logged with a Fac Dev Program. Asking about a program is counted here, apart from taking part in it.'
+            : 'inquiries were logged with a Fac Dev Program, often someone asking how to join. Asking about a program is counted here, apart from taking part in it.',
+          'services-inquiry-program')}`
+    : `<p class="db-svc-empty">No inquiries logged in ${escapeText(currentFY)}.</p>`;
+
+  el.innerHTML = `
+    <div class="db-kpis db-svc-kpis">
+      ${kpi(consults.length, cp, 'Consultations', '#003366', 'Consultation', 'services-consult')}
+      ${kpi(inquiries.length, ip, 'Inquiries', '#1a5276', 'Inquiry', 'services-inquiry')}
+    </div>
+    <div class="db-panel db-panel-full db-svc-panel">
+      ${panelHead('Consultations')}
+      <div class="db-svc-splits">${serviceSplits.consult.map(s => serviceTile(s, consults, 'services-consult')).join('')}</div>
+      ${consultBody}
+    </div>
+    <div class="db-panel db-panel-full db-svc-panel">
+      ${panelHead('Inquiries')}
+      <div class="db-svc-splits">${serviceSplits.inquiry.map(s => serviceTile(s, inquiries, 'services-inquiry')).join('')}</div>
+      ${inquiryBody}
+      <p class="db-svc-note">Every \u201cPeople \u2192\u201d opens the Directory filtered to that service, topic or program in ${escapeText(currentFY)}. Names appear only there.</p>
     </div>
   `;
 }
@@ -1595,25 +1903,16 @@ function renderStaff(el) {
 // ============================================================
 // Reads engagementsByFY / eventsByFY directly (all years), not the single-FY globals.
 
-// Display short labels for long program names (full logged name -> short). Programs not
-// listed here render with their full logged name, so unanticipated programs need no
-// pre-coding. NOTE: CPC carries the cohort year in its name, so its FY26-27 cohort will be
-// a distinct key — revisit a "program family" mapping for cross-year alignment when that
-// cohort's name actually exists (see v5 outstanding work).
-const PROGRAMS_SHORT = {
-  "Faculty Peer Course Evaluation Program": "Faculty Peer Course Evaluation",
-  "Collaborative Project Courses Faculty Fellows (CPC 2026)": "Collaborative Project Courses (2026)",
-  "Collaborative Project Courses Faculty Fellows (CPC 2026-2027)": "Collaborative Project Courses (2026-27)",
-  "AI in Education at Duke Summit, Pre-Summit Workshops": "AI Summit Pre-Summit Workshops",
-};
-
-// Coverage qualifier per FY. An explicit override wins (FY25-26 only ever holds six months
-// of data); otherwise it's derived from today's date — a FY whose June 30 end has passed
+// Coverage qualifier per FY. An explicit override wins (FY25-26 holds January to June only:
+// FDC launched in April 2026 and January to March were entered later; wording decided
+// December 2, K82); otherwise it's derived from today's date — a FY whose June 30 end has passed
 // reads "full year," one still open reads "year to date." So the current FY relabels itself
 // to "full year" the moment the next FY begins, with no manual edit at rollover.
-const FY_COVERAGE_OVERRIDE = { "FY25-26": "six months" };
+const FY_COVERAGE_OVERRIDE = { "FY25-26": "FDC launched April 2026; Jan\u2013Mar entered later" };
 function fyCoverage(fy) {
-  if (FY_COVERAGE_OVERRIDE[fy]) return FY_COVERAGE_OVERRIDE[fy];
+  // The override describes the live record. The demo's synthetic FY25-26 runs July to
+  // June, so there the date rule labels it (K82).
+  if (!DEMO_MODE && FY_COVERAGE_OVERRIDE[fy]) return FY_COVERAGE_OVERRIDE[fy];
   const endYY = parseInt(String(fy).slice(-2), 10);
   if (isNaN(endYY)) return '';
   const concluded = new Date() >= new Date(2000 + endYY, 6, 1); // on/after July 1 of end year
@@ -1647,7 +1946,8 @@ function fyAggregate(fy, rankMap) {
     uniqueContacts: uniqueByField(eng, ['Contact ID']),
     events: evt.length,
     attendees: evt.reduce((s,e)=> s + (parseInt(getField(e,'Attendees','# Attendees'))||0), 0),
-    type:{}, typeP:{}, topic:{}, topicP:{}, school:{}, schoolP:{}, rank:{}, rankP:{}, programs:{}
+    type:{}, typeP:{}, topic:{}, topicP:{}, school:{}, schoolP:{}, rank:{}, rankP:{}, programs:{},
+    svc:{}, svcP:{}
   };
   function bump(cMap, pMap, key, cid){ if(!key) return; cMap[key]=(cMap[key]||0)+1; if(cid){(pMap[key]=pMap[key]||new Set()).add(cid);} }
   eng.forEach(e => {
@@ -1656,10 +1956,12 @@ function fyAggregate(fy, rankMap) {
     const rank = rankMap[cid] || getField(e,'Rank') || '';
     bump(a.type, a.typeP, getField(e,'Engagement Type'), cid);
     bump(a.topic, a.topicP, getField(e,'Topic Area','Topic'), cid);
+    bump(a.svc, a.svcP, getField(e,'Service Category'), cid);
     bump(a.school, a.schoolP, school, cid);
     if (rank) bump(a.rank, a.rankP, rank, cid);
     const prog = getField(e,'Fac Dev Program','Program Name');
-    if (prog) { const p=a.programs[prog]=a.programs[prog]||{eng:0,people:new Set(),schools:new Set()}; p.eng++; if(cid)p.people.add(cid); if(school)p.schools.add(school); }
+    /* The portfolio counts program participation, as the Summary does (K83). */
+    if (prog && programRole(e) === 'participation') { const p=a.programs[prog]=a.programs[prog]||{eng:0,people:new Set(),schools:new Set()}; p.eng++; if(cid)p.people.add(cid); if(school)p.schools.add(school); }
   });
   return a;
 }
@@ -1678,13 +1980,34 @@ function yoyDim(aggByFy, fys, cKey, pKey) {
   return out;
 }
 
+// Consultations or inquiries in one year: the sum of that service's categories.
+function yoyServiceTotal(a, prefix) {
+  return Object.keys(a.svc).filter(k => k.indexOf(prefix) === 0).reduce((s, k) => s + a.svc[k], 0);
+}
+
+// Services, year over year (K82): the four categories, a bar per year, each with
+// a link to that category's people in that year. Color is the year here, so a
+// swatch beside each label marks pedagogy or research.
+function yoyServicesBlock(agg, fys, colorByFy) {
+  const splits = serviceSplits.consult.concat(serviceSplits.inquiry);
+  let max = 1;
+  splits.forEach(s => fys.forEach(fy => { const v = agg[fy].svc[s.key] || 0; if (v > max) max = v; }));
+  const rows = splits.map(s => `<div class="db-yoy-row db-svc-yoy-row"><div class="db-yoy-label"><span class="db-svc-sw db-svc-${s.kind}" aria-hidden="true"></span>${s.title}</div><div class="db-yoy-bars">${fys.map(fy => {
+      const n = agg[fy].svc[s.key] || 0;
+      const p = agg[fy].svcP[s.key] ? agg[fy].svcP[s.key].size : 0;
+      const w = Math.round(n / max * 100);
+      return `<div class="db-yoy-bar"><div class="db-yoy-track"><div class="db-yoy-fill" style="width:${w}%;background:${colorByFy[fy]}"></div></div><div class="db-yoy-val db-svc-yoy-val"><span class="e">${n}</span> \u00b7 ${peopleLink(p, { fy: fy, category: s.key }, 'yoy-services', peopleWord(p) + ' \u2192')}</div></div>`;
+    }).join('')}</div></div>`).join('');
+  return `<div class="db-panel db-panel-full" style="margin-bottom:20px">${panelHead('Services, year over year')}<p class="db-panel-note">Color shows the year, as elsewhere in Year over Year; the swatch beside each label marks pedagogy or research. Each \u201cpeople \u2192\u201d opens the Directory for that service in that year.</p><div class="db-yoy-grp">${rows}</div></div>`;
+}
+
 function yoySumEng(perFy, fys) { return fys.reduce((s,fy)=> s + (perFy[fy] ? perFy[fy].eng : 0), 0); }
 
 function yoyBarsHTML(perFy, fys, colorByFy, max) {
   return fys.map(fy => {
     const d = perFy[fy] || {eng:0, people:0};
     const w = max > 0 ? Math.round(d.eng / max * 100) : 0;
-    return `<div class="db-yoy-bar"><div class="db-yoy-track"><div class="db-yoy-fill" style="width:${w}%;background:${colorByFy[fy]}"></div></div><div class="db-yoy-val"><span class="e">${d.eng}</span> · ${d.people} ppl</div></div>`;
+    return `<div class="db-yoy-bar"><div class="db-yoy-track"><div class="db-yoy-fill" style="width:${w}%;background:${colorByFy[fy]}"></div></div><div class="db-yoy-val"><span class="e">${d.eng}</span> · ${d.people} people</div></div>`;
   }).join('');
 }
 
@@ -1721,21 +2044,21 @@ function renderReachOverTime(fys, colorByFy) {
       <td style="padding:8px 10px;font-size:13px;color:#475569;border-right:1px solid #e8edf2;white-space:nowrap">
         <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${colorByFy[r.fy]};margin-right:8px"></span>${r.fy} <span style="color:#94a3b8">(${fyCoverage(r.fy)})</span>
       </td>
-      <td style="padding:8px 12px;text-align:center;font-size:14px;font-weight:700;color:#1a2a3a">${r.uniq}</td>
+      <td style="padding:8px 12px;text-align:center;font-size:14px;font-weight:700;color:#1a2a3a">${r.uniq} <span class="db-reach-go">${peopleLink(r.uniq, { fy: r.fy }, 'yoy-people')}</span></td>
       <td style="padding:8px 12px;text-align:center;font-size:13px;color:${r.returning===null?'#cbd5e1':'#475569'}">${r.returning===null?'—':r.returning}</td>
     </tr>`).join('');
 
   return `
     <div class="db-panel db-panel-full" style="margin:8px 0 20px">
       ${panelHead('Reach over time')}
-      <p class="db-panel-note">Per-FY unique contacts can't be summed — the same person re-engaging in a later year would be counted twice.</p>
+      <p class="db-panel-note">Per-FY people can't be summed — the same person re-engaging in a later year would be counted twice.</p>
       <div style="overflow-x:auto">
         <table style="width:100%;border-collapse:collapse">
           <thead>
             <tr>
               <th style="text-align:left;padding:8px 10px;font-size:12px;color:#64748b;border-bottom:1px solid #e8edf2;border-right:1px solid #e8edf2">Fiscal Year</th>
-              <th style="text-align:center;padding:8px 12px;font-size:12px;color:#64748b;border-bottom:1px solid #e8edf2">Unique Contacts (per FY)</th>
-              <th style="text-align:center;padding:8px 12px;font-size:12px;color:#64748b;border-bottom:1px solid #e8edf2">Returning Contacts</th>
+              <th style="text-align:center;padding:8px 12px;font-size:12px;color:#64748b;border-bottom:1px solid #e8edf2">People (per FY)</th>
+              <th style="text-align:center;padding:8px 12px;font-size:12px;color:#64748b;border-bottom:1px solid #e8edf2">Returning people</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -1760,9 +2083,12 @@ function renderYoY(el) {
   fys.forEach(fy => (engagementsByFY[fy]||[]).forEach(e => { const id = getField(e,'Contact ID'); if (id) allDistinctSet.add(id); }));
   const allDistinct = allDistinctSet.size;
 
+  // Engagement counts on the first row, people and events on the second (decided December 2).
   const kpiDefs = [
     { label:'Total engagements', val: fy => agg[fy].totalEng },
-    { label:'Unique contacts',   val: fy => agg[fy].uniqueContacts, extra: { label:'All Distinct', value: allDistinct } },
+    { label:'Consultations',     val: fy => yoyServiceTotal(agg[fy], 'consult-') },
+    { label:'Inquiries',         val: fy => yoyServiceTotal(agg[fy], 'inquiry-') },
+    { label:'People',            val: fy => agg[fy].uniqueContacts, extra: { label:'All Distinct', value: allDistinct } },
     { label:'Events hosted',     val: fy => agg[fy].events },
     { label:'Event attendees',   val: fy => agg[fy].attendees },
   ];
@@ -1797,8 +2123,7 @@ function renderYoY(el) {
     const lines = progs.length
       ? progs.map(([name, d]) => {
           const recur = progRecur[name] > 1 ? `<span class="db-yoy-pf-tag">both years</span>` : '';
-          const disp = PROGRAMS_SHORT[name] || name;
-          return `<div class="db-yoy-pf-prog"><div class="db-yoy-pf-name">${disp}${recur}</div><div class="db-yoy-pf-stats"><span><b>${d.eng}</b> engagements</span><span><b>${d.people.size}</b> participants</span><span><b>${d.schools.size}</b> schools</span></div></div>`;
+          return `<div class="db-yoy-pf-prog"><div class="db-yoy-pf-name">${escapeText(name)}${recur}${programOpen(name)}</div><div class="db-yoy-pf-stats"><span><b>${d.eng}</b> engagements</span><span><b>${d.people.size}</b> people</span><span><b>${d.schools.size}</b> schools</span></div></div>`;
         }).join('')
       : `<div class="db-yoy-pf-prog" style="color:#94a3b8;font-style:italic">No programs logged yet</div>`;
     const n = progs.length;
@@ -1811,8 +2136,9 @@ function renderYoY(el) {
     <div class="db-panel db-panel-full" style="margin:8px 0 20px">
       ${panelHead('Headline metrics')}
       <div class="db-yoy-kpis">${kpis}</div>
-      <p class="db-panel-note" style="margin-top:12px">The All Distinct figure counts each contact once across all years.</p>
+      <p class="db-panel-note" style="margin-top:12px">The All Distinct figure counts each person once across all years.</p>
     </div>
+    ${yoyServicesBlock(agg, fys, colorByFy)}
     ${renderReachOverTime(fys, colorByFy)}
     ${yoyBlock('Engagement by type', typeKeys, k=>k, typeDim, fys, colorByFy)}
     ${yoyBlock('Top topic areas', topicKeys, k=>TOPICS_SHORT[k]||k, topicDim, fys, colorByFy)}
@@ -1820,7 +2146,7 @@ function renderYoY(el) {
     ${yoyBlock('Engagement by rank', rankKeys, k=>RANK_SHORT_YOY[k]||k, rankDim, fys, colorByFy, 'Known ranks only; engagements without a matched rank are set aside.')}
     <div class="db-panel db-panel-full">
       ${panelHead('Program portfolio')}
-      <p class="db-panel-note">Each year's named programs, with engagements, unique participants, and schools reached. Recurring programs are tagged.</p>
+      <p class="db-panel-note">Each year's named programs, counting program participation: engagements, people, and schools reached. Recurring programs are tagged.</p>
       <div class="db-yoy-pf">${pfCols}</div>
     </div>
   `;

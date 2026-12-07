@@ -911,7 +911,7 @@
               </svg>
             </div>
             <h2>Logged successfully</h2>
-            <p>Your entry has been recorded and a confirmation email has been sent.</p>
+            <p>Your entry has been recorded.</p>
             <div class="ql-success-buttons">
               <button class="ql-btn-primary" onclick="resetForm()">Log another</button
               ><button
@@ -954,8 +954,7 @@
         "Theo Nakashima",
         "Other",
       ];
-      // Staff names only. Confirmation addresses are resolved on the server
-      // (fdcQuickLogSubmit), so none reaches the browser.
+      // Staff names only. No staff address reaches the browser.
       let STAFF = [];
       // false = not loaded YET. true = tried and could not. An empty roster
       // that cannot say which of those it is reads as a loaded one.
