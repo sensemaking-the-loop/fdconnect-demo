@@ -36,9 +36,9 @@
 -->
 
 <style>
-  /* Deliberately NOT the app chrome. The four demo pages share a navy masthead;
-     this page is a document about them, so it reads as paper rather than as a
-     fifth screen. Same typefaces as the dossier system, different surface. */
+  /* Deliberately NOT the app chrome. The demo pages share a navy masthead;
+     this page is a document about them, so it reads as paper rather than as
+     one more screen. Same typefaces as the dossier system, different surface. */
   :root {
     --paper: #FBFAF7;
     --ink: #22201C;
@@ -166,18 +166,21 @@
 
 <h2>What you are looking at</h2>
 <p>
-  Faculty Development Connect is an internal system built and maintained by the
-  CTL faculty development team. It records the consultations, programs, and
-  events the team runs with faculty, and it turns that record into something the
-  team can actually use: a dashboard of activity, a searchable directory of
-  everyone they work with, and a per-person dossier that reads like a document
-  rather than a database row.
+  Faculty Development Connect is an internal system built and maintained by
+  Duke’s Center for Teaching and Learning. The system records how Duke
+  instructors engage with our center's services, programs, and events, and it
+  turns that record into something our team can actually use: dashboards of
+  activity, a searchable directory of everyone we work with, a per-person
+  dossier that reads like a document rather than a database row, and
+  program-specific summaries of all programming offered to the Duke community.
 </p>
 <p>
-  This site is that system, with the real people removed. Every name, title,
-  department, engagement, date, and number was generated for this demonstration.
+  This site is that system, with the real people removed. Every person shown,
+  with their title and department, and every engagement, date, and number was
+  generated for this demonstration. The names of schools, units, and programs
+  are the real ones.
   You can click anything, filter anything, and submit the intake form. Nothing
-  is saved and no real record exists behind any of it.
+  is saved, and no real faculty record exists behind any of it.
 </p>
 
 <h2>What is real and what is not</h2>
@@ -197,6 +200,11 @@
     <td>The interface, which is the same code the team uses daily</td>
     <td>The staff members shown as having logged the work</td>
   </tr>
+  <tr>
+    <td>The program shown on the Program Dossier, with its topic, status and
+        partner</td>
+    <td>Who took part in it, its sessions and its counts</td>
+  </tr>
 </table>
 <p class="pull">
   The distinction matters if you are evaluating whether to build something
@@ -204,20 +212,50 @@
   the reporting are the ones a real team settled on and revised in use.
 </p>
 
-<h2>The four surfaces</h2>
+<h2>What you can open</h2>
 <ul>
   <li><strong>Quick Log</strong> — the intake form. A consultant records an
       engagement in under a minute, on a phone if need be, without opening a
       spreadsheet.</li>
   <li><strong>Dashboards</strong> — activity by month, type, topic, school, and
-      fiscal year, plus year-over-year comparison.</li>
-  <li><strong>Directory</strong> — a searchable index of every contact, filterable
-      by school, rank, program, staff member, fiscal year, recency, and how many
-      times the team has worked with them.</li>
-  <li><strong>Dossier</strong> — one page per person: their engagement history on
-      a timeline, and a companion document where consultants write notes in their
-      own words.</li>
+      fiscal year; the team's services, pedagogy and research consultations and
+      inquiries, by topic and by program; a summary of programs, counting who
+      took part in each and who asked about it or consulted on it; and
+      year-over-year comparison.</li>
+  <li><strong>Directory</strong> — a searchable index of every Contact. Its
+      filters come in three groups: who the person is, what a single engagement
+      was, and their whole history with the team. The choices about an
+      engagement must all be true of the same one, so "a research consultation
+      in this fiscal year" means exactly that.</li>
+  <li><strong>Contact Dossier</strong> — one page per person: their engagement
+      history on a timeline, and a companion document where consultants write
+      notes in their own words.</li>
+  <li><strong>Program Dossier</strong> — one page per program: who took part,
+      session by session, who asked about it or consulted on it, and how it has
+      run across fiscal years. This demonstration includes one, for the
+      Pressing Prompts Pedagogy Series; open it from the Summary of Programs on
+      the dashboard.</li>
 </ul>
+
+<h2>One meaning everywhere</h2>
+<p>
+  The dashboards only count. Contacts' names appear only in the Directory and
+  the dossiers, and in Quick Log as suggestions while a name is typed. Where a
+  dashboard figure counts people, it links to the Directory filtered to
+  exactly those people, and the two are built to agree: the same rule decides
+  what a "research consultation" or "program participation" is on every
+  screen, because it is written once, on the server.
+</p>
+<p>
+  In the live system those links carry you from a count to its people in one
+  click. Here they are shown but inert: each link's address is built by the
+  server, which this static copy does not have. For a count by engagement type
+  or service, setting the same filters in the Directory by hand finds the same
+  people. A program's counts are split by how each person took part. Setting
+  the program, one engagement type and the same fiscal year in the Directory
+  finds the people for that type; a count that combines types, such as Related
+  services, needs its link.
+</p>
 
 <h2>How it is put together</h2>
 <p>
@@ -228,7 +266,7 @@
 <p>
   Intake is deliberately two-stage. The form collects what a consultant can
   recall quickly; a data manager then reviews each entry into the record,
-  normalising the taxonomy as it lands. That human step is the reason the data
+  normalizing the taxonomy as it lands. That human step is the reason the data
   is clean enough to chart, and it is the part most easily mistaken for
   inefficiency.
 </p>
@@ -251,6 +289,13 @@
   named person responsible for the record, because a system of record with no
   custodian degrades quietly until nobody trusts what it reports.
 </p>
+<p>
+  It was also built with an AI engineering partner. The team decided what the
+  system should do and what its words mean; the AI wrote and tested the code,
+  and every change was reviewed and deployed by the team's technical lead.
+  Before this demonstration is published, automated checks screen every page,
+  so that no real person's name or record reaches it.
+</p>
 
 <h2>What this demonstration does not show</h2>
 <ul>
@@ -258,6 +303,10 @@
       dossier documents, and the data manager's own working views.</li>
   <li>Access itself. The real system is limited to the team; here every door is
       open, which is why the intake form saves nothing.</li>
+  <li>The links that need a server: from a dashboard count to its people, and
+      to the dossiers this demonstration does not include. Two people and one
+      program have dossiers here; the live system has one for every Contact and
+      every program.</li>
   <li>Anything at the volume the real record carries. The demonstration
       population is smaller and tidier than a live year.</li>
 </ul>

@@ -1,18 +1,18 @@
 {
   "schema": "fdconnect-demo-provenance/1",
-  "generated_at": "2026-12-07T23:42:05+00:00",
+  "generated_at": "2026-12-10T22:46:39+00:00",
   "source": {
-    "commit": "49184591fd9e11ec97d1b271b2cdf751390db516",
-    "commit_short": "49184591",
+    "commit": "e8815242f2ee64f6efc21cc7fc088c7643bd9690",
+    "commit_short": "e8815242",
     "branch": "main",
-    "committed_at": "2026-12-07T18:32:14-05:00",
+    "committed_at": "2026-12-10T17:38:20-05:00",
     "tree_clean": true,
     "note": "Commit in the private canonical repository. Recorded so the team can identify the exact source state; it grants no access. The remote URL is deliberately omitted."
   },
   "derivation": {
     "deriver": {
-      "path": "tools/derive_demo_v15.py",
-      "sha256": "369e975ad255605df38b04ebfba97245c23491d9782083c51fc81282cfc89a1e"
+      "path": "tools/derive_demo_v16.py",
+      "sha256": "943328c05193b41bb7e40232434d3987f5e6969ec1c4481381029a6e6b1b9767"
     },
     "real_values_harvested_and_denied": 0,
     "assertion_classes_run": [
@@ -34,40 +34,45 @@
     "gate_result": "RESULT: all assertions passed."
   },
   "build": {
-    "file_count": 6,
+    "file_count": 7,
     "files": [
       {
         "name": "DossierDirectory.html",
-        "bytes": 158509,
-        "sha256": "2dc8eab8e97e9081decf8996bc6d41ad0c1120f414142767b58b21a187026fe9"
+        "bytes": 163632,
+        "sha256": "bdd785b00327ce6b446ea8523af084896085650736019331f23511d37510ab7c"
       },
       {
         "name": "DossierFullView.html",
-        "bytes": 55278,
-        "sha256": "ce0b177dc85d528faaa22c19db43c4b26878e7066f8dc91814dce81222ad217f"
+        "bytes": 55212,
+        "sha256": "eab0c830ee426f975b737e89aee3902eaaf6e7f7484c80d5efa004471771b564"
+      },
+      {
+        "name": "ProgramFullView.html",
+        "bytes": 40659,
+        "sha256": "ee67109354db59fcf87cdc5fa11867d0de4382eb241b6aad4350b17e105d8f22"
       },
       {
         "name": "about.html",
-        "bytes": 12300,
-        "sha256": "53393e013679f4f7a0e3598e41be5578f1438d353bcb0015b3e9972cdb7825b2"
+        "bytes": 15072,
+        "sha256": "f4259a1bc743dbb428108757a07aea6cdb0181c31d6d3ba8d5e7c985d7ea828d"
       },
       {
         "name": "dashboard.html",
-        "bytes": 138704,
-        "sha256": "33acaae39b93912c1b2a201f6d0b8c68f5c192630b37ca56f3398da5782492be"
+        "bytes": 143029,
+        "sha256": "beb82bc003e1a2e9f3f453c00d57e3a08e40467cef662c39f7e222d5fe3ce4bb"
       },
       {
         "name": "index.html",
-        "bytes": 7927,
-        "sha256": "19c18d347261f9664d2307bf9fc14ccafd217e13caa8ddb7f3b29c321e41a52c"
+        "bytes": 7925,
+        "sha256": "44a5f593385c56e215ff5225adab4eb289974dddba3403ef31be3da5e2a089fe"
       },
       {
         "name": "quicklog.html",
-        "bytes": 74601,
-        "sha256": "b8faf13f2b5ff349088a246412194b87ee62f435adbe7f30b364a1fe1016f268"
+        "bytes": 74759,
+        "sha256": "55fc3780455af2f8642f0aec2231c81988769d788648869b20a459f1b38a2a0f"
       }
     ]
   },
-  "about": "Every person, engagement, program, and number in this demonstration is fictional. The taxonomy and the workflow are the real ones. This build was derived from the commit above and published only after every assertion in the derivation gate passed, including screening all synthetic names against the real contact roster.",
-  "human_summary": "Derived from 49184591 on 2026-12-07. All gate assertions passed."
+  "about": "Every person, engagement, and number in this demonstration is invented. The taxonomy, the program names and the workflow are the real ones. This build was derived from the commit above and published only after every assertion in the derivation gate passed, including screening all synthetic names against the real contact roster.",
+  "human_summary": "Derived from e8815242 on 2026-12-10. All gate assertions passed."
 }

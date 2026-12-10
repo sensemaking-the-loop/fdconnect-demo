@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Dossier — Faculty Development Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #ECEDEF;
+    --doc-bg: #FFFFFF;
+    --frame-bg: #EDF1F5;
+    --frame-edge: #DAE1E8;
+    --ink: #1A2333;
+    --ink-soft: #4A5468;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+    --rule: #D6D9DD;
+    --accent: #2C5773;
+    --accent-deep: #1F4159;
+    --accent-soft: #5B7A8E;
+    --accent-faint: #D5DDE4;
+    --fy: #6B5C7C;
+    --fy-soft: #A89AB4;
+    --inquiry: #2e86c1;
+    --consult: #339898;
+    --flag: #993399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 14.5px;
+    padding-bottom: 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-deep); }
+
+  /* ───── DEMO BANNER: a page says it is a demonstration before anything else ───── */
+  .demo-banner {
+    background: #3D3A34; color: #F2EFE9; padding: 12px 20px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ───── SHARED MASTHEAD: identical gradient, width and type to every FDC page ───── */
+  .fdc-masthead {
+    background: linear-gradient(135deg, #001A33 0%, #003366 40%, #1a5276 100%);
+    padding: 0 20px;
+    box-shadow: 0 4px 24px rgba(0,26,51,0.2);
+    margin-bottom: 28px;
+  }
+  .fdc-masthead-inner {
+    max-width: 1100px; margin: 0 auto; padding: 24px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .fdc-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.3px; font-weight: 500; font-size: 25px;
+    color: #FFFFFF; margin: 0; line-height: 1.15;
+  }
+  .fdc-title b { font-weight: 600; }
+  .fdc-sub { font-family: 'Source Sans 3', sans-serif; font-size: 13px; color: rgba(255,255,255,0.72); margin: 3px 0 0; }
+  .fdc-home {
+    font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; font-weight: 600;
+    color: #FFFFFF; text-decoration: none; white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 10px 15px;
+  }
+  .fdc-home:hover { color: #FFFFFF; background: rgba(255,255,255,0.12); }
+  .fdc-home:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+  /* ───── THE DOCUMENT ───── */
+  .document {
+    max-width: 880px; margin: 0 auto; background: var(--doc-bg); border-radius: 3px; overflow: hidden;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.02), 0 4px 12px rgba(20,30,50,0.04), 0 24px 48px rgba(20,30,50,0.06);
+  }
+  .head { padding: 56px 72px 0; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 14px;
+  }
+  .name {
+    font-family: 'Source Serif 4', Georgia, serif; font-weight: 480; font-size: 46px; line-height: 1.08;
+    letter-spacing: -0.015em; margin: 0 0 18px;
+  }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--muted); margin-bottom: 40px; }
+  .facts .k { color: var(--faint); margin-right: 4px; }
+  .chip {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .chip.active { background: var(--accent); color: #FFFFFF; border: 1px solid var(--accent); }
+  .chip.other { background: #FFFFFF; color: var(--ink-soft); border: 1px solid #94a3b8; }
+  .chip.planned { background: #FFFFFF; color: var(--ink-soft); border: 1px dashed #94a3b8; }
+  .notice {
+    margin: -24px 0 32px; padding: 10px 14px; border-radius: 4px; background: #F4F7F9;
+    border: 1px solid var(--frame-edge); font-size: 13px; color: var(--ink-soft);
+  }
+  .notice.warn { color: var(--flag); }
+
+  .frame { background: var(--frame-bg); border-top: 1px solid var(--frame-edge); border-bottom: 1px solid var(--frame-edge); padding: 40px 72px 44px; position: relative; }
+  .frame::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--accent) 0%, var(--accent) 40%, transparent 100%); }
+  .lblrow { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+  .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .src { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); margin-left: auto; }
+  dl.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; margin: 0 0 40px; }
+  .cf { border-left: 2px solid var(--accent-faint); padding: 4px 12px 4px 14px; background: rgba(255,255,255,0.5); border-radius: 0 3px 3px 0; }
+  .cf dt { font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 3px; text-transform: uppercase; }
+  .cf dd { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.4; }
+  .cf dd.none { color: var(--faint); }
+
+  .reach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+  .big { font-family: 'Source Serif 4', Georgia, serif; font-size: 96px; line-height: 0.85; color: var(--accent); letter-spacing: -0.04em; }
+  .reach-lines { border-left: 1px solid var(--frame-edge); padding-left: 26px; }
+  .headline { font-family: 'Source Serif 4', Georgia, serif; font-size: 21px; line-height: 1.3; margin-bottom: 14px; }
+  .hs { display: flex; gap: 6px; align-items: baseline; font-size: 13px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .hsl { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); min-width: 150px; }
+  .hsv { color: var(--ink); }
+  .go { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--accent); margin-left: 8px; }
+  .go.inert { color: var(--faint); }
+  .note { font-size: 11.5px; color: var(--faint); font-style: italic; margin: 10px 0 0; }
+
+  .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .subh { font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; margin: 0 0 10px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tl { padding: 10px 8px; border-radius: 4px; background: #FFFFFF; border: 1px solid var(--frame-edge); text-align: center; font-size: 12px; color: var(--ink-soft); line-height: 1.3; overflow-wrap: anywhere; }
+  .tl b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 500; color: var(--ink); margin-top: 2px; }
+  .rk { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) 28px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-soft); }
+  .rkt { height: 10px; background: #FFFFFF; border: 1px solid var(--frame-edge); border-radius: 3px; overflow: hidden; }
+  .rkf { display: block; height: 100%; background: var(--accent); }
+
+  .section { padding: 44px 72px 8px; }
+  .section.last { padding-bottom: 56px; }
+  .chart { position: relative; height: 136px; }
+  .mo { position: absolute; top: 0; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: var(--faint); }
+  .fyline { position: absolute; top: 18px; bottom: 0; width: 1px; background: var(--fy-soft); }
+  .fylab { position: absolute; top: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: var(--fy); padding-left: 6px; }
+  .bars { position: absolute; left: 0; right: 0; top: 34px; height: 58px; border-bottom: 1px solid var(--rule); }
+  .bar { position: absolute; bottom: 0; width: 7px; margin-left: -3.5px; background: var(--accent); border-radius: 1px 1px 0 0; }
+  .bar.more::after { content: ""; position: absolute; top: -9px; left: 0.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--flag); }
+  .dots { position: absolute; left: 0; right: 0; height: 12px; }
+  .dot { position: absolute; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; }
+  .d-inq { background: var(--inquiry); }
+  .d-con { background: var(--consult); border-radius: 1px; transform: rotate(45deg); }
+  .d-oth { background: #FFFFFF; border: 1.5px solid var(--muted); }
+  .lg { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .lg i { display: inline-block; vertical-align: -1px; margin-right: 7px; }
+
+  .chapter { display: flex; align-items: baseline; gap: 18px; margin: 18px 0 20px; }
+  .chapter-label { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1; color: var(--fy); }
+  .chapter-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fy-soft); }
+  .chapter-rule { flex: 1; height: 1px; background: var(--fy-soft); opacity: 0.45; align-self: center; }
+  .ent { display: grid; grid-template-columns: 80px 36px minmax(0, 1fr); position: relative; }
+  .dt { text-align: right; padding: 16px 18px 24px 0; }
+  .dm { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+  .dd { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1; color: var(--ink); }
+  .dd.undated { font-size: 14px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.08em; }
+  .sp { position: relative; }
+  .sp-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; background: var(--accent); opacity: 0.5; transform: translateX(-50%); }
+  .sp-dot { position: absolute; top: 22px; left: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 0 4px #FFFFFF; }
+  .ct { padding: 14px 0 24px 22px; min-width: 0; }
+  .ctt { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 19px; line-height: 1.2; color: var(--ink); }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 8px; vertical-align: 3px; }
+  .t-part { background: #EAF0F5; color: var(--accent-deep); border: 1px solid #C9D6E0; }
+  .t-svc { background: #FFFFFF; color: var(--ink-soft); border: 1px solid var(--rule); }
+  .cm { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .more { color: var(--flag); font-weight: 500; }
+  .ppl { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; overflow-wrap: anywhere; }
+  .ppl a { text-decoration: none; font-weight: 600; }
+  .ppl a:hover { text-decoration: underline; }
+  .ppl-more { margin-top: 4px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13px; }
+  .ppl-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .empty { padding: 28px 0 8px; color: var(--muted); font-size: 14px; }
+  .page-state { max-width: 880px; margin: 0 auto; padding: 40px; background: #FFFFFF; border-radius: 3px; }
+  .page-state h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; margin: 0 0 10px; }
+  .demo-footnote { max-width: 880px; margin: 20px auto 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8578; text-align: center; }
+
+  @media (max-width: 720px) {
+    .fdc-masthead-inner { flex-direction: column; align-items: flex-start; }
+    .fdc-title { font-size: 21px; }
+    .head { padding: 36px 22px 0; }
+    .name { font-size: 34px; }
+    .frame { padding: 32px 22px 36px; }
+    .section { padding: 36px 22px 8px; }
+    dl.about, .who { grid-template-columns: minmax(0, 1fr); }
+    .reach { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .reach-lines { border-left: 0; padding-left: 0; }
+    .big { font-size: 64px; }
+    .hsl { min-width: 0; width: 100%; }
+    .ent { grid-template-columns: 56px 24px minmax(0, 1fr); }
+    .dt { padding-right: 10px; }
+    .dd { font-size: 24px; }
+    .ct { padding-left: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ============================================================================
+   FDConnect — Program Dossier (read-only presentation layer)
+   Duke Center for Teaching & Learning · Faculty Development Connect
+
+   The sibling of a Contact's Full View for a named program (handoff §L12.3).
+   Every figure arrives computed by the server (ProgramData.gs); this page
+   places and links them, and computes no count. THIS FILE READS. IT NEVER
+   WRITES.
+   ========================================================================= */
+
+/* The payload sentinel is a STRING LITERAL, as in every FDC page: Router.gs
+   replaces the quoted token with the payload object, and an unreplaced token
+   (the file opened directly) means demonstration data. Do not reformat the
+   next line; the router matches it exactly. */
+const INJECTED_PAYLOAD = "__FDC_PAYLOAD__";
+const IS_DEMO = (typeof INJECTED_PAYLOAD === "string");
+
+/* A session's names collapse above this many people, showing the first ones
+   alphabetically and the rest behind "Show all" (decided December 3, 2026). */
+const collapseAbove = 25;
+const collapseShow = 12;
+
+/* The demonstration's one Program Dossier (K89, December 9, 2026): what the
+   server's own fdcBuildProgramPayload_() returns for the demo's engagements and a
+   demo tab row for the program (its real name, topic, status and partner; persona
+   staff; both demo years). Its meta keeps the server's unlisted, sharedWith and
+   owns, sets demo mode and leaves the addresses empty; its date of generation is
+   left out so the demo stays deterministic. Never read in the live system. */
+const DEMO_PAYLOAD = {"meta":{"mode":"demo","homeUrl":"","directoryUrl":"","unlisted":0,"sharedWith":[],"owns":true},"program":{"id":"PRG-905","name":"Pressing Prompts Pedagogy Series","logged":"Pressing Prompts Pedagogy Series","topic":"AI in Teaching & Learning","series":"","status":"Active","fys":["FY25-26","FY26-27"],"staff":["Imani Castellanos","Theo Nakashima"],"partners":["Duke University Libraries"]},"reach":{"people":30,"days":5,"undated":0,"participation":{"n":50,"byFy":{"FY26-27":33,"FY25-26":17}},"inquiry":{"n":5,"people":5},"consultation":{"n":3,"people":3},"other":{"n":1,"people":1},"connected":35,"first":"2026-02-18","last":"2026-12-03","years":["FY26-27","FY25-26"]},"schools":[["Pratt School of Engineering",4],["Trinity College of Arts & Sciences",4],["Sanford School of Public Policy",3],["School of Medicine",3],["Divinity School",2],["Fuqua School of Business",2],["Nicholas School of the Environment",2],["School of Nursing",2],["University Initiatives & Academic Support Units",2],["University Institutes and Centers",2],["Duke Kunshan University (DKU)",1],["Graduate School, The",1],["Health, Wellness, and Physical Education (HWPE)",1],["School of Law",1]],"ranks":[["Tenured & Tenure Track Faculty",10],["Regular Rank Non Tenure Track faculty",6],["Non-Regular Rank Faculty",4],["Grad Student/Postdoc",5],["Staff",5]],"days":[{"d":"2026-03-26","people":8,"n":8,"more":false},{"d":"2026-04-30","people":9,"n":9,"more":false},{"d":"2026-09-24","people":12,"n":12,"more":false},{"d":"2026-10-22","people":9,"n":10,"more":true},{"d":"2026-11-19","people":11,"n":11,"more":false}],"people":[{"n":"Ferdinand Achterberg","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Augustin Adeniran-Cole","u":null,"r":"Non-Regular Rank Faculty"},{"n":"Rosalind Aldringham","u":null,"r":"Non-Regular Rank Faculty"},{"n":"Zoltán Castaneda-Roos","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Theodora “Thea” Chatterjee-Kohl","u":null,"r":"Staff"},{"n":"Bartholomew “Bart” Delacroix","u":null,"r":"Non-Regular Rank Faculty"},{"n":"Emmeline Erlichman","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Radoslav Eskildsen","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Wilhelmina Grahamslaw","u":null,"r":"Staff"},{"n":"Emeka Hjelmslev","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Obiageli Jamieson-Ude","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Xiomara Janowitz","u":null,"r":"Grad Student/Postdoc"},{"n":"Babajide Krisanthemum","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Rosalind Kruspe-Nwosu","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Radoslav Lautenberg","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Sigrid Lindqvist","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Cordelia Lyngstad","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Lorcan Mbeki-Rourke","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Ngozi Ollivander","u":null,"r":"Staff"},{"n":"Ambrose “Bram” Ostrowski","u":null,"r":"Staff"},{"n":"Halvard Ottoline","u":null,"r":"Non-Regular Rank Faculty"},{"n":"Emmeline “Emmy” Paik","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Folasade Pemberton-Hale","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Ifeoma Quaranta","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Cassius Quenneville","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Adaora Quimby-Ade","u":null,"r":"Grad Student/Postdoc"},{"n":"Ngozi Rademacher","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Osvaldo Selby-Adichie","u":null,"r":"Regular Rank Non Tenure Track faculty"},{"n":"Aurelio Thornbury","u":null,"r":"Grad Student/Postdoc"},{"n":"Nadira Ulyanova","u":null,"r":"Staff"},{"n":"Nkechi Vandermolen","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Rafael “Rafa” Villalobos-Fenn","u":null,"r":"Tenured & Tenure Track Faculty"},{"n":"Sunniva Wildeboer","u":null,"r":"Grad Student/Postdoc"},{"n":"Ferdinand Yankovich","u":null,"r":"Grad Student/Postdoc"},{"n":"Babajide Ysebaert","u":null,"r":"Staff"}],"entries":[{"k":"inquiry","fy":"FY26-27","d":"2026-12-03","type":"Inquiry","topic":"AI in Teaching & Learning","staff":"Theo Nakashima","p":30,"unlisted":0},{"k":"session","fy":"FY26-27","d":"2026-11-19","n":11,"people":[3,4,6,8,9,10,15,20,22,33,34],"unlisted":0,"staff":["Imani Castellanos"],"types":["Fac Dev Program"],"more":false},{"k":"consultation","fy":"FY26-27","d":"2026-11-04","type":"Consultation","topic":"AI in Teaching & Learning","staff":"Imani Castellanos","p":13,"unlisted":0},{"k":"other","fy":"FY26-27","d":"2026-10-28","type":"Office Hours","topic":"AI in Teaching & Learning","staff":"Theo Nakashima","p":31,"unlisted":0},{"k":"session","fy":"FY26-27","d":"2026-10-22","n":10,"people":[0,1,3,4,8,21,26,29,32],"unlisted":0,"staff":["Theo Nakashima","Imani Castellanos"],"types":["Fac Dev Program"],"more":true},{"k":"inquiry","fy":"FY26-27","d":"2026-10-06","type":"Inquiry","topic":"AI in Teaching & Learning","staff":"Imani Castellanos","p":27,"unlisted":0},{"k":"session","fy":"FY26-27","d":"2026-09-24","n":12,"people":[0,2,3,7,8,11,12,14,21,23,24,34],"unlisted":0,"staff":["Imani Castellanos"],"types":["Fac Dev Program"],"more":false},{"k":"consultation","fy":"FY26-27","d":"2026-09-10","type":"Consultation","topic":"AI in Teaching & Learning","staff":"Theo Nakashima","p":19,"unlisted":0},{"k":"inquiry","fy":"FY26-27","d":"2026-08-27","type":"Inquiry","topic":"AI in Teaching & Learning","staff":"Theo Nakashima","p":4,"unlisted":0},{"k":"consultation","fy":"FY25-26","d":"2026-05-12","type":"Consultation","topic":"AI in Teaching & Learning","staff":"Imani Castellanos","p":33,"unlisted":0},{"k":"session","fy":"FY25-26","d":"2026-04-30","n":9,"people":[0,7,8,9,16,17,18,24,25],"unlisted":0,"staff":["Theo Nakashima"],"types":["Fac Dev Program"],"more":false},{"k":"inquiry","fy":"FY25-26","d":"2026-04-08","type":"Inquiry","topic":"AI in Teaching & Learning","staff":"Theo Nakashima","p":8,"unlisted":0},{"k":"session","fy":"FY25-26","d":"2026-03-26","n":8,"people":[2,5,8,12,16,18,25,28],"unlisted":0,"staff":["Imani Castellanos"],"types":["Fac Dev Program"],"more":false},{"k":"inquiry","fy":"FY25-26","d":"2026-02-18","type":"Inquiry","topic":"AI in Teaching & Learning","staff":"Imani Castellanos","p":18,"unlisted":0}]};
+
+/* In the demo, an address naming another program gets the page's error state
+   rather than this program under the wrong ID (K89). */
+function buildPayload() {
+  if (!IS_DEMO) return INJECTED_PAYLOAD;
+  const asked = (typeof location !== "undefined" && location.search)
+    ? (new URLSearchParams(location.search).get("id") || "").trim().toUpperCase() : "";
+  if (asked && asked !== DEMO_PAYLOAD.program.id) {
+    throw new Error("The demonstration includes one Program Dossier, and this address names a different program.");
+  }
+  return DEMO_PAYLOAD;
+}
+
+/* ── helpers ───────────────────────────────────────────────────────────── */
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function longDate(iso) {
+  if (!iso) return "";
+  const p = iso.split("-");
+  return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0];
+}
+/* A link only to an http(s) address; anything else renders as text. */
+function safeHref(u) { return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : ""; }
+
+/* People links into the Directory, built on the server's address. The values
+   are the program's Name as logged and fixed keys; never a count of zero. */
+function dirLink(payload, params, count, label) {
+  const base = payload.meta && payload.meta.directoryUrl;
+  if (!base || !count) return '<span class="go inert" aria-hidden="true">' + esc(label) + "</span>";
+  const all = Object.assign({ program: payload.program.logged }, params, { n: String(count), from: "program-reach" });
+  const q = Object.keys(all).map(function (k) { return "&" + k + "=" + encodeURIComponent(all[k]); }).join("");
+  return '<a class="go" href="' + esc(base + q) + '" target="_top">' + esc(label) + "</a>";
+}
+function personHTML(payload, i) {
+  const p = payload.people[i];
+  if (!p) return "";
+  const href = safeHref(p.u);
+  return href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.n) + "</a>" : esc(p.n);
+}
+
+/* ── the masthead, identical in shape to every FDC page ─────────────────── */
+function mastheadHTML(payload) {
+  const home = (payload && payload.meta && payload.meta.homeUrl) ? payload.meta.homeUrl : "index.html";
+  return '<header class="fdc-masthead"><div class="fdc-masthead-inner">' +
+           '<div><h1 class="fdc-title">Faculty Development Connect: <b>Program</b></h1>' +
+           '<p class="fdc-sub">Duke University &middot; Center for Teaching &amp; Learning</p></div>' +
+           '<a class="fdc-home" href="' + esc(home) + '" target="_top">&#8962; Home</a>' +
+         "</div></header>";
+}
+
+/* ── sections ───────────────────────────────────────────────────────────── */
+function headHTML(payload) {
+  const p = payload.program, r = payload.reach;
+  const chip = p.status === "Active" ? "active" : p.status === "Planned" ? "planned" : "other";
+  const logged = (r.first && r.last) ? longDate(r.first) + (r.first === r.last ? "" : " – " + longDate(r.last)) : "none yet";
+  let notices = "";
+  const shared = (payload.meta.sharedWith || []).map(esc).join(", ");
+  if (shared && payload.meta.owns) {
+    notices += '<div class="notice warn">Another row of the Fac Dev Programs tab (' + shared + ") has the same Name as logged. " +
+               "This program has the lower Program ID, so its engagements are shown here.</div>";
+  } else if (shared) {
+    notices += '<div class="notice warn">This row’s Name as logged is also ' + shared + "’s, which has the lower " +
+               "Program ID and shows the engagements. Ask the data manager to give each program its own name as logged.</div>";
+  }
+  if (payload.meta.unlisted) {
+    notices += '<div class="notice">' + (payload.meta.unlisted === 1
+      ? "One Contact ID in these engagements isn’t on the Contacts tab. It is counted below and not named."
+      : payload.meta.unlisted + " Contact IDs in these engagements aren’t on the Contacts tab. They are counted below and not named.") + "</div>";
+  }
+  return '<div class="head">' +
+           '<div class="eyebrow">Fac Dev Program · ' + esc(p.id) + "</div>" +
+           '<h2 class="name">' + esc(p.name || p.logged || p.id) + "</h2>" +
+           '<div class="facts">' +
+             '<span><span class="chip ' + chip + '">' + esc(p.status || "No status") + "</span></span>" +
+             "<span><span class=\"k\">Offered</span> " + (p.fys.length ? esc(p.fys.join(" · ")) : "not set") + "</span>" +
+             "<span><span class=\"k\">Engagements logged</span> " + esc(logged) + "</span>" +
+           "</div>" + notices +
+         "</div>";
+}
+function aboutHTML(payload) {
+  const p = payload.program;
+  const field = function (label, v, none) {
+    return '<div class="cf"><dt>' + label + "</dt>" + (v ? "<dd>" + esc(v) + "</dd>" : '<dd class="none">' + none + "</dd>") + "</div>";
+  };
+  return '<div class="lblrow"><span class="lbl">About the program</span><span class="src">↳ Fac Dev Programs tab</span></div>' +
+    '<dl class="about">' +
+      field("Topic Area", p.topic, "Not set") +
+      field("Staff Member", p.staff.join("; "), "Not set") +
+      field("Institutional Partner", p.partners.join("; "), "None") +
+      field("Series", p.series, "Not part of a series") +
+    "</dl>";
+}
+function reachHTML(payload) {
+  const r = payload.reach;
+  const fyParts = r.years.filter(function (fy) { return r.participation.byFy[fy]; })
+    .map(function (fy) { return esc(fy) + " " + r.participation.byFy[fy]; });
+  const line = function (label, value, link) {
+    return '<div class="hs"><span class="hsl">' + label + '</span><span class="hsv">' + value + "</span>" + (link || "") + "</div>";
+  };
+  /* M counts days with participation; a day whose engagements exceed its people
+     carries a mark below (decided December 3, 2026). */
+  let headline = (r.people === 1 ? "person" : "people") + " participated across " + plural(r.days, "session", "sessions");
+  if (r.undated) headline += ", and " + plural(r.undated, "undated engagement", "undated engagements");
+  return '<div class="lblrow"><span class="lbl">Reach</span><span class="src">↳ Engagements, all years, live</span></div>' +
+    '<div class="reach"><div class="big">' + r.people + "</div>" +
+    '<div class="reach-lines">' +
+      '<div class="headline">' + headline + dirLink(payload, { role: "participation" }, r.people, "People →") + "</div>" +
+      line("Total participation", plural(r.participation.n, "engagement", "engagements") + (fyParts.length ? " · " + fyParts.join(" · ") : "")) +
+      line("Asked about it", plural(r.inquiry.n, "inquiry", "inquiries") + " · " + plural(r.inquiry.people, "person", "people"),
+           dirLink(payload, { type: "Inquiry" }, r.inquiry.people, "People →")) +
+      line("Related consultations", plural(r.consultation.n, "consultation", "consultations") + " · " + plural(r.consultation.people, "person", "people"),
+           dirLink(payload, { type: "Consultation" }, r.consultation.people, "People →")) +
+      line("Other, related", plural(r.other.n, "engagement", "engagements") + " · " + plural(r.other.people, "person", "people"),
+           dirLink(payload, { role: "related-other" }, r.other.people, "People →")) +
+      '<div class="hs" style="margin-top: 10px"><span class="hsl">All connected</span><span class="hsv">' +
+        plural(r.connected, "person", "people") + " across all four</span>" +
+        dirLink(payload, {}, r.connected, "People →") + "</div>" +
+    "</div></div>";
+}
+function whoHTML(payload) {
+  const r = payload.reach;
+  if (!r.people) return "";
+  const tiles = payload.schools.map(function (s) {
+    return '<div class="tl">' + esc(s[0]) + "<b>" + s[1] + "</b></div>";
+  }).join("");
+  const max = payload.ranks.reduce(function (m, x) { return Math.max(m, x[1]); }, 0) || 1;
+  const bars = payload.ranks.map(function (x) {
+    return '<div class="rk"><span>' + esc(x[0]) + '</span><span class="rkt"><span class="rkf" style="width: ' +
+           Math.round(100 * x[1] / max) + '%"></span></span><span>' + x[1] + "</span></div>";
+  }).join("");
+  return '<div class="lblrow" style="margin-top: 40px"><span class="lbl">Who participated</span><span class="src">↳ The ' +
+           plural(r.people, "person", "people") + ", all years</span></div>" +
+    '<div class="who">' +
+      '<div><div class="subh">By school or unit · people</div><div class="tiles">' + tiles + "</div>" +
+        '<p class="note">School as logged on each engagement, as on the dashboard; not linked. A person logged under two schools counts under both.</p></div>' +
+      '<div><div class="subh">By rank · people</div>' + bars +
+        '<p class="note">Rank from each person’s Contact record.</p></div>' +
+    "</div>";
+}
+
+/* The window runs from the first month with an engagement to the last. */
+function timeWindow(payload) {
+  const dates = payload.days.map(function (d) { return d.d; })
+    .concat(payload.entries.filter(function (e) { return e.k !== "session" && e.d; }).map(function (e) { return e.d; }));
+  if (!dates.length) return null;
+  dates.sort();
+  const a = dates[0].split("-"), b = dates[dates.length - 1].split("-");
+  const start = Date.UTC(Number(a[0]), Number(a[1]) - 1, 1);
+  const end = Date.UTC(Number(b[0]), Number(b[1]), 1);
+  return { start: start, end: end, months: (Number(b[0]) - Number(a[0])) * 12 + Number(b[1]) - Number(a[1]) + 1 };
+}
+function pos(w, iso) {
+  const p = iso.split("-");
+  const t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return (100 * (t - w.start) / (w.end - w.start)).toFixed(2);
+}
+function overTimeHTML(payload) {
+  const w = timeWindow(payload);
+  if (!w) return "";
+  let marks = "", fy = "";
+  for (let i = 0; i < w.months; i++) {
+    const d = new Date(w.start); d.setUTCMonth(d.getUTCMonth() + i);
+    const left = (100 * (d.getTime() - w.start) / (w.end - w.start)).toFixed(2);
+    if (w.months <= 18 || d.getUTCMonth() % 3 === 0) marks += '<span class="mo" style="left: ' + left + '%">' + MONTHS[d.getUTCMonth()].toUpperCase() + "</span>";
+    if (d.getUTCMonth() === 6 && i > 0) {
+      const y = d.getUTCFullYear() % 100, two = function (n) { return ("0" + n).slice(-2); };
+      fy += '<div class="fyline" style="left: ' + left + '%"></div><div class="fylab" style="left: ' + left + '%">FY' + two(y) + "-" + two(y + 1) + "</div>";
+    }
+  }
+  const maxP = payload.days.reduce(function (m, d) { return Math.max(m, d.people); }, 0) || 1;
+  const bars = payload.days.map(function (d) {
+    const label = longDate(d.d) + ": " + plural(d.people, "person", "people") + (d.more ? ", more than one session this day" : "");
+    return '<span class="bar' + (d.more ? " more" : "") + '" style="left: ' + pos(w, d.d) + "%; height: " +
+           Math.max(4, Math.round(52 * d.people / maxP)) + 'px" title="' + esc(label) + '"></span>';
+  }).join("");
+  const kinds = { inquiry: "d-inq", consultation: "d-con", other: "d-oth" };
+  const dots = function (k, top) {
+    return '<div class="dots" style="top: ' + top + 'px">' + payload.entries.filter(function (e) { return e.k === k && e.d; })
+      .map(function (e) { return '<span class="dot ' + kinds[k] + '" style="left: ' + pos(w, e.d) + '%" title="' + esc(e.type + ", " + longDate(e.d)) + '"></span>'; }).join("") + "</div>";
+  };
+  const anyMore = payload.days.some(function (d) { return d.more; });
+  return '<section class="section"><div class="lblrow"><span class="lbl">The program over time</span><span class="src">↳ Engagements, live</span></div>' +
+    '<div class="chart" role="img" aria-label="Sessions and related services by date">' +
+      '<div style="position: absolute; left: 0; right: 0; top: 0; height: 14px">' + marks + "</div>" + fy +
+      '<div class="bars">' + bars + "</div>" + dots("inquiry", 100) + dots("consultation", 118) + dots("other", 118) +
+    "</div>" +
+    '<div class="lg"><span><i style="width: 7px; height: 12px; background: var(--accent)"></i>Session (height = people that day)</span>' +
+      (anyMore ? '<span><i style="width: 7px; height: 7px; border-radius: 50%; background: var(--flag)"></i>More than one session this day</span>' : "") +
+      '<span><i style="width: 9px; height: 9px; border-radius: 50%; background: var(--inquiry)"></i>Inquiry</span>' +
+      '<span><i style="width: 8px; height: 8px; background: var(--consult); transform: rotate(45deg)"></i>Consultation</span>' +
+      '<span><i style="width: 7px; height: 7px; border: 1.5px solid var(--muted); border-radius: 50%"></i>Other</span></div>' +
+  "</section>";
+}
+
+function namesHTML(payload, e) {
+  const names = e.people.map(function (i) { return personHTML(payload, i); });
+  const unlisted = e.unlisted ? '<span class="cm"> · ' + plural(e.unlisted, "Contact", "Contacts") + " not on the Contacts tab</span>" : "";
+  if (names.length <= collapseAbove) return '<div class="ppl">' + names.join(" · ") + unlisted + "</div>";
+  /* The first names, then all of them in place of the first, never both. */
+  return '<div class="ppl"><span class="ppl-some">' + names.slice(0, collapseShow).join(" · ") + " · …</span>" +
+    '<span class="ppl-all" hidden>' + names.join(" · ") + "</span>" + unlisted +
+    '<div><button type="button" class="ppl-more" aria-expanded="false" data-n="' + names.length + '">Show all ' + names.length + " names</button></div></div>";
+}
+function entryHTML(payload, e, last) {
+  const p = e.d ? e.d.split("-") : null;
+  const date = p ? '<div class="dm">' + MONTHS[Number(p[1]) - 1] + '</div><div class="dd">' + Number(p[2]) + "</div>"
+                 : '<div class="dd undated">Undated</div>';
+  const dotStyle = e.k === "session" ? "background: var(--accent)"
+    : "background: #FFFFFF; border: 2px solid " + (e.k === "inquiry" ? "var(--inquiry)" : e.k === "consultation" ? "var(--consult)" : "var(--muted)");
+  let body;
+  if (e.k === "session") {
+    const count = e.people.length + e.unlisted;
+    body = '<div class="ctt">Session<span class="tag t-part">participation</span></div>' +
+      '<div class="cm">' + esc(e.types.join(", ")) + " · " + plural(count, "person", "people") +
+        (e.staff.length ? " · logged with " + esc(e.staff.join(", ")) : "") +
+        (e.more ? ' · <span class="more">more than one session this day</span>' : "") + "</div>" +
+      namesHTML(payload, e);
+  } else {
+    const tag = e.k === "inquiry" ? "asked about it" : e.k === "consultation" ? "related service" : "related";
+    body = '<div class="ctt">' + esc(e.type || "Engagement") + '<span class="tag t-svc">' + tag + "</span></div>" +
+      '<div class="cm">' + esc(e.topic || "No topic") + (e.staff ? " · logged with " + esc(e.staff) : "") + "</div>" +
+      '<div class="ppl">' + (e.p >= 0 ? personHTML(payload, e.p) : (e.unlisted ? "A Contact not on the Contacts tab" : "No Contact recorded")) + "</div>";
+  }
+  return '<div class="ent"><div class="dt">' + date + "</div>" +
+    '<div class="sp"><span class="sp-line"' + (last ? ' style="bottom: 40px"' : "") + '></span><span class="sp-dot" style="' + dotStyle + '"></span></div>' +
+    '<div class="ct">' + body + "</div></div>";
+}
+function entriesHTML(payload) {
+  const head = '<div class="lblrow"><span class="lbl">Sessions and related services</span><span class="src">↳ Engagements, live</span></div>';
+  if (!payload.entries.length) {
+    const why = payload.program && !payload.program.logged
+      ? "This row of the Fac Dev Programs tab has no Name as logged, so no engagement can be matched to it."
+      : "No engagements logged yet.";
+    return '<section class="section last">' + head + '<div class="empty">' + why + "</div></section>";
+  }
+  let html = "";
+  payload.reach.years.forEach(function (fy) {
+    const mine = payload.entries.filter(function (e) { return e.fy === fy; });
+    if (!mine.length) return;
+    /* Sessions are dated days, as in Reach; undated participation is named apart. */
+    const ses = mine.filter(function (e) { return e.k === "session"; });
+    const dated = ses.filter(function (e) { return e.d; }).length;
+    const undated = ses.filter(function (e) { return !e.d; }).reduce(function (s, e) { return s + e.n; }, 0);
+    const part = ses.reduce(function (s, e) { return s + e.n; }, 0);
+    const related = mine.length - ses.length;
+    html += '<div class="chapter"><span class="chapter-label">' + esc(fy) + '</span><span class="chapter-meta">' +
+      (dated || !undated ? plural(dated, "session", "sessions") + (undated ? " and " : "") : "") +
+      (undated ? plural(undated, "undated engagement", "undated engagements") : "") +
+      " · " + part + " participation · " + plural(related, "related engagement", "related engagements") +
+      '</span><span class="chapter-rule"></span></div>';
+    mine.forEach(function (e, i) { html += entryHTML(payload, e, i === mine.length - 1); });
+  });
+  return '<section class="section last">' + head + html + "</section>";
+}
+
+function documentHTML(payload) {
+  return '<main class="document">' + headHTML(payload) +
+    '<section class="frame">' + aboutHTML(payload) + reachHTML(payload) + whoHTML(payload) + "</section>" +
+    overTimeHTML(payload) + entriesHTML(payload) + "</main>";
+}
+function errorHTML(message) {
+  return '<div class="page-state"><h2>This program can’t be displayed</h2><p>' + esc(message) + "</p>" +
+         "<p>Engagement data is unaffected — it lives in the System of Record.</p></div>";
+}
+
+function render() {
+  const root = document.getElementById("root");
+  let html = IS_DEMO ? '<div class="demo-banner">Demonstration — synthetic data</div>' : "";
+  try {
+    const payload = buildPayload();
+    html += mastheadHTML(payload) + documentHTML(payload);
+    if (IS_DEMO) html += '<div class="demo-footnote">Demonstration — the program is real; its people, sessions and counts are invented.</div>';
+  } catch (err) {
+    /* The masthead renders on the error path too: that is when the way back matters. */
+    html += mastheadHTML(null) + errorHTML(err && err.message ? err.message : String(err));
+  }
+  root.innerHTML = html;
+}
+
+if (typeof document !== "undefined" && document.getElementById("root")) {
+  render();
+  document.addEventListener("click", function (ev) {
+    const b = ev.target && ev.target.closest ? ev.target.closest(".ppl-more") : null;
+    if (!b) return;
+    const box = b.closest(".ppl"), open = b.getAttribute("aria-expanded") !== "true";
+    box.querySelector(".ppl-some").hidden = open;
+    box.querySelector(".ppl-all").hidden = !open;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Show fewer" : "Show all " + b.getAttribute("data-n") + " names";
+  });
+}
+
+/* Headless test surface — harmless in the browser. */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { IS_DEMO: IS_DEMO, DEMO_PAYLOAD: DEMO_PAYLOAD, buildPayload: buildPayload, documentHTML: documentHTML,
+                     mastheadHTML: mastheadHTML, dirLink: dirLink, safeHref: safeHref, esc: esc };
+}
+</script>
+</body>
+</html>
