@@ -1442,8 +1442,11 @@ const DEMO_PAYLOADS = {
     meta: { mode: "demo" }
   },
 
-  /* Second contact: exercises the empty-notes state, a single FY, singular
-     pluralization ("1 engagement"), and a contact with no Doc yet. */
+  /* Second contact: exercises the empty-notes state and a contact with no
+     Source Notes Doc yet, and shows the other side of two group
+     consultations. Each is a short entry naming where the full notes live:
+     Mari's dossier for June 18, Priya Lachlan's for June 9. The live system
+     builds these entries from the Group Engagement column, Doc or no Doc. */
   "DEMO-0117": {
     contact: {
       contactId: "DEMO-0117",
@@ -1466,6 +1469,34 @@ const DEMO_PAYLOADS = {
         quickLogNote: "Served alongside on a new-faculty panel; brief conversation afterward " +
                       "about the peer observation program.",
         group: null, substance: null, structureDamaged: false
+      },
+      {
+        engagementId: "ENG-FY2526-0263", date: "2026-06-18", fy: "FY25-26",
+        type: "Consultation", staff: "Dana Whitlock", topic: "Curriculum Development",
+        quickLogNote: "DGHI 510 syllabus alignment, multiple sections of one course. " +
+                      "Group consultation with Mari and Priya; full notes in Mari Fenwick's dossier.",
+        group: {
+          role: "stub",
+          participants: ["Priya Lachlan"],
+          notesHomeName: "Marisol \u201cMari\u201d Fenwick",
+          notesHomeUrl: "#demo-notes-home",
+          notesHomeEngagementId: "ENG-FY2526-0261"
+        },
+        substance: null, structureDamaged: false
+      },
+      {
+        engagementId: "ENG-FY2526-0245", date: "2026-06-09", fy: "FY25-26",
+        type: "Consultation", staff: "Yusuf Barlowe", topic: "Program/Dept-Level Consulting",
+        quickLogNote: "Exploratory conversation about a DGHI instructor survey. " +
+                      "Group consultation with Priya and Mari; full notes in Priya Lachlan's dossier.",
+        group: {
+          role: "stub",
+          participants: ["Marisol \u201cMari\u201d Fenwick"],
+          notesHomeName: "Priya Lachlan",
+          notesHomeUrl: "#demo-notes-home",
+          notesHomeEngagementId: "ENG-FY2526-0243"
+        },
+        substance: null, structureDamaged: false
       }
     ],
     meta: { mode: "demo" }
